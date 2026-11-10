@@ -1,0 +1,47 @@
+{{- define "main" -}}
+
+{{- partial "patent-styles.html" . -}}
+{{- $isZh := eq .Language.Lang "zh" -}}
+
+<section class="patent-shell">
+  <header class="patent-header">
+    <p class="patent-kicker">{{- if $isZh -}}独立专利档案{{- else -}}Independent patent archive{{- end -}}</p>
+    <h1>{{- .Title -}}</h1>
+    {{- with .Content -}}
+    <div class="patent-intro">{{- . -}}</div>
+    {{- end -}}
+  </header>
+
+  {{- $pages := .RegularPages.ByDate.Reverse -}}
+  {{- if $pages -}}
+  <div class="patent-list not-prose">
+    {{- range $pages -}}
+    <article class="patent-card">
+      <div class="patent-card__topline">
+        <span>{{- if $isZh -}}专利{{- else -}}Patent{{- end -}}</span>
+        {{- with .Params.status -}}<span class="patent-card__status">{{- . -}}</span>{{- end -}}
+      </div>
+      <h2><a href="{{- .RelPermalink -}}">{{- .Title -}}</a></h2>
+      {{- with .Params.summary -}}
+      <p class="patent-card__summary">{{- . -}}</p>
+      {{- else -}}
+        {{- with .Summary -}}<p class="patent-card__summary">{{- . | plainify | truncate 220 -}}</p>{{- end -}}
+      {{- end -}}
+      {{- if or .Params.patent_number .Params.application_number .Params.publication_date -}}
+      <div class="patent-card__meta">
+        {{- with .Params.patent_number -}}<span>{{- if $isZh -}}专利号{{- else -}}Patent no.{{- end -}} · {{ . }}</span>{{- end -}}
+        {{- with .Params.application_number -}}<span>{{- if $isZh -}}申请号{{- else -}}Application no.{{- end -}} · {{ . }}</span>{{- end -}}
+        {{- with .Params.publication_date -}}<span>{{- if $isZh -}}公开日{{- else -}}Published{{- end -}} · {{ . }}</span>{{- end -}}
+      </div>
+      {{- end -}}
+    </article>
+    {{- end -}}
+  </div>
+  {{- else -}}
+  <div class="patent-empty not-prose">
+    {{- if $isZh -}}专利介绍将陆续添加。{{- else -}}Patent introductions will be added over time.{{- end -}}
+  </div>
+  {{- end -}}
+</section>
+
+{{- end -}}

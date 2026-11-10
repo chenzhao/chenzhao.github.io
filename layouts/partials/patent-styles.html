@@ -1,0 +1,161 @@
+<style>
+  .patent-shell {
+    --patent-border: rgba(0, 0, 0, .14);
+    --patent-muted: rgba(0, 0, 0, .58);
+    --patent-surface: rgba(255, 255, 255, .5);
+  }
+  .patent-header {
+    margin-bottom: 3.5rem;
+  }
+  .patent-kicker {
+    margin: 0 0 .75rem;
+    color: var(--patent-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .patent-header h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    line-height: .95;
+  }
+  .patent-intro {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    color: var(--patent-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .patent-intro > :first-child { margin-top: 0; }
+  .patent-intro > :last-child { margin-bottom: 0; }
+  .patent-list {
+    display: grid;
+    gap: 1rem;
+  }
+  .patent-card {
+    padding: 1.35rem 1.4rem 1.25rem;
+    border: 1px solid var(--patent-border);
+    border-radius: 1rem;
+    background: var(--patent-surface);
+    transition: border-color .16s ease, transform .16s ease, background-color .16s ease;
+  }
+  .patent-card:hover {
+    border-color: rgba(0, 0, 0, .32);
+    background: rgba(255, 255, 255, .78);
+    transform: translateY(-2px);
+  }
+  .patent-card__topline,
+  .patent-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .8rem;
+    color: var(--patent-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .72rem;
+    letter-spacing: .035em;
+  }
+  .patent-card__status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.55rem;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: rgba(252, 113, 0, .1);
+    color: rgb(176, 74, 0);
+    font-weight: 600;
+  }
+  .patent-card h2 {
+    margin: .8rem 0 .65rem;
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .patent-card h2 a {
+    text-decoration: none;
+  }
+  .patent-card h2 a::after {
+    content: "  ↗";
+    color: var(--patent-muted);
+    font-size: .85em;
+  }
+  .patent-card__summary {
+    margin: 0;
+    color: var(--patent-muted);
+    font-size: .93rem;
+    line-height: 1.65;
+  }
+  .patent-card__meta {
+    margin-top: 1rem;
+    padding-top: .85rem;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+  }
+  .patent-empty {
+    padding: 2rem 1.4rem;
+    border: 1px dashed var(--patent-border);
+    border-radius: 1rem;
+    color: var(--patent-muted);
+    text-align: center;
+  }
+  .patent-back {
+    display: inline-flex;
+    margin-bottom: 2.5rem;
+    color: var(--patent-muted);
+    font-size: .85rem;
+    text-decoration: none;
+  }
+  .patent-back:hover { color: #000; }
+  .patent-detail__summary {
+    max-width: 38rem;
+    margin: 1.25rem 0 0;
+    color: var(--patent-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .patent-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 2.25rem 0 3rem;
+    border-top: 1px solid var(--patent-border);
+    border-left: 1px solid var(--patent-border);
+  }
+  .patent-fact {
+    min-width: 0;
+    padding: .85rem 1rem;
+    border-right: 1px solid var(--patent-border);
+    border-bottom: 1px solid var(--patent-border);
+  }
+  .patent-fact dt {
+    margin: 0 0 .25rem;
+    color: var(--patent-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .patent-fact dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .patent-record-link {
+    display: inline-flex;
+    margin-top: 1.35rem;
+    font-size: .88rem;
+  }
+  .patent-body {
+    padding-top: .25rem;
+  }
+  @media (max-width: 640px) {
+    .patent-header { margin-bottom: 2.75rem; }
+    .patent-card { padding: 1.1rem 1.1rem 1rem; }
+    .patent-facts { grid-template-columns: 1fr; }
+  }
+</style>

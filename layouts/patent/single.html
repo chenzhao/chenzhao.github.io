@@ -1,0 +1,51 @@
+{{- define "main" -}}
+
+{{- partial "patent-styles.html" . -}}
+{{- $isZh := eq .Language.Lang "zh" -}}
+
+<article class="patent-shell patent-detail">
+  <a class="patent-back" href="{{- .CurrentSection.RelPermalink -}}">← {{- if $isZh -}}返回 patent{{- else -}}Back to patent{{- end -}}</a>
+
+  <header class="patent-header">
+    <p class="patent-kicker">{{- if $isZh -}}专利介绍{{- else -}}Patent note{{- end -}}</p>
+    <h1>{{- .Title -}}</h1>
+    {{- with .Params.summary -}}<p class="patent-detail__summary">{{- . -}}</p>{{- end -}}
+
+    {{- if or .Params.patent_number .Params.application_number .Params.status .Params.filing_date .Params.publication_date .Params.grant_date .Params.inventors .Params.assignee -}}
+    <dl class="patent-facts not-prose">
+      {{- with .Params.patent_number -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}专利号{{- else -}}Patent number{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.application_number -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}申请号{{- else -}}Application number{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.status -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}状态{{- else -}}Status{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.filing_date -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}申请日{{- else -}}Filed{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.publication_date -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}公开日{{- else -}}Published{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.grant_date -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}授权日{{- else -}}Granted{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.inventors -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}发明人{{- else -}}Inventors{{- end -}}</dt><dd>{{- delimit . ", " -}}</dd></div>
+      {{- end -}}
+      {{- with .Params.assignee -}}
+      <div class="patent-fact"><dt>{{- if $isZh -}}申请人 / 权利人{{- else -}}Applicant / assignee{{- end -}}</dt><dd>{{- . -}}</dd></div>
+      {{- end -}}
+    </dl>
+    {{- end -}}
+
+    {{- with .Params.external_url -}}
+    <a class="patent-record-link" href="{{- . -}}" target="_blank" rel="noopener noreferrer">{{- if $isZh -}}查看公开专利记录{{- else -}}View public patent record{{- end -}} ↗</a>
+    {{- end -}}
+  </header>
+
+  <section class="patent-body">{{- .Content -}}</section>
+</article>
+
+{{- end -}}
