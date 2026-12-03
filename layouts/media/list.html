@@ -1,0 +1,79 @@
+{{- define "main" -}}
+{{- $labels := .Params.labels -}}
+{{- $data := hugo.Data.media -}}
+{{- $douban := $data.douban | default dict -}}
+{{- $movies := $douban.movies | default dict -}}
+{{- $games := $douban.games | default dict -}}
+{{- $shelves := slice
+  (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice) "source" $movies.source)
+  (dict "id" "games" "label" $labels.games "items" ($games.items | default slice) "source" $games.source)
+  (dict "id" "books" "label" $labels.books "items" ($data.books | default slice))
+-}}
+{{- $style := resources.Get "media.css" | minify | fingerprint -}}
+{{- $script := resources.Get "media.js" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+
+<h1>{{ .Title }}</h1>
+<div class="media-library not-prose" data-media-library>
+  <div class="media-controls">
+    <nav class="media-categories" aria-label="{{ $labels.categories }}">
+      {{- range $shelves }}
+      <a href="#{{ .id }}" data-media-category="{{ .id }}">
+        {{ .label }} <span>{{ len .items }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    <input class="media-search" type="search" data-media-search
+           aria-label="{{ $labels.search }}" placeholder="{{ $labels.search }}" hidden>
+  </div>
+
+  {{- range $shelf := $shelves }}
+  <section class="media-shelf" id="{{ .id }}" data-media-shelf aria-labelledby="{{ .id }}-heading">
+    <h2 class="media-shelf-heading" id="{{ .id }}-heading">{{ .label }}</h2>
+    {{- if .items }}
+    <ul class="media-grid" role="list">
+      {{- range .items }}
+      <li class="media-card" data-media-card data-title="{{ .full_title | default .title }} {{ .author }}">
+        <div class="media-cover">
+          {{- with cond (eq $shelf.id "books") .cover .cover_file }}
+          <img src="{{ . | relURL }}" alt="" width="200" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          {{- end }}
+        </div>
+        <h3 class="media-title">
+          {{- if .url }}
+          <a href="{{ .url }}" title="{{ .full_title | default .title }}">{{ .title }}</a>
+          {{- else }}
+          {{ .title }}
+          {{- end }}
+        </h3>
+        {{- with .author }}
+        <p class="media-author">{{ . }}</p>
+        {{- end }}
+        {{- if or .rating .marked_on }}
+        <div class="media-meta">
+          {{- with .rating }}
+          <span class="media-rating" role="img" aria-label="{{ $labels.rating }} {{ . }}/5">
+            <span aria-hidden="true">★ {{ . }}</span>
+          </span>
+          {{- end }}
+          {{- with .marked_on }}
+          <time datetime="{{ . }}">{{ . }}</time>
+          {{- end }}
+        </div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    <p class="media-empty" data-media-no-results role="status" hidden>{{ $labels.no_results }}</p>
+    <button class="media-more" data-media-more type="button" hidden>{{ $labels.more }}</button>
+    {{- else }}
+    <p class="media-empty">{{ $labels.empty }}</p>
+    {{- end }}
+    {{- with .source }}
+    <a class="media-source" href="{{ . }}">{{ $labels.source }} <span aria-hidden="true">↗</span></a>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{- end -}}
