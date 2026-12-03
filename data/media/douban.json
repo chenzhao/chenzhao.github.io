@@ -7218,8 +7218,213 @@
   },
   "games": {
     "source": "https://www.douban.com/people/czealot/games?action=collect",
-    "reported_total": 32,
+    "reported_total": 51,
     "items": [
+      {
+        "id": "35259036",
+        "title": "007 初露锋芒 007 First Light",
+        "url": "https://www.douban.com/game/35259036/",
+        "cover": "https://img2.doubanio.com/lpic/s35516011.jpg",
+        "rating": 3,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / NS 2 / SD / 动作 / 冒险 / 射击 / 2026-05-26 / 2026-05-26",
+        "comment": "感觉有些技巧生疏 但整体竟然也还行",
+        "cover_file": "media-covers/games/s35516011.jpg"
+      },
+      {
+        "id": "37155203",
+        "title": "鬼武者：剑之道 Onimusha: Way of the Sword",
+        "url": "https://www.douban.com/game/37155203/",
+        "cover": "https://img9.doubanio.com/lpic/s35032675.jpg",
+        "rating": 3,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / NS 2 / 动作 / 冒险 / 角色扮演 / 2026-09-04 / 2026-09-04",
+        "comment": "除了动作好可以说一无是处 但动作确实好",
+        "cover_file": "media-covers/games/s35032675.jpg"
+      },
+      {
+        "id": "36419472",
+        "title": "影之刃零 Phantom Blade Zero",
+        "url": "https://www.douban.com/game/36419472/",
+        "cover": "https://img9.doubanio.com/lpic/s35591215.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / 动作 / 冒险 / 角色扮演 / 2026-10-29 / 2026-10-29",
+        "comment": "赶上最近没空玩 没打多少 但能感觉到在努力讨好玩家",
+        "cover_file": "media-covers/games/s35591215.jpg"
+      },
+      {
+        "id": "26591426",
+        "title": "侠盗猎车手6 Grand Theft Auto VI",
+        "url": "https://www.douban.com/game/26591426/",
+        "cover": "https://img3.doubanio.com/lpic/s35536593.jpg",
+        "rating": 3,
+        "marked_on": "2026-12-04",
+        "details": "PS5 / XSX / 动作 / 冒险 / 射击 / 竞速 / 2026-11-19 / 2026-11-19",
+        "comment": "玩着玩着玩不下去了",
+        "cover_file": "media-covers/games/s35536593.jpg"
+      },
+      {
+        "id": "10729919",
+        "title": "魔兽世界 World of Warcraft",
+        "url": "https://www.douban.com/game/10729919/",
+        "cover": "https://img3.doubanio.com/lpic/s10414022.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / 角色扮演 / 大型多人在线 / 2004-11-23",
+        "cover_file": "media-covers/games/s10414022.jpg"
+      },
+      {
+        "id": "24381598",
+        "title": "星际争霸Ⅱ：虚空之遗 StarCraft II: Legacy of the Void",
+        "url": "https://www.douban.com/game/24381598/",
+        "cover": "https://img9.doubanio.com/lpic/s28395486.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / 即时战略 / 2015-11-10 / 2015-11-10",
+        "cover_file": "media-covers/games/s28395486.jpg"
+      },
+      {
+        "id": "23079363",
+        "title": "反恐精英：全球攻势 Counter-Strike: Global Offensive",
+        "url": "https://www.douban.com/game/23079363/",
+        "cover": "https://img2.doubanio.com/lpic/s27286701.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / LIN / PS3 / X360 / 射击 / 大型多人在线 / 2012-08-21",
+        "comment": "入坑",
+        "cover_file": "media-covers/games/s27286701.jpg"
+      },
+      {
+        "id": "36325335",
+        "title": "反恐精英2 Counter-Strike 2",
+        "url": "https://www.douban.com/game/36325335/",
+        "cover": "https://img3.doubanio.com/lpic/s34476908.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / LIN / 射击 / 大型多人在线 / 2023-09-27 / 2023-09-27",
+        "comment": "V 社能认真运营一下就更好了。",
+        "cover_file": "media-covers/games/s34476908.jpg"
+      },
+      {
+        "id": "10745258",
+        "title": "魔兽争霸3：冰封王座 Warcraft III: The Frozen Throne",
+        "url": "https://www.douban.com/game/10745258/",
+        "cover": "https://img9.doubanio.com/lpic/s28396296.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / 策略 / 即时战略 / 2003-07-01",
+        "cover_file": "media-covers/games/s28396296.jpg"
+      },
+      {
+        "id": "35110438",
+        "title": "双人成行 It Takes Two",
+        "url": "https://www.douban.com/game/35110438/",
+        "cover": "https://img3.doubanio.com/lpic/s33857713.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / NS 2 / PS4 / XONE / NS / SD / 动作 / 冒险 / 平台跳跃 / 益智 / 派对/聚会 / 2021-03-26 / 2021-03-26",
+        "comment": "第九艺术",
+        "cover_file": "media-covers/games/s33857713.jpg"
+      },
+      {
+        "id": "26682759",
+        "title": "巫师3：狂猎 血与酒 The Witcher 3: Wild Hunt - Blood and Wine",
+        "url": "https://www.douban.com/game/26682759/",
+        "cover": "https://img3.doubanio.com/lpic/s29296639.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / NS 2 / PS4 / XONE / NS / 动作 / 冒险 / 角色扮演 / 2016-05-31 / 2016-05-31",
+        "cover_file": "media-covers/games/s29296639.jpg"
+      },
+      {
+        "id": "26815212",
+        "title": "荒野大镖客：救赎2 Red Dead Redemption 2",
+        "url": "https://www.douban.com/game/26815212/",
+        "cover": "https://img3.doubanio.com/lpic/s29756927.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / PS4 / XONE / 动作 / 冒险 / 射击 / 2018-10-26 / 2018-10-26",
+        "comment": "作为电影很好 作为游戏不好玩",
+        "cover_file": "media-covers/games/s29756927.jpg"
+      },
+      {
+        "id": "27609956",
+        "title": "巴巴是你 Baba Is You",
+        "url": "https://www.douban.com/game/27609956/",
+        "cover": "https://img3.doubanio.com/lpic/s33444630.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / LIN / IPHN / IPAD / ANDR / NS / SD / 解谜 / 益智 / 2019-03-13 / 2019-03-13",
+        "comment": "有些关有点难了 作者什么脑洞",
+        "cover_file": "media-covers/games/s33444630.jpg"
+      },
+      {
+        "id": "35378094",
+        "title": "师父 Sifu",
+        "url": "https://www.douban.com/game/35378094/",
+        "cover": "https://img9.doubanio.com/lpic/s34118136.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / IPHN / IPAD / ANDR / PS5 / XSX / NS 2 / PS4 / XONE / NS / SD / 动作 / 冒险 / 2022-02-08",
+        "comment": "意外的佳作",
+        "cover_file": "media-covers/games/s34118136.jpg"
+      },
+      {
+        "id": "10739949",
+        "title": "时空幻境 Braid",
+        "url": "https://www.douban.com/game/10739949/",
+        "cover": "https://img9.doubanio.com/lpic/s10387874.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / LIN / IPHN / PS5 / XSX / PS4 / XONE / NS / PS3 / X360 / SD / PSP / 动作 / 冒险 / 平台跳跃 / 解谜 / 益智 / 2008-08-06",
+        "comment": "幻境",
+        "cover_file": "media-covers/games/s10387874.jpg"
+      },
+      {
+        "id": "26817154",
+        "title": "死亡搁浅 DEATH STRANDING",
+        "url": "https://www.douban.com/game/26817154/",
+        "cover": "https://img2.doubanio.com/lpic/s28812901.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PC / MAC / IPHN / IPAD / PS5 / XSX / PS4 / SD / 动作 / 冒险 / 射击 / 2019-11-08 / 2019-11-08",
+        "comment": "除了送快递有点枯燥之外，都是顶级的。",
+        "cover_file": "media-covers/games/s28812901.jpg"
+      },
+      {
+        "id": "10755521",
+        "title": "旺达与巨像 Shadow of the Colossus",
+        "url": "https://www.douban.com/game/10755521/",
+        "cover": "https://img3.doubanio.com/lpic/s29323882.jpg",
+        "rating": 4,
+        "marked_on": "2026-12-04",
+        "details": "PS4 / PS3 / PS2 / 动作 / 冒险 / 2005-10-18",
+        "comment": "晚得太晚了, 操作有点累",
+        "cover_file": "media-covers/games/s29323882.jpg"
+      },
+      {
+        "id": "30245105",
+        "title": "只狼：影逝二度 Sekiro: Shadows Die Twice",
+        "url": "https://www.douban.com/game/30245105/",
+        "cover": "https://img3.doubanio.com/lpic/s29978913.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "PC / PS5 / XSX / PS4 / XONE / SD / 动作 / 冒险 / 2019-03-22 / 2019-03-22",
+        "comment": "第九艺术",
+        "cover_file": "media-covers/games/s29978913.jpg"
+      },
+      {
+        "id": "10764408",
+        "title": "吞食天地2：诸葛孔明传 天地を喰らうII 諸葛孔明伝",
+        "url": "https://www.douban.com/game/10764408/",
+        "cover": "https://img3.doubanio.com/lpic/s29302939.jpg",
+        "rating": 5,
+        "marked_on": "2026-12-04",
+        "details": "NES / 角色扮演 / 1991-04-05",
+        "comment": "数值稳定 战斗体系完备 完美 RPG",
+        "cover_file": "media-covers/games/s29302939.jpg"
+      },
       {
         "id": "26615817",
         "title": "血源诅咒：老猎人版 Bloodborne: The Old Hunters Edition",
@@ -9572,5 +9777,5 @@
       }
     ]
   },
-  "fetched_at": "2026-12-03T16:06:40+00:00"
+  "fetched_at": "2026-12-03T16:44:46+00:00"
 }
