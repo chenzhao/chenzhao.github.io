@@ -1,0 +1,11 @@
+{{/* Only accepts escaped HTML rendered by publication-venue.html. Keep tags
+     intact so matching text in a link URL can never change the URL itself. */}}
+{{- $label := `\b(?:CVPR|ICCV|ECCV|NeurIPS|ICML|ICLR|AAAI|IJCAI|WWW|(?:ACM )?MM|KDD|VLDB|SIGMOD|ICDE|DASFAA|CIKM|WACV|ACL|EMNLP|NAACL|MICCAI|ICRA|IROS)[ \t]+(?:19|20)\d{2}\b` -}}
+{{- $pattern := printf `(\(%s[^()]*\)|%s(?:[ \t]+(?:Highlight|Findings|Demo|Best Regular Research Paper Award|Excellent Demonstration Award|Excellent Demo Award)\b)?)` $label $label -}}
+{{- range findRE `<[^>]*>|[^<]+` . -}}
+  {{- if strings.HasPrefix . "<" -}}
+    {{- . | safeHTML -}}
+  {{- else -}}
+    {{- replaceRE $pattern `<strong class="publication-venue-label">${1}</strong>` . | safeHTML -}}
+  {{- end -}}
+{{- end -}}

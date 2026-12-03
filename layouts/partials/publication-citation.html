@@ -1,0 +1,15 @@
+{{- if and (reflect.IsMap .) (or (isset . "title") (isset . "details")) -}}
+  {{- $title := strings.TrimSpace (default "" .title) -}}
+  {{- $details := strings.TrimSpace (default "" .details) -}}
+  {{- with $title -}}
+    <cite class="publication-venue-title">{{ partial "publication-venue.html" (dict "text" . "links" $.links) }}</cite>
+  {{- end -}}
+  {{- with $details -}}
+    {{- if $title }}, {{ end -}}<span class="publication-venue-details">{{ partial "publication-venue.html" (dict "text" . "links" $.links) }}</span>
+  {{- end -}}
+  {{- with or $details $title -}}
+    {{- if not (findRE "[.!?]$" .) -}}.{{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- partial "publication-venue-emphasis.html" (partial "publication-venue.html" .) -}}
+{{- end -}}

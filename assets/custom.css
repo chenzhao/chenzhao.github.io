@@ -181,3 +181,32 @@
   font-size: 16px;
   line-height: 1.75;
 }
+
+.publication-list > li {
+  font-size: .8125rem;
+}
+
+.publication-label {
+  margin-bottom: .125rem;
+  color: #41483e;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.publication-author-self {
+  color: #5c6359;
+  font-weight: 600;
+}
+
+.publication-venue-title {
+  font-style: italic;
+}
+
+/* Keep the label typography; only restore the underline after Paper's reset. */
+.publication-label:not(#paper-reset):not(#paper-reset) a,
+.publication-title {
+  text-decoration: underline;
+  text-underline-offset: .13em;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,39 @@
+{{- define "main" -}}
+{{- $publications := .Site.Data.cv.publications -}}
+{{- if not $publications -}}
+  {{- errorf "Missing publication source: cv/content/publications.json" -}}
+{{- else -}}
+  {{- if not (reflect.IsSlice $publications.items) -}}
+    {{- errorf "cv/content/publications.json must contain an items list" -}}
+  {{- end -}}
+
+  <h1>{{ .Title }}</h1>
+  <ul class="publication-list" style="list-style: none; padding-inline-start: 0;" role="list" lang="en">
+    {{- range $publications.items }}
+      <li style="margin-bottom: 1.5rem; padding-inline-start: 0;">
+        {{- $title := replaceRE "\\s+" " " .title -}}
+        {{- $venue := .venue -}}
+        {{- if reflect.IsMap $venue -}}
+          {{- with strings.TrimSpace (default "" $venue.label) -}}
+            <div class="publication-label not-prose">{{ partial "publication-venue.html" (dict "text" . "links" $venue.links) }}</div>
+          {{- end -}}
+        {{- end -}}
+        <a class="publication-title"{{ if and .href (findRE "(?i)^https?://" .href) }} href="{{ .href }}" target="_blank" rel="noopener noreferrer"{{ end }}>{{ $title }}</a>
+        <div>
+          {{- range $index, $author := .authors -}}
+            {{- if $index }}; {{ end -}}
+            {{- if eq $author $publications.highlightAuthor -}}
+              <span class="publication-author-self">{{ $author }}</span>
+            {{- else -}}
+              {{ $author }}
+            {{- end -}}
+          {{- end -}}
+        </div>
+        <div>
+          {{- partial "publication-citation.html" $venue -}}
+        </div>
+      </li>
+    {{- end }}
+  </ul>
+{{- end -}}
+{{- end -}}

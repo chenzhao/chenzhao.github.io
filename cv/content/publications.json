@@ -1,0 +1,378 @@
+{
+  "highlightAuthor": "Chen, Zhao",
+  "items": [
+    {
+      "title": "Pivot: Pathology Vision Ontology Text Alignment",
+      "authors": [
+        "Long, Hanlin",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "label": "AAAI 2027, to appear"
+      },
+      "href": "",
+      "_cvId": "r_752408130834cf2da956"
+    },
+    {
+      "title": "LACONIC: Scaling up Pathology Visual-Language Pretraining Data with Numerous Images and Limited Captions",
+      "authors": [
+        "Long, Hanlin",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "label": "AAAI 2027, to appear"
+      },
+      "href": "",
+      "_cvId": "r_f93b88e4e165b959200f"
+    },
+    {
+      "title": "Less Evidence, Better Answering:\nGain-Aware Minimal Evidence Subset Selection\nfor Medical QA",
+      "authors": [
+        "Guo, Songyue",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Advances in Neural Information Processing Systems",
+        "label": "NeurIPS 2026, to appear"
+      },
+      "href": "https://neurips.cc/virtual/2026/loc/sydney/poster/152857",
+      "_cvId": "r_5bcc699fe1eb01945791"
+    },
+    {
+      "title": "Beyond Generic Alignment: Diagnostic Principle–Guided Instance-Concept Alignment for Few-shot Whole Slide Image Classification",
+      "authors": [
+        "Guo, Pengyu",
+        "Wang, Liping",
+        "Wang, Jiachuan",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the 34th ACM International Conference on Multimedia",
+        "details": "2026, pp. 2596–2604",
+        "label": "MM 2026"
+      },
+      "href": "https://dl.acm.org/doi/abs/10.1145/3767308.3836235",
+      "_cvId": "r_4b71da2a8143ca4f8491"
+    },
+    {
+      "title": "URICA: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:hqOjcs7Dif8C",
+      "authors": [
+        "Su, Ri",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+        "details": "2026, pp. 32777–32786",
+        "label": "CVPR 2026 Highlight"
+      },
+      "_cvId": "r_8249552089dc7ac982c1"
+    },
+    {
+      "title": "KAMP: Knowledge-Anchored Multimodal Pretraining Framework for Medical Image Representation",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:0EnyYjriUFMC",
+      "authors": [
+        "Huang, Feiyu",
+        "Li, Jia",
+        "Chen, Zhao",
+        "Wu, Yang",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+        "details": "2026, pp. 21067–21077",
+        "label": "CVPR 2026"
+      },
+      "_cvId": "r_a525ea3201290ae7b9d2"
+    },
+    {
+      "title": "PaM-MIL: Proliferation and Metastasis Enhanced Localization for Multiple Instance Learning on Pathology Images",
+      "authors": [
+        "Guo, Pengyu",
+        "Wang, Jiachuan",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Wang, Liping",
+        "Jiang, Tingyi",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Findings",
+        "details": "2026, pp. 5305–5314",
+        "label": "CVPR 2026 Findings"
+      },
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&sortby=pubdate&citation_for_view=hx6qq5QAAAAJ:5nxA0vEk-isC",
+      "_cvId": "r_478f31b34a07b7ab3aec"
+    },
+    {
+      "title": "CytoCrowd: A Multi-Annotator Benchmark Dataset for Cytology Image Analysis",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&sortby=pubdate&citation_for_view=hx6qq5QAAAAJ:Se3iqnhoufwC",
+      "authors": [
+        "Si, Yonghao",
+        "Zeng, Xingyuan",
+        "Chen, Zhao",
+        "Zheng, Libin",
+        "Cao, Caleb Chen",
+        "Chen, Lei",
+        "Yin, Jian"
+      ],
+      "venue": {
+        "title": "Proceedings of the ACM Web Conference 2026",
+        "details": "pp. 8485–8488",
+        "label": "WWW 2026"
+      },
+      "_cvId": "r_6b9399dd739d0c39401b"
+    },
+    {
+      "title": "HIRES: A Hierarchical Retrieval Framework for Flexible Whole Slide Image Navigation",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&sortby=pubdate&citation_for_view=hx6qq5QAAAAJ:UebtZRa9Y70C",
+      "authors": [
+        "Si, Yonghao",
+        "Zhang, Xinyu",
+        "Chen, Zhao",
+        "Su, Ri",
+        "Zheng, Libin",
+        "Cao, Caleb Chen",
+        "Chen, Lei",
+        "Yin, Jian"
+      ],
+      "venue": {
+        "title": "Expert Systems with Applications",
+        "details": "Vol. 327, Article 132867, 2026",
+        "label": "ESWA 2026"
+      },
+      "selected": false,
+      "_cvId": "r_4f68d5e1a6bdfb027ea8"
+    },
+    {
+      "title": "FQora: Towards Fair and Quality-based Online Data Marketplace",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:ufrVoPGSRksC",
+      "authors": [
+        "Guo, Songyue",
+        "Li, Maocheng",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Companion Proceedings of the ACM on Web Conference 2025",
+        "details": "pp. 2839–2842",
+        "label": "WWW 2025 Demo"
+      },
+      "_cvId": "r_5f9b59adeab51b13cebb"
+    },
+    {
+      "title": "From Sancus to Sancus q: Staleness and Quantization-Aware Full-Graph Decentralized Training in Graph Neural Networks",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:WF5omc3nYNoC",
+      "authors": [
+        "Peng, Jingshu",
+        "Liu, Qiyu",
+        "Chen, Zhao",
+        "Shao, Yingxia",
+        "Shen, Yanyan",
+        "Chen, Lei",
+        "Cao, Jiannong"
+      ],
+      "venue": {
+        "title": "The VLDB Journal",
+        "details": "Vol. 34, No. 2, Article 22, 2025",
+        "label": "VLDB J. 2025"
+      },
+      "selected": false,
+      "_cvId": "r_db59d005bb529ac7e5f6"
+    },
+    {
+      "title": "CPWS: Confident Programmatic Weak Supervision for High-Quality Data Labeling",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:eQOLeE2rZwMC",
+      "authors": [
+        "Ruan, Shulan",
+        "Liu, Huijie",
+        "Chen, Zhao",
+        "Feng, Bin",
+        "Zhang, Kun",
+        "Cao, Caleb Chen",
+        "Chen, Enhong",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "ACM Transactions on Information Systems",
+        "details": "Vol. 43, No. 4, Article 87, 26 pages, 2025",
+        "label": "ACM TOIS 2025"
+      },
+      "_cvId": "r_81b114461767c823ce7c"
+    },
+    {
+      "title": "SANCUS: Staleness-Aware Communication-Avoiding Full-Graph Decentralized Training in Large-Scale Graph Neural Networks",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:qjMakFHDy7sC",
+      "authors": [
+        "Peng, Jingshu",
+        "Chen, Zhao",
+        "Shao, Yingxia",
+        "Shen, Yanyan",
+        "Chen, Lei",
+        "Cao, Jiannong"
+      ],
+      "venue": {
+        "title": "Proceedings of the VLDB Endowment",
+        "details": "Vol. 15, No. 9, pp. 1937–1950, 2022",
+        "label": "VLDB 2022 Best Regular Research Paper Award",
+        "links": [
+          {
+            "text": "VLDB 2022 Best Regular Research Paper Award",
+            "href": "https://cse.hkust.edu.hk/News/VLDB2022/",
+            "newTab": true
+          }
+        ]
+      },
+      "selected": true,
+      "_cvId": "r_462ffb41b3fc00a43315"
+    },
+    {
+      "title": "Fair Task Assignment in Spatial Crowdsourcing",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:IjCSPb-OGe4C",
+      "authors": [
+        "Chen, Zhao",
+        "Cheng, Peng",
+        "Chen, Lei",
+        "Lin, Xuemin",
+        "Shahabi, Cyrus"
+      ],
+      "venue": {
+        "title": "Proceedings of the VLDB Endowment",
+        "details": "Vol. 13, No. 11, pp. 2479–2492, 2020",
+        "label": "VLDB 2020"
+      },
+      "selected": false,
+      "_cvId": "r_c6b05f95a02f3256fb62"
+    },
+    {
+      "title": "Minimizing Maximum Delay of Task Assignment in Spatial Crowdsourcing",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:9yKSN-GCB0IC",
+      "authors": [
+        "Chen, Zhao",
+        "Cheng, Peng",
+        "Zeng, Yuxiang",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "2019 IEEE 35th International Conference on Data Engineering",
+        "details": "pp. 1454–1465",
+        "label": "ICDE 2019"
+      },
+      "selected": false,
+      "_cvId": "r_d96d73fcb29ce2704370"
+    },
+    {
+      "title": "Knowledge Base Enhancement via Data Facts and Crowdsourcing",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:zYLM7Y9cAGgC",
+      "authors": [
+        "Jiang, Linnan",
+        "Chen, Lei",
+        "Chen, Zhao"
+      ],
+      "venue": {
+        "title": "2018 IEEE 34th International Conference on Data Engineering",
+        "details": "pp. 1109–1119",
+        "label": "ICDE 2018"
+      },
+      "selected": false,
+      "_cvId": "r_3d926c34d87a89faf447"
+    },
+    {
+      "title": "Effective Solution for Labeling Candidates with a Proper Ration for Efficient Crowdsourcing",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:_FxGoFyzp5QC",
+      "authors": [
+        "Chen, Zhao",
+        "Cheng, Peng",
+        "Zhang, Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "title": "Database Systems for Advanced Applications",
+        "details": "Part II, Lecture Notes in Computer Science, Vol. 10828, Springer, 2018, pp. 386–394",
+        "label": "DASFAA 2018"
+      },
+      "selected": false,
+      "_cvId": "r_70c2f651b6425a55161d"
+    },
+    {
+      "title": "Reliable Diversity-Based Spatial Crowdsourcing by Moving Workers",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:UeHWp8X0CEIC",
+      "authors": [
+        "Cheng, Peng",
+        "Lian, Xiang",
+        "Chen, Zhao",
+        "Fu, Rui",
+        "Chen, Lei",
+        "Han, Jinsong",
+        "Zhao, Jizhong"
+      ],
+      "venue": {
+        "title": "Proceedings of the VLDB Endowment",
+        "details": "Vol. 8, No. 10, pp. 1022–1033, 2015",
+        "label": "VLDB 2015"
+      },
+      "selected": false,
+      "_cvId": "r_d5ed9a43bb09575a0f4c"
+    },
+    {
+      "title": "gMission: A General Spatial Crowdsourcing Platform",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:2osOgNQ5qMEC",
+      "authors": [
+        "Chen, Zhao",
+        "Fu, Rui",
+        "Zhao, Ziyuan",
+        "Liu, Zheng",
+        "Xia, Leihao",
+        "Chen, Lei",
+        "Cheng, Peng",
+        "Cao, Chen",
+        "Tong, Yongxin",
+        "Zhang, Chen"
+      ],
+      "venue": {
+        "title": "Proceedings of the VLDB Endowment",
+        "details": "Vol. 7, No. 13, pp. 1629–1632, 2014",
+        "label": "VLDB 2014 Excellent Demonstration Award",
+        "links": [
+          {
+            "text": "VLDB 2014 Excellent Demonstration Award",
+            "href": "https://seng.hkust.edu.hk/news/20140919/computer-science-team-awarded-acm-vldb-2014-excellent-demonstration-award",
+            "newTab": true
+          }
+        ]
+      },
+      "_cvId": "r_2c4f0cb8b95536869fae"
+    },
+    {
+      "title": "C-DMr: Crowd-Powered Decision Maker for Real World Knapsack Problems",
+      "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&citation_for_view=hx6qq5QAAAAJ:Tyk-4Ss8FVUC",
+      "authors": [
+        "Xia, Leihao",
+        "Cao, Caleb Chen",
+        "Chen, Lei",
+        "Chen, Zhao"
+      ],
+      "venue": {
+        "title": "2014 IEEE 30th International Conference on Data Engineering",
+        "details": "pp. 1174–1177",
+        "label": "ICDE 2014 Demo"
+      },
+      "selected": false,
+      "_cvId": "r_c819c77155ebd597c821"
+    }
+  ]
+}
