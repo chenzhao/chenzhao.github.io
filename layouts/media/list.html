@@ -4,10 +4,12 @@
 {{- $douban := $data.douban | default dict -}}
 {{- $movies := $douban.movies | default dict -}}
 {{- $games := $douban.games | default dict -}}
+{{- $books := $douban.books | default dict -}}
+{{- $bookItems := ($books.items | default slice) | append ($data.books | default slice) -}}
 {{- $shelves := slice
   (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice) "source" $movies.source)
   (dict "id" "games" "label" $labels.games "items" ($games.items | default slice) "source" $games.source)
-  (dict "id" "books" "label" $labels.books "items" ($data.books | default slice))
+  (dict "id" "books" "label" $labels.books "items" $bookItems "source" $books.source)
 -}}
 {{- $style := resources.Get "media.css" | minify | fingerprint -}}
 {{- $script := resources.Get "media.js" | minify | fingerprint -}}
@@ -36,7 +38,11 @@
       {{- range .items }}
       <li class="media-card" data-media-card data-title="{{ .full_title | default .title }} {{ .author }}">
         <div class="media-cover">
-          {{- with cond (eq $shelf.id "books") .cover .cover_file }}
+          {{- $cover := .cover_file -}}
+          {{- if and (eq $shelf.id "books") (not .id) -}}
+            {{- $cover = .cover -}}
+          {{- end -}}
+          {{- with $cover }}
           <img src="{{ . | relURL }}" alt="" width="200" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           {{- end }}
         </div>

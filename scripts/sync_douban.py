@@ -3,7 +3,7 @@
 # dependencies = ["beautifulsoup4==4.14.3"]
 # ///
 
-"""Back up the public watched and played lists and cover thumbnails."""
+"""Back up public Douban reading, game, and film & TV records and covers."""
 
 import argparse
 import json
@@ -15,7 +15,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPCookieProcessor, Request, build_opener, urlopen
 
 from bs4 import BeautifulSoup
 
@@ -28,6 +28,7 @@ IMAGE_SIGNATURES = {
     ".jpg": b"\xff\xd8\xff",
     ".jpeg": b"\xff\xd8\xff",
     ".png": b"\x89PNG\r\n\x1a\n",
+    ".webp": b"RIFF",
 }
 COLLECTIONS = {
     "movies": (
@@ -40,17 +41,22 @@ COLLECTIONS = {
         r"玩过的游戏",
         ".game-list > .common-item",
     ),
+    "books": (
+        "https://book.douban.com/people/{account}/collect",
+        r"读过的书",
+        ".subject-item",
+    ),
 }
 
 
-def fetch(url, *, referer=None):
+def fetch(url, *, referer=None, open_url=urlopen):
     headers = {"User-Agent": "PersonalSiteArchive/1.0"}
     if referer:
         headers["Referer"] = referer
     request = Request(url, headers=headers)
     for attempt in range(2):
         try:
-            with urlopen(request, timeout=20) as response:
+            with open_url(request, timeout=20) as response:
                 return response.read(), response.url
         except HTTPError as error:
             if attempt or error.code not in (500, 502, 503, 504):
@@ -67,12 +73,16 @@ def text(node):
 
 def parse_entry(row, kind):
     movie = kind == "movies"
-    link = row.select_one(".title a[href]")
-    host = "movie.douban.com" if movie else "www.douban.com"
-    category = "subject" if movie else "game"
+    book = kind == "books"
+    game = kind == "games"
+    link = row.select_one("h2 a[href]" if book else ".title a[href]")
+    host = urlsplit(COLLECTIONS[kind][0]).netloc
+    category = "game" if game else "subject"
     subject = urlsplit(link["href"]) if link else None
     match = subject and re.fullmatch(rf"/{category}/(\d+)/?", subject.path)
     title = text(link.select_one("em") if link and movie else link) or text(link)
+    if link and book:
+        title = link.get("title", "").strip() or title
     if not (match and subject.netloc == host and subject.scheme == "https" and title):
         raise ValueError(f"Missing or invalid {kind} title or subject link")
 
@@ -92,29 +102,34 @@ def parse_entry(row, kind):
         if image.scheme == "https" and (image.hostname or "").endswith(".doubanio.com"):
             entry["cover"] = image.geturl()
 
-    rating = row.select_one("span[class^='rating']" if movie else ".rating-star")
-    rating_pattern = r"rating([1-5])-t" if movie else r"allstar([1-5])0"
+    rating = row.select_one(".rating-star" if game else "span[class^='rating']")
+    rating_pattern = r"allstar([1-5])0" if game else r"rating([1-5])-t"
     if rating:
         score = re.search(rf"\b{rating_pattern}\b", " ".join(rating.get("class", [])))
         if score:
             entry["rating"] = int(score[1])
 
-    date = text(row.select_one(".date"))
+    date = text(row.select_one(".date")).removesuffix(" 读过").rstrip()
     if date:
         entry["marked_on"] = date
 
-    if not movie:
+    if game:
         rating_info = row.select_one(".rating-info")
         if rating_info:
             rating_info.decompose()
-    metadata = text(row.select_one(".intro" if movie else ".desc"))
+    metadata_selector = {"movies": ".intro", "games": ".desc", "books": ".pub"}[kind]
+    metadata = text(row.select_one(metadata_selector))
     if metadata:
         entry["details"] = metadata
+        if book and " / " in metadata:
+            author = metadata.split(" / ", 1)[0].strip()
+            if author and not re.search(r"(?:出版社|出版公司|印书馆|书局)$", author):
+                entry["author"] = author
 
     tags = text(row.select_one(".tags"))
     if tags:
         entry["tags"] = re.sub(r"^标签[：:]\s*", "", tags)
-    comment = row.select_one(".comment" if movie else ".content > div:not([class])")
+    comment = row.select_one(".content > div:not([class])" if game else ".comment")
     if comment and comment.get_text(strip=True):
         for line_break in comment.select("br"):
             line_break.replace_with("\n")
@@ -143,13 +158,20 @@ def collect(account, kind):
     offset = 0
     entries = []
     seen_ids = set()
+    referer = None
+    open_url = urlopen
+    if kind == "books":
+        # Start the anonymous visit from the public profile that links to the reading list.
+        referer = f"https://www.douban.com/people/{account}/"
+        open_url = build_opener(HTTPCookieProcessor()).open
+        fetch(referer, open_url=open_url)
     while url:
         parameters = validate_list_url(url, source_url, kind)
         if parameters.get("start", ["0"]) != [str(offset)]:
             raise ValueError(f"Unexpected {kind} page offset: {url}")
         if entries:
             time.sleep(1.2)
-        body, response_url = fetch(url)
+        body, response_url = fetch(url, referer=referer, open_url=open_url)
         if validate_list_url(response_url, source_url, kind) != parameters:
             raise ValueError(f"Unexpected {kind} list redirect: {response_url}")
         soup = BeautifulSoup(body, "html.parser")
@@ -176,6 +198,8 @@ def collect(account, kind):
         if bool(next_page) != (offset < total):
             raise ValueError(f"Incomplete {kind} pagination at {response_url}")
         url = urljoin(response_url, next_page["href"]) if next_page else None
+        if referer:
+            referer = response_url
         print(f"{kind}: {len(entries)}/{total}", flush=True)
 
     if len(entries) < total:
@@ -200,7 +224,8 @@ def store_cover(entry, kind, referer, static_dir):
         return False
     original = urlsplit(entry["cover"])
     filename = Path(original.path).name
-    signature = IMAGE_SIGNATURES.get(Path(filename).suffix.lower())
+    extension = Path(filename).suffix.lower()
+    signature = IMAGE_SIGNATURES.get(extension)
     if not (
         original.scheme == "https"
         and (original.hostname or "").endswith(".doubanio.com")
@@ -216,7 +241,7 @@ def store_cover(entry, kind, referer, static_dir):
             payload, _ = fetch(entry["cover"], referer=referer)
         except OSError:
             return False
-        if not payload.startswith(signature):
+        if not payload.startswith(signature) or (extension == ".webp" and payload[8:12] != b"WEBP"):
             return False
         write_atomic(destination, payload)
     entry["cover_file"] = relative.as_posix()
@@ -225,8 +250,7 @@ def store_cover(entry, kind, referer, static_dir):
 
 def store_covers(collections, static_dir=STATIC):
     with ThreadPoolExecutor(max_workers=2) as workers:
-        for kind in COLLECTIONS:
-            collection = collections[kind]
+        for kind, collection in collections.items():
             source = urlsplit(collection["source"])
             referer = f"{source.scheme}://{source.netloc}/"
             items = collection["items"]
@@ -254,14 +278,21 @@ def save_snapshot(destination, collections):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("account", help="Douban profile ID, such as czealot")
+    parser.add_argument("--only", choices=COLLECTIONS, help="Refresh one collection")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.account):
         parser.error("Provide the ID from /people/<id>/")
     try:
         collections = {"account": args.account}
-        for kind in COLLECTIONS:
-            collections[kind] = collect(args.account, kind)
-        store_covers(collections)
+        if args.only and DESTINATION.exists():
+            collections = json.loads(DESTINATION.read_text(encoding="utf-8"))
+            if collections.get("account") != args.account:
+                raise ValueError("The existing snapshot belongs to a different Douban account")
+            collections.pop("fetched_at", None)
+        kinds = [args.only] if args.only else COLLECTIONS
+        refreshed = {kind: collect(args.account, kind) for kind in kinds}
+        store_covers(refreshed)
+        collections.update(refreshed)
         save_snapshot(DESTINATION, collections)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Douban import failed: {error}\n")
