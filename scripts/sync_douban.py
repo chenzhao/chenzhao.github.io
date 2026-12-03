@@ -3,7 +3,7 @@
 # dependencies = ["beautifulsoup4==4.14.3"]
 # ///
 
-"""Back up public Douban reading, game, and film & TV records and covers."""
+"""Back up public Douban media marks, reviews, and cover thumbnails."""
 
 import argparse
 import json
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = ROOT / "data/media/douban.json"
 STATIC = ROOT / "static"
 PAGE_SIZE = 15
+REVIEW_PAGE_SIZE = 10
 IMAGE_SIGNATURES = {
     ".jpg": b"\xff\xd8\xff",
     ".jpeg": b"\xff\xd8\xff",
@@ -46,6 +47,16 @@ COLLECTIONS = {
         r"读过的书",
         ".subject-item",
     ),
+    "reviews": (
+        "https://www.douban.com/people/{account}/reviews",
+        r"的评论",
+        ".review-list .review-item",
+    ),
+}
+REVIEW_SUBJECTS = {
+    ("movie.douban.com", "subject"): "movies",
+    ("book.douban.com", "subject"): "books",
+    ("www.douban.com", "game"): "games",
 }
 
 
@@ -69,6 +80,12 @@ def fetch(url, *, referer=None, open_url=urlopen):
 
 def text(node):
     return node.get_text(" ", strip=True) if node else ""
+
+
+def text_with_breaks(node):
+    for line_break in node.select("br"):
+        line_break.replace_with("\n")
+    return node.get_text().strip()
 
 
 def parse_entry(row, kind):
@@ -131,13 +148,84 @@ def parse_entry(row, kind):
         entry["tags"] = re.sub(r"^标签[：:]\s*", "", tags)
     comment = row.select_one(".content > div:not([class])" if game else ".comment")
     if comment and comment.get_text(strip=True):
-        for line_break in comment.select("br"):
-            line_break.replace_with("\n")
-        entry["comment"] = comment.get_text().strip()
+        entry["comment"] = text_with_breaks(comment)
+        comment_id = comment.get("data-cid") or row.get("data-cid")
+        if comment_id and re.fullmatch(r"\d+", comment_id):
+            entry["comment_id"] = comment_id
     return entry
 
 
-def validate_list_url(url, source_url, kind):
+def parse_review_reference(row, profile):
+    author = row.select_one(".main-hd a.name[href]")
+    link = row.select_one(".main-bd h2 a[href]")
+    subject_link = row.select_one("a.subject-img[href]")
+    if not (author and author["href"].rstrip("/") == profile.rstrip("/") and link and subject_link):
+        raise ValueError("Cannot identify the author or subject of a Douban review")
+    review = urlsplit(link["href"])
+    subject = urlsplit(subject_link["href"])
+    review_id = re.fullmatch(r"/review/(\d+)/?", review.path)
+    subject_id = re.fullmatch(r"/([a-z-]+)/(\d+)/?", subject.path)
+    if not (
+        review.scheme == subject.scheme == "https"
+        and review.netloc.endswith(".douban.com")
+        and subject.netloc.endswith(".douban.com")
+        and review_id and subject_id and text(link)
+    ):
+        raise ValueError(f"Unexpected Douban review or subject URL: {link['href']}")
+    kind = REVIEW_SUBJECTS.get((subject.netloc, subject_id[1]))
+    if not kind:
+        return {"id": review_id[1]}
+
+    entry = {
+        "id": review_id[1],
+        "kind": kind,
+        "subject_id": subject_id[2],
+        "subject_url": f"https://{subject.netloc}/{subject_id[1]}/{subject_id[2]}/",
+        "title": text(link),
+        "url": f"https://{review.netloc}/review/{review_id[1]}/",
+    }
+    if publication := text(row.select_one(".main-hd .main-meta")):
+        entry["published_at"] = publication
+    rating = row.select_one(".main-hd .main-title-rating")
+    if rating:
+        score = re.search(r"\ballstar([1-5])0\b", " ".join(rating.get("class", [])))
+        if score:
+            entry["rating"] = int(score[1])
+    if row.select_one(".spoiler-tip"):
+        entry["spoiler"] = True
+    return entry
+
+
+def complete_reviews(entries, profile, source_url, open_url):
+    reviews = []
+    for entry in entries:
+        if "kind" not in entry:
+            continue
+        time.sleep(1.2)
+        body, response_url = fetch(entry["url"], referer=source_url, open_url=open_url)
+        validate_url(response_url, entry["url"], "review")
+        page = BeautifulSoup(body, "html.parser")
+        content = page.select_one(".review-content")
+        by_author = any(
+            link["href"].rstrip("/") == profile.rstrip("/")
+            for link in page.select(".main-hd a[href]")
+        )
+        if not (content and by_author and text(content)):
+            raise ValueError(f"Cannot read the full public review: {entry['url']}")
+        if title := text(page.select_one("h1 [property='v:summary']")):
+            entry["title"] = title
+        if page.select_one(".spoiler"):
+            entry["spoiler"] = True
+        for paragraph in content.select("p, blockquote, div, li, h2, h3, h4"):
+            paragraph.insert_after("\n\n")
+        lines = (line.strip() for line in text_with_breaks(content).splitlines())
+        entry["body"] = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+        reviews.append(entry)
+        print(f"Review {entry['id']}: full text archived", flush=True)
+    return reviews
+
+
+def validate_url(url, source_url, kind):
     expected, actual = urlsplit(source_url), urlsplit(url)
     parameters = parse_qs(actual.query)
     if (
@@ -158,21 +246,23 @@ def collect(account, kind):
     offset = 0
     entries = []
     seen_ids = set()
+    profile = f"https://www.douban.com/people/{account}/"
+    page_size = REVIEW_PAGE_SIZE if kind == "reviews" else PAGE_SIZE
     referer = None
     open_url = urlopen
-    if kind == "books":
-        # Start the anonymous visit from the public profile that links to the reading list.
-        referer = f"https://www.douban.com/people/{account}/"
+    if kind in ("books", "reviews"):
+        # Open the public profile before following links to the lists.
+        referer = profile
         open_url = build_opener(HTTPCookieProcessor()).open
-        fetch(referer, open_url=open_url)
+        fetch(profile, open_url=open_url)
     while url:
-        parameters = validate_list_url(url, source_url, kind)
+        parameters = validate_url(url, source_url, kind)
         if parameters.get("start", ["0"]) != [str(offset)]:
             raise ValueError(f"Unexpected {kind} page offset: {url}")
         if entries:
             time.sleep(1.2)
         body, response_url = fetch(url, referer=referer, open_url=open_url)
-        if validate_list_url(response_url, source_url, kind) != parameters:
+        if validate_url(response_url, source_url, kind) != parameters:
             raise ValueError(f"Unexpected {kind} list redirect: {response_url}")
         soup = BeautifulSoup(body, "html.parser")
         count = re.search(rf"{heading}\s*[(（]([\d,]+)[)）]", text(soup.select_one("h1")))
@@ -184,17 +274,17 @@ def collect(account, kind):
         elif page_total != total:
             raise ValueError(f"The {kind} list changed during the import")
         rows = soup.select(row_selector)
-        slots = min(PAGE_SIZE, total - offset)
+        slots = min(page_size, total - offset)
         if len(rows) > slots or (not rows and slots > 0):
             raise ValueError(f"Unexpected number of {kind} entries at {url}")
         for row in rows:
-            entry = parse_entry(row, kind)
+            entry = parse_review_reference(row, profile) if kind == "reviews" else parse_entry(row, kind)
             if entry["id"] in seen_ids:
                 raise ValueError(f"Duplicate {kind} entry {entry['id']}")
             entries.append(entry)
             seen_ids.add(entry["id"])
         next_page = soup.select_one(".paginator .next a[href]")
-        offset += PAGE_SIZE
+        offset += page_size
         if bool(next_page) != (offset < total):
             raise ValueError(f"Incomplete {kind} pagination at {response_url}")
         url = urljoin(response_url, next_page["href"]) if next_page else None
@@ -204,6 +294,8 @@ def collect(account, kind):
 
     if len(entries) < total:
         print(f"{kind}: {total - len(entries)} entries absent from the public pages", flush=True)
+    if kind == "reviews":
+        entries = complete_reviews(entries, profile, source_url, open_url)
     return {"source": source_url, "reported_total": total, "items": entries}
 
 
@@ -251,6 +343,8 @@ def store_cover(entry, kind, referer, static_dir):
 def store_covers(collections, static_dir=STATIC):
     with ThreadPoolExecutor(max_workers=2) as workers:
         for kind, collection in collections.items():
+            if kind == "reviews":
+                continue
             source = urlsplit(collection["source"])
             referer = f"{source.scheme}://{source.netloc}/"
             items = collection["items"]
