@@ -1,3 +1,9 @@
+{{- define "media-comment-lines" -}}
+  {{- range $index, $line := split . "\n" -}}
+    {{- if $index }}<br>{{ end -}}{{- $line -}}
+  {{- end -}}
+{{- end -}}
+
 {{- define "main" -}}
 {{- $labels := .Params.labels -}}
 {{- $data := hugo.Data.media -}}
@@ -5,6 +11,8 @@
 {{- $movies := $douban.movies | default dict -}}
 {{- $games := $douban.games | default dict -}}
 {{- $books := $douban.books | default dict -}}
+{{- $reviewArchive := $douban.reviews | default dict -}}
+{{- $reviews := $reviewArchive.items | default slice -}}
 {{- $bookItems := ($books.items | default slice) | append ($data.books | default slice) -}}
 {{- $shelves := slice
   (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice))
@@ -31,11 +39,14 @@
   </div>
 
   {{- range $shelf := $shelves }}
+  {{- $shelfReviews := where $reviews "kind" .id -}}
+  {{- $workIDs := slice -}}
   <section class="media-shelf" id="{{ .id }}" data-media-shelf aria-labelledby="{{ .id }}-heading">
     <h2 class="media-shelf-heading" id="{{ .id }}-heading">{{ .label }}</h2>
     {{- if .items }}
     <ul class="media-grid" role="list">
       {{- range .items }}
+      {{- with .id }}{{ $workIDs = $workIDs | append . }}{{ end -}}
       <li class="media-card" data-media-card data-title="{{ .full_title | default .title }} {{ .author }}">
         <div class="media-cover">
           {{- $cover := .cover_file -}}
@@ -68,6 +79,19 @@
           {{- end }}
         </div>
         {{- end }}
+        {{- $itemReviews := where $shelfReviews "subject_id" .id -}}
+        {{- if or .comment $itemReviews }}
+        <div class="media-comments">
+          {{- with .comment }}
+          <p class="media-comment">{{ template "media-comment-lines" . }}</p>
+          {{- end }}
+          {{- range $itemReviews }}
+          <a class="media-review-link" href="{{ .url }}" data-media-review="media-review-{{ .id }}">
+            {{ $labels.review }} · {{ .title }}
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
       </li>
       {{- end }}
     </ul>
@@ -76,7 +100,35 @@
     {{- else }}
     <p class="media-empty">{{ $labels.empty }}</p>
     {{- end }}
+    {{- with where $shelfReviews "subject_id" "not in" $workIDs }}
+    <section class="media-other-reviews" aria-labelledby="{{ $shelf.id }}-other-reviews">
+      <h3 id="{{ $shelf.id }}-other-reviews">{{ $labels.other_reviews }}</h3>
+      {{- range . }}
+      <a class="media-review-link" href="{{ .url }}" data-media-review="media-review-{{ .id }}">{{ .title }}</a>
+      {{- end }}
+    </section>
+    {{- end }}
   </section>
+  {{- end }}
+
+  {{- range $reviews }}
+  <dialog class="media-review-dialog" id="media-review-{{ .id }}" aria-labelledby="media-review-title-{{ .id }}">
+    <header class="media-review-header">
+      <h2 class="media-review-title" id="media-review-title-{{ .id }}">{{ .title }}</h2>
+      <form method="dialog">
+        <button class="media-review-close" type="submit" autofocus>{{ $labels.close_review }}</button>
+      </form>
+    </header>
+    {{- with .published_at }}
+    <time class="media-review-date" datetime="{{ replace . " " "T" }}">{{ substr . 0 10 }}</time>
+    {{- end }}
+    <div class="media-review-body">
+      {{- range split .body "\n\n" }}
+      <p>{{ template "media-comment-lines" . }}</p>
+      {{- end }}
+    </div>
+    <a class="media-review-source" href="{{ .url }}">{{ $labels.review_source }}</a>
+  </dialog>
   {{- end }}
 </div>
 {{- end -}}

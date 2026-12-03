@@ -18,4 +18,8 @@ no_results = '没有找到匹配的作品。'
 more = '显示更多'
 rating = '我的评分'
 source = '同步自豆瓣'
+review = '长评'
+other_reviews = '其他长评'
+close_review = '关闭'
+review_source = '豆瓣原文'
 +++

@@ -1,6 +1,7 @@
 const library = document.querySelector("[data-media-library]");
 const search = library.querySelector("[data-media-search]");
 const normalizeTitle = (title) => title.normalize("NFKC").toLocaleLowerCase().replace(/\s+/g, " ").trim();
+const isModifiedClick = (event) => event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
 const shelves = new Map(
   Array.from(library.querySelectorAll("[data-media-shelf]"), (section) => [
     section.id,
@@ -56,7 +57,7 @@ function showShelf() {
 
 for (const shelf of shelves.values()) {
   shelf.link.addEventListener("click", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (isModifiedClick(event)) return;
     event.preventDefault();
     if (location.hash !== shelf.link.hash) {
       history.pushState(null, "", shelf.link.hash);
@@ -68,6 +69,18 @@ for (const shelf of shelves.values()) {
     limit += pageSize;
     const matches = render();
     matches[nextIndex]?.element.querySelector("a")?.focus();
+  });
+}
+
+for (const link of library.querySelectorAll("[data-media-review]")) {
+  const dialog = document.getElementById(link.dataset.mediaReview);
+  if (typeof dialog?.showModal !== "function") continue;
+  link.setAttribute("aria-haspopup", "dialog");
+  link.setAttribute("aria-controls", dialog.id);
+  link.addEventListener("click", (event) => {
+    if (isModifiedClick(event)) return;
+    event.preventDefault();
+    dialog.showModal();
   });
 }
 
