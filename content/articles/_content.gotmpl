@@ -1,0 +1,13 @@
+{{- .EnableAllLanguages -}}
+{{- $adapter := . -}}
+{{- range partial "cv-projects.html" .Site -}}
+  {{- $bundle := printf "content/articles/%s/index.%s.md" .slug $adapter.Site.Language.Lang -}}
+  {{- $single := printf "content/articles/%s.%s.md" .slug $adapter.Site.Language.Lang -}}
+  {{- if and (not .hidden) (not (fileExists $bundle)) (not (fileExists $single)) -}}
+    {{- $adapter.AddPage (dict
+      "kind" "page" "path" .slug "title" .title "layout" "project"
+      "translationKey" (printf "cv-project-%s" .slug)
+      "params" (dict "translate" false)
+    ) -}}
+  {{- end -}}
+{{- end -}}

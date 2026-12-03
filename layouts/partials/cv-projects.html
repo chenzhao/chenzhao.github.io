@@ -1,0 +1,33 @@
+{{- $projects := slice -}}
+{{- $catalog := .Data.cv.projects -}}
+{{- $items := index ($catalog | default dict) .Language.Lang -}}
+{{- if not (reflect.IsSlice $items) -}}
+  {{- errorf "cv/content/projects.json must contain a project list for %s" .Language.Lang -}}
+{{- else -}}
+  {{- $mapping := $catalog.pages | default dict -}}
+  {{- $slugs := slice -}}
+  {{- range $items -}}
+    {{- $id := ._cvId | default "" -}}
+    {{- if not $id -}}{{- errorf "CV project %q is missing its stable _cvId" .title -}}{{- end -}}
+    {{- $settings := index $mapping $id | default dict -}}
+    {{- $slug := $settings.slug | default (printf "cv-%s" (strings.TrimPrefix "r_" $id)) -}}
+    {{- if in $slugs $slug -}}{{- errorf "Duplicate CV project path %q" $slug -}}{{- end -}}
+    {{- $slugs = $slugs | append $slug -}}
+    {{- $links := slice -}}
+    {{- if reflect.IsMap .description -}}
+      {{- range .description.links -}}
+        {{- if and .text .href (findRE "(?i)^https?://" .href) -}}
+          {{- $links = $links | append (dict "name" (strings.TrimSpace .text) "url" .href) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $projects = $projects | append (dict
+      "id" $id "slug" $slug "title" .title
+      "summary" (.description | default "")
+      "period" (.date | default $settings.period | default "")
+      "affiliation" (.affiliation | default $settings.affiliation | default "")
+      "hidden" (.hidden | default false) "links" $links
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $projects -}}

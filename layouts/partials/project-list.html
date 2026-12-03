@@ -1,0 +1,69 @@
+{{- $cards := slice -}}
+{{- $site := .page.Site -}}
+{{- range partial "cv-projects.html" $site -}}
+  {{- $cv := . -}}
+  {{- if not .hidden -}}
+    {{- with $page := $site.GetPage (printf "/articles/%s" .slug) -}}
+      {{- $cards = $cards | append (dict "page" $page "cv" $cv) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $published := where $cards "page.Draft" false -}}
+{{- $drafts := where $cards "page.Draft" true -}}
+{{- $projects := $published | append $drafts -}}
+
+{{- if $projects -}}
+<ul class="project-list not-prose">
+  {{- range $projects -}}
+  {{- $cv := .cv -}}
+  {{- with .page -}}
+  {{- $page := . -}}
+  {{- $image := "images/project-default.svg" | relURL -}}
+  {{- $imageAlt := "" -}}
+  {{- with .Params.image -}}
+    {{- $path := strings.TrimSpace (printf "%v" .) -}}
+    {{- if $path -}}
+      {{- with $page.Resources.GetMatch $path -}}
+        {{- if eq .MediaType.MainType "image" -}}
+          {{- $image = .RelPermalink -}}
+          {{- $imageAlt = $page.Params.image_alt | default "" -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $staticPath := strings.TrimPrefix "/" $path -}}
+        {{- if and (in (slice ".svg" ".png" ".jpg" ".jpeg" ".webp" ".gif" ".avif") (lower (path.Ext $staticPath))) (fileExists (printf "static/%s" $staticPath)) -}}
+          {{- $image = $staticPath | relURL -}}
+          {{- $imageAlt = $page.Params.image_alt | default "" -}}
+        {{- else -}}
+          {{- warnf "Project image %q not found for %s; using default logo" $path $page.RelPermalink -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <li>
+    <a class="project-card" href="{{ .RelPermalink }}">
+      <img class="project-card-image" src="{{ $image }}" alt="{{ $imageAlt }}" width="82" height="82" loading="lazy" decoding="async" />
+      <div class="project-card-copy">
+        <h2 class="project-card-title">{{ if .Draft }}{{ i18n "project_draft" }} {{ end }}{{ $cv.title }}</h2>
+        {{- with $cv.affiliation | default .Params.affiliation -}}
+        <p class="project-card-affiliation">@{{ . }}</p>
+        {{- end -}}
+        <div class="project-card-meta">
+          {{- with $cv.period | default .Params.project_period -}}<span>{{ . }}</span>{{- end -}}
+          <span class="project-card-arrow" aria-hidden="true">→</span>
+        </div>
+        {{- if $.showSummary -}}
+          {{- with $cv.summary -}}
+            {{- $summary := . -}}
+            {{- if reflect.IsMap . -}}{{- $summary = .text -}}{{- end -}}
+            {{- with $summary -}}<p class="project-card-description">{{ . }}</p>{{- end -}}
+          {{- end -}}
+        {{- end -}}
+      </div>
+    </a>
+  </li>
+  {{- end -}}
+  {{- end -}}
+</ul>
+{{- else -}}
+<p class="project-empty" style="opacity: .65;">{{ i18n "projects_empty" }}</p>
+{{- end -}}

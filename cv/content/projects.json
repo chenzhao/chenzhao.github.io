@@ -1,0 +1,153 @@
+{
+  "zh": [
+    {
+      "title": "病理图像视觉-语言对齐",
+      "description": "通过数据驱动训练增强病理视觉-语言基础模型，仅使用 20% 训练数据即达到当时最优性能。产出 1 项专利和 2 篇已被 AAAI 2027 接收的论文。",
+      "_cvId": "r_46e4be8d59d777c01caf"
+    },
+    {
+      "title": "病理图像任意区域检索",
+      "description": "开创面向任意尺度和方向病理图像区域的语义相似度检索方法。产出 1 项专利和 1 篇 CVPR 2026 论文。",
+      "_cvId": "r_f29cb9a185b3604ca75c"
+    },
+    {
+      "title": "乳腺癌病理基础模型评测基准",
+      "description": "与病理医生合作设计研究方案并完成数据标注，构建系统性的乳腺癌病理评测数据集。产出大规模乳腺癌病理数据集和 1 篇在审论文。",
+      "_cvId": "r_2a15a42d71c30e9981bd"
+    },
+    {
+      "title": "分布式全批量图神经网络训练",
+      "description": "设计并实现分布式全批量 GNN 训练框架，在不损失模型效果的前提下达到当时最优训练效率。相关工作获 VLDB 2022 最佳常规论文奖。",
+      "_cvId": "r_7a13f47dc04d1193671b"
+    }
+  ],
+  "en": [
+    {
+      "title": "Evidence-Grounded Medical QA",
+      "description": {
+        "text": "Led PhD students in designing and developing AI-powered biomedical information retrieval and question-answering systems, focusing on evidence-grounded medical QA.\n The research resulted in MEGA, a novel evidence selection framework accepted at NeurIPS 2026.  The MEGA-based QA system has been deployed at a leading hospital in Guangzhou, China, demonstrating its real-world applicability. \nOur team ranked first in the Snippet Retrieval task in Phase A, Batch 4 of the 14th BioASQ Challenge. \n",
+        "links": [
+          {
+            "text": "14th BioASQ Challenge",
+            "href": "https://www.bioasq.org/participate/fourteenth-challenge-winners",
+            "newTab": true
+          },
+          {
+            "text": "MEGA",
+            "href": "https://mega-evidenceqa.github.io/",
+            "newTab": true
+          },
+          {
+            "text": "NeurIPS 2026",
+            "href": "https://neurips.cc/virtual/2026/loc/sydney/poster/152857",
+            "newTab": true
+          }
+        ]
+      },
+      "date": "2025 - 2026",
+      "_cvId": "r_0d03a33fda76efac4acc"
+    },
+    {
+      "title": "Pathology Vision-Language Foundation Models",
+      "description": {
+        "text": "Led and mentored a team of PhD students and RAs in collaboration with a pathology company  to develop pathology vision-language foundation models.\nDirected the development of Pivot, combining calibrated multi-encoder ontology retrieval with image–ontology contrastive learning to capture pathology concepts omitted from captions. Pivot-H achieved sota average zero-shot classification performance across nine patch-level tasks. \nLed the development of LACONIC, a pretraining framework addressing the scarcity of paired image-text data. Scaled pathology vision-language pretraining to 221 million unlabeled images with only 871K captioned images, achieving sota average zero-shot performance across 16 datasets.\nDelivered the resulting models to the industry partner. The research resulted in one patent and two papers accepted at AAAI 2027.",
+        "links": [
+          {
+            "text": "a pathology company",
+            "href": "https://en.gzlbp.com/About-LBP",
+            "newTab": true
+          },
+          {
+            "text": "one patent",
+            "href": "https://patents.google.com/patent/CN120910295A/en",
+            "newTab": true
+          }
+        ]
+      },
+      "date": "2024 - 2026",
+      "_cvId": "r_15e3450b8bdd76cf5f00"
+    },
+    {
+      "title": "Arbitrary Region Retrieval from Pathology Images",
+      "description": {
+        "text": "Led research on URICA, a novel retrieval framework that enables searching for arbitrary regions in gigapixel whole-slide pathology images, overcoming the limitations of conventional patch- and slide-level retrieval. URICA achieved state-of-the-art retrieval performance on 24,811 whole-slide images spanning 29 cancer subtypes and 10 anatomical sites from TCGA, with the work published as a CVPR 2026 Highlight.",
+        "links": [
+          {
+            "text": " a Highlight paper at CVPR 2026",
+            "href": "https://cvpr.thecvf.com/virtual/2026/poster/38244",
+            "newTab": true
+          },
+          {
+            "text": "URICA",
+            "href": "https://mcaloma.github.io/URICA_page/",
+            "newTab": true
+          }
+        ]
+      },
+      "date": "2024 - 2025",
+      "_cvId": "r_82e990676011eeed9e55"
+    },
+    {
+      "title": "Distributed Full-Batch GNN Training",
+      "description": {
+        "text": "Designed and implemented a distributed full-batch GNN training framework, achieving state-of-the-art training efficiency without compromising model performance. This work received the VLDB 2022 Best Regular Research Paper Award.",
+        "links": [
+          {
+            "text": "VLDB 2022 Best Regular Research Paper Award",
+            "href": "https://cse.hkust.edu.hk/News/VLDB2022/",
+            "newTab": true
+          },
+          {
+            "text": "a distributed full-batch GNN training framework",
+            "href": "https://github.com/chenzhao/light-dist-gnn",
+            "newTab": true
+          }
+        ]
+      },
+      "date": "2020 - 2021",
+      "_cvId": "r_c1519c01aee1c48f136d"
+    }
+  ],
+  "pages": {
+    "r_0d03a33fda76efac4acc": {
+      "slug": "evidence-grounded-medical-qa",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2025 - 2026"
+    },
+    "r_15e3450b8bdd76cf5f00": {
+      "slug": "pathology-vision-language-models",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2024 - 2026"
+    },
+    "r_46e4be8d59d777c01caf": {
+      "slug": "pathology-vision-language-models",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2024 - 2026"
+    },
+    "r_82e990676011eeed9e55": {
+      "slug": "arbitrary-region-pathology-retrieval",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2024 - 2025"
+    },
+    "r_f29cb9a185b3604ca75c": {
+      "slug": "arbitrary-region-pathology-retrieval",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2024 - 2025"
+    },
+    "r_2a15a42d71c30e9981bd": {
+      "slug": "breast-cancer-pathology-benchmark",
+      "affiliation": "MDI Lab, HKUST(GZ)",
+      "period": "2024 - 2025"
+    },
+    "r_c1519c01aee1c48f136d": {
+      "slug": "distributed-full-batch-gnn-training",
+      "affiliation": "HKUST",
+      "period": "2020 - 2021"
+    },
+    "r_7a13f47dc04d1193671b": {
+      "slug": "distributed-full-batch-gnn-training",
+      "affiliation": "HKUST",
+      "period": "2020 - 2021"
+    }
+  }
+}

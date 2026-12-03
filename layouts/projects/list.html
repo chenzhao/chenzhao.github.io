@@ -1,0 +1,8 @@
+{{- define "main" -}}
+<header class="mb-14">
+  <h1 class="my-0! pb-2.5">{{ .Title }}</h1>
+  {{- with .Content -}}<div class="opacity-70">{{ . }}</div>{{- end -}}
+</header>
+
+{{- partial "project-list.html" (dict "page" . "showSummary" true) -}}
+{{- end -}}

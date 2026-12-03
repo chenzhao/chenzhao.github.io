@@ -1,0 +1,17 @@
+{{- with .Site.GetPage "/projects" -}}
+<!doctype html>
+<html lang="{{ or site.LanguageCode site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+<body>
+  <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+</body>
+</html>
+{{- else -}}
+  {{- errorf "Missing Projects directory for %s" .Language.Lang -}}
+{{- end -}}

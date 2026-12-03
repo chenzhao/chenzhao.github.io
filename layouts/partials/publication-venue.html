@@ -1,0 +1,22 @@
+{{- if reflect.IsMap . -}}
+  {{- $venue := .text -}}
+  {{- $links := slice -}}
+  {{- range .links -}}
+    {{- if and .text .href (findRE "(?i)^https?://" .href) (strings.Contains $venue .text) -}}
+      {{- $before := index (split $venue .text) 0 -}}
+      {{- $links = $links | append (dict "position" (len $before) "link" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range sort $links "position" -}}
+    {{- $link := .link -}}
+    {{- if strings.Contains $venue $link.text -}}
+      {{- $before := index (split $venue $link.text) 0 -}}
+      {{- $before -}}
+      <a href="{{ $link.href }}"{{ if $link.newTab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $link.text }}</a>
+      {{- $venue = strings.TrimPrefix (print $before $link.text) $venue -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $venue -}}
+{{- else -}}
+  {{- . -}}
+{{- end -}}

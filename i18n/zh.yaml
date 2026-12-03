@@ -6,3 +6,21 @@
 
 - id: tweets_label
   translation: '短想'
+
+- id: projects_empty
+  translation: '项目整理中。'
+
+- id: projects_back
+  translation: '返回项目目录'
+
+- id: project_draft
+  translation: '[草稿]'
+
+- id: project_links
+  translation: '相关链接'
+
+- id: project_summary
+  translation: '项目摘要'
+
+- id: project_details
+  translation: '详细介绍'

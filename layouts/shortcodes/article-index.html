@@ -1,4 +1,5 @@
 {{- $articles := where site.RegularPages "Section" "articles" -}}
+{{- $articles = where $articles "Layout" "ne" "project" -}}
 {{- $published := where $articles "Draft" false -}}
 {{- $drafts := where $articles "Draft" true -}}
 {{- $articles = union $published.ByDate.Reverse $drafts.ByDate.Reverse -}}

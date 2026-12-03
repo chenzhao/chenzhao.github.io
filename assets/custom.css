@@ -1,0 +1,183 @@
+/* Match Paper's generated reset specificity, scoped to this component only. */
+.project-list:not(#paper-reset):not(#paper-reset) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  min-width: 0;
+  min-height: 151px;
+  padding: 24px;
+  border: 1px solid #e3e4da;
+  border-radius: 16px;
+  background: #fffefa;
+  color: #242923;
+  text-decoration: none;
+  transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card:hover {
+  border-color: #b8c2ae;
+  box-shadow: 0 7px 24px rgb(59 73 51 / 4%);
+  transform: translateY(-2px);
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card:focus-visible {
+  outline: 2px solid #4a5b46;
+  outline-offset: 3px;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-image {
+  display: block;
+  flex: 0 0 82px;
+  width: 82px;
+  height: 82px;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: #ebeee5;
+  object-fit: cover;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-title {
+  margin: 0 0 7px;
+  color: #242923;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-affiliation {
+  margin: 0;
+  color: #696f65;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+  color: #696f65;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-arrow {
+  margin-left: auto;
+  color: #4a5b46;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.project-list:not(#paper-reset):not(#paper-reset) .project-card-description {
+  margin: .65rem 0 0;
+  color: #41483e;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+  .project-list:not(#paper-reset):not(#paper-reset) .project-card {
+    gap: 15px;
+    padding: 21px 18px;
+  }
+
+  .project-list:not(#paper-reset):not(#paper-reset) .project-card-image {
+    flex-basis: 55px;
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+  }
+
+  .project-list:not(#paper-reset):not(#paper-reset) .project-card-title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-list:not(#paper-reset):not(#paper-reset) .project-card {
+    transition: none;
+  }
+
+  .project-list:not(#paper-reset):not(#paper-reset) .project-card:hover {
+    transform: none;
+  }
+}
+
+.project-links:not(#paper-reset):not(#paper-reset) {
+  margin: 0 0 2.5rem;
+}
+
+.project-links:not(#paper-reset):not(#paper-reset) .project-links-heading {
+  margin: 0 0 .6rem;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.project-links:not(#paper-reset):not(#paper-reset) .project-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.project-links:not(#paper-reset):not(#paper-reset) .project-links-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-links:not(#paper-reset):not(#paper-reset) .project-links-list a {
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 25%);
+  text-underline-offset: .18em;
+}
+
+.project-summary { margin: 0 0 2.5rem; }
+.project-summary:not(#paper-reset):not(#paper-reset) .project-summary-heading,
+.project-details:not(#paper-reset):not(#paper-reset) .project-details-heading {
+  margin: 0 0 .6rem;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.project-summary:not(#paper-reset):not(#paper-reset) .project-summary-copy {
+  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.75;
+}

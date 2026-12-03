@@ -7,7 +7,8 @@
   {{- end -}}
 </header>
 
-{{- $paginator := .Paginate (.RegularPages.ByDate.Reverse) -}}
+{{- $articles := where .RegularPages "Layout" "ne" "project" -}}
+{{- $paginator := .Paginate ($articles.ByDate.Reverse) -}}
 {{- range $paginator.Pages -}}
 <article class="relative my-12 first-of-type:mt-0">
   <span class="mb-1 inline-block text-xs tracking-wider text-orange-500">{{- i18n "article_label" -}}</span>

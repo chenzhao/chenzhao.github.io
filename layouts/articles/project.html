@@ -1,0 +1,63 @@
+{{- define "main" -}}
+{{- $cv := partial "cv-project.html" . -}}
+{{- $title := .Title -}}
+{{- $period := .Params.project_period -}}
+{{- $affiliation := .Params.affiliation -}}
+{{- with $cv -}}
+  {{- $title = .title -}}
+  {{- $period = .period | default $period -}}
+  {{- $affiliation = .affiliation | default $affiliation -}}
+{{- end -}}
+<article class="project-detail">
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">{{ if .Draft }}{{ i18n "project_draft" }} {{ end }}{{ $title }}</h1>
+    {{- with $affiliation -}}<p class="text-sm opacity-70">@{{ . }}</p>{{- end -}}
+    {{- with $period -}}<p class="text-xs opacity-60">{{ . }}</p>{{- end -}}
+    {{- if not $cv -}}{{- with .Description -}}<p class="opacity-70">{{ . }}</p>{{- end -}}{{- end -}}
+  </header>
+
+  {{- with $cv.summary -}}
+  <section class="project-summary not-prose" aria-labelledby="project-summary-heading">
+    <h2 id="project-summary-heading" class="project-summary-heading">{{ i18n "project_summary" }}</h2>
+    <div class="project-summary-copy">{{ partial "publication-venue.html" . }}</div>
+  </section>
+  {{- end -}}
+
+  {{- $links := .Params.links | default slice -}}
+  {{- $urls := slice -}}
+  {{- range $links -}}{{- $urls = $urls | append .url -}}{{- end -}}
+  {{- range $cv.links -}}
+    {{- if not (in $urls .url) -}}
+      {{- $links = $links | append . -}}
+      {{- $urls = $urls | append .url -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $links -}}
+  <section class="project-links not-prose" aria-labelledby="project-links-heading">
+    <h2 id="project-links-heading" class="project-links-heading">{{ i18n "project_links" }}</h2>
+    <ul class="project-links-list" role="list">
+      {{- range $index, $link := . -}}
+      <li>{{ if $index }}<span aria-hidden="true">·</span>{{ end }}<a href="{{ $link.url }}">{{ $link.name }}</a></li>
+      {{- end -}}
+    </ul>
+  </section>
+  {{- end -}}
+
+  {{- with .Content -}}
+  <section class="project-details">
+    {{- if $cv -}}<h2 class="project-details-heading not-prose">{{ i18n "project_details" }}</h2>{{- end -}}
+    {{ . }}
+  </section>
+  {{- end -}}
+
+  <footer class="mt-12 flex flex-wrap items-center gap-4">
+    {{- with site.GetPage "/projects" }}
+    <a href="{{ .RelPermalink }}">{{ i18n "projects_back" }}</a>
+    {{- end }}
+    {{- range .GetTerms "categories" }}
+    <a class="rounded-lg bg-black/[3%] px-5 py-1 no-underline hover:bg-black/[6%]" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{- end }}
+  </footer>
+  {{- partial "mermaid.html" . -}}
+</article>
+{{- end -}}

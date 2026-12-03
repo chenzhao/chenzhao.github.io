@@ -1,0 +1,8 @@
+{{- $page := . -}}
+{{- $project := dict -}}
+{{- range partial "cv-projects.html" .Site -}}
+  {{- if eq $page.Path (printf "/articles/%s" .slug) -}}
+    {{- $project = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $project -}}

@@ -6,3 +6,21 @@
 
 - id: tweets_label
   translation: 'Tweets'
+
+- id: projects_empty
+  translation: 'Projects are being added.'
+
+- id: projects_back
+  translation: 'Back to all projects'
+
+- id: project_draft
+  translation: '[Draft]'
+
+- id: project_links
+  translation: 'Links'
+
+- id: project_summary
+  translation: 'Summary'
+
+- id: project_details
+  translation: 'Details'
