@@ -13,7 +13,12 @@
 <article class="relative my-12 first-of-type:mt-0">
   <span class="mb-1 inline-block text-xs tracking-wider text-orange-500">{{- i18n "article_label" -}}</span>
   <h2 class="my-0!">{{- .Title -}}</h2>
-  <time class="text-xs antialiased opacity-60">{{- .Date | time.Format ":date_medium" -}}</time>
+  <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem;">
+    <time class="text-xs antialiased opacity-60">{{- .Date | time.Format ":date_medium" -}}</time>
+    {{- range union (.GetTerms "categories") (.GetTerms "tags") -}}
+    <a class="article-term" href="{{ .RelPermalink }}" style="position: relative; z-index: 1; padding: .05rem .4rem; border: 1px solid rgba(0, 0, 0, .18); border-radius: 9999px; font-size: .75rem; line-height: 1.4; text-decoration: none;">{{ .LinkTitle }}</a>
+    {{- end -}}
+  </div>
   <a class="absolute inset-0 text-[0px]" href="{{- .RelPermalink -}}">{{- .Title -}}</a>
 </article>
 {{- end -}}

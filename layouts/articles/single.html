@@ -24,7 +24,7 @@
 
   <section>{{- .Content -}}</section>
 
-  {{- with .GetTerms "categories" -}}
+  {{- with union (.GetTerms "categories") (.GetTerms "tags") -}}
   <footer class="mt-12 flex flex-wrap">
     {{- range . -}}
     <a

@@ -3,9 +3,8 @@ title = '关于潮汕'
 date = 2019-02-25T03:01:51+08:00
 draft = false
 translate = false
+tags = ['豆瓣']
 +++
-
-转载自[豆瓣](https://www.douban.com/note/708073678/)，原发表于 2019-02-25 03:01:51（北京时间）。
 
 我这样懒惰又糊涂的人经常忽略生活中（...和学术上）的未知，有不少经常听到，假装很懂，但其实不清楚准确定义的概念。潮汕就是之一。
 
@@ -38,3 +37,5 @@ translate = false
 ![关于潮汕配图 8](/images/articles/on-chaoshan/p58364396.webp)
 
 ![关于潮汕配图 9](/images/articles/on-chaoshan/p58364395.webp)
+
+转载自[豆瓣](https://www.douban.com/note/708073678/)，原发表于 2019-02-25 03:01:51（北京时间）。
