@@ -7,16 +7,16 @@
 {{- $books := $douban.books | default dict -}}
 {{- $bookItems := ($books.items | default slice) | append ($data.books | default slice) -}}
 {{- $shelves := slice
-  (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice) "source" $movies.source)
-  (dict "id" "games" "label" $labels.games "items" ($games.items | default slice) "source" $games.source)
-  (dict "id" "books" "label" $labels.books "items" $bookItems "source" $books.source)
+  (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice))
+  (dict "id" "games" "label" $labels.games "items" ($games.items | default slice))
+  (dict "id" "books" "label" $labels.books "items" $bookItems)
 -}}
 {{- $style := resources.Get "media.css" | minify | fingerprint -}}
 {{- $script := resources.Get "media.js" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 
-<h1>{{ .Title }}</h1>
+<h1 class="media-heading">{{ .Title }} <span class="media-attribution">{{ $labels.source }}</span></h1>
 <div class="media-library not-prose" data-media-library>
   <div class="media-controls">
     <nav class="media-categories" aria-label="{{ $labels.categories }}">
@@ -75,9 +75,6 @@
     <button class="media-more" data-media-more type="button" hidden>{{ $labels.more }}</button>
     {{- else }}
     <p class="media-empty">{{ $labels.empty }}</p>
-    {{- end }}
-    {{- with .source }}
-    <a class="media-source" href="{{ . }}">{{ $labels.source }} <span aria-hidden="true">↗</span></a>
     {{- end }}
   </section>
   {{- end }}

@@ -17,5 +17,5 @@ search = '搜索作品'
 no_results = '没有找到匹配的作品。'
 more = '显示更多'
 rating = '我的评分'
-source = '豆瓣原始清单'
+source = '同步自豆瓣'
 +++

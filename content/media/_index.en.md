@@ -16,5 +16,5 @@ search = 'Search titles'
 no_results = 'No matching titles.'
 more = 'Show more'
 rating = 'My rating'
-source = 'Collection on Douban'
+source = 'sync from Douban'
 +++
