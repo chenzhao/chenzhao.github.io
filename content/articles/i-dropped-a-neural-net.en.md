@@ -1,11 +1,19 @@
 +++
-title = "An Unusual Problem: Recovering the Order of a Scrambled Neural Network"
+title = "Recovering Layer Order in Jane Street’s Drop-a-Net"
 date = "2026-05-17T00:00:00+08:00"
 draft = false
-categories = ["problems", "machine learning"]
+layout = 'project'
 translation_source_hash = "0c395bd670bf003925b61c789ad07e27678fd6f55945d89a888e621e69149aae"
 ai_translation = true
 translation_source_language = "zh"
+
+[[links]]
+name = "Source code on GitHub"
+url = "https://github.com/chenzhao/janestreet-drop-a-net"
+
+[[links]]
+name = "Jane Street challenge"
+url = "https://huggingface.co/spaces/jane-street/droppedaneuralnet"
 +++
 
 ## Background

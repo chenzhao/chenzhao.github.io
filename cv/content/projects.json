@@ -19,6 +19,11 @@
       "title": "分布式全批量图神经网络训练",
       "description": "设计并实现分布式全批量 GNN 训练框架，在不损失模型效果的前提下达到当时最优训练效率。相关工作获 VLDB 2022 最佳常规论文奖。",
       "_cvId": "r_7a13f47dc04d1193671b"
+    },
+    {
+      "title": "恢复 Jane Street Drop-a-Net 的神经网络层序",
+      "description": "从打乱的线性层参数和历史数据重建含 48 个残差块的神经网络。先根据参数相似性推断各块第二个线性层的顺序，再用策略梯度完成块内配对，并通过局部搜索修正层序。",
+      "_cvId": "r_ba14b6d29e28fe8d48a3"
     }
   ],
   "en": [
@@ -106,6 +111,11 @@
       },
       "date": "2020 - 2021",
       "_cvId": "r_c1519c01aee1c48f136d"
+    },
+    {
+      "title": "Recovering Layer Order in Jane Street’s Drop-a-Net",
+      "description": "Reconstructed a 48-block residual network from shuffled linear-layer parameters and historical data. Used parameter similarities to order the second linear layers, policy gradients to pair layers into blocks, and local search to refine the layer order.",
+      "_cvId": "r_ba14b6d29e28fe8d48a3"
     }
   ],
   "pages": {
@@ -148,6 +158,10 @@
       "slug": "distributed-full-batch-gnn-training",
       "affiliation": "HKUST",
       "period": "2020 - 2021"
+    },
+    "r_ba14b6d29e28fe8d48a3": {
+      "slug": "i-dropped-a-neural-net",
+      "period": "2026"
     }
   }
 }

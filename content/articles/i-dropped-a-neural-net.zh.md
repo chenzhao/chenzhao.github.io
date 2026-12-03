@@ -1,9 +1,17 @@
 +++
-title = "非典型题目: 恢复被打乱的神经网络层序"
+title = "恢复 Jane Street Drop-a-Net 的神经网络层序"
 date = "2026-05-17T00:00:00+08:00"
 draft = false
+layout = 'project'
 translate = false
-categories = ["problems", "machine learning"]
+
+[[links]]
+name = "GitHub 代码"
+url = "https://github.com/chenzhao/janestreet-drop-a-net"
+
+[[links]]
+name = "Jane Street 原题"
+url = "https://huggingface.co/spaces/jane-street/droppedaneuralnet"
 +++
 
 ## 背景
