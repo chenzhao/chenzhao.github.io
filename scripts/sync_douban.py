@@ -10,7 +10,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
@@ -88,6 +88,17 @@ def text_with_breaks(node):
     return node.get_text().strip()
 
 
+def game_release_date(metadata):
+    # Douban lists the release date after the expected date when both are present.
+    value = metadata.rsplit(" / ", 1)[-1].strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
+
+
 def parse_entry(row, kind):
     movie = kind == "movies"
     book = kind == "books"
@@ -126,9 +137,9 @@ def parse_entry(row, kind):
         if score:
             entry["rating"] = int(score[1])
 
-    date = text(row.select_one(".date")).removesuffix(" 读过").rstrip()
-    if date:
-        entry["marked_on"] = date
+    marked_on = text(row.select_one(".date")).removesuffix(" 读过").rstrip()
+    if marked_on:
+        entry["marked_on"] = marked_on
 
     if game:
         rating_info = row.select_one(".rating-info")
@@ -138,6 +149,8 @@ def parse_entry(row, kind):
     metadata = text(row.select_one(metadata_selector))
     if metadata:
         entry["details"] = metadata
+        if game and (released_on := game_release_date(metadata)):
+            entry["released_on"] = released_on
         if book and " / " in metadata:
             author = metadata.split(" / ", 1)[0].strip()
             if author and not re.search(r"(?:出版社|出版公司|印书馆|书局)$", author):

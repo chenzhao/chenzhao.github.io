@@ -10,13 +10,16 @@
 {{- $douban := $data.douban | default dict -}}
 {{- $movies := $douban.movies | default dict -}}
 {{- $games := $douban.games | default dict -}}
+{{- $gameItems := $games.items | default slice -}}
+{{- $datedGames := where $gameItems "released_on" "ne" nil -}}
+{{- $gamesByRelease := (sort $datedGames "released_on" "desc") | append (where $gameItems "released_on" "eq" nil) -}}
 {{- $books := $douban.books | default dict -}}
 {{- $reviewArchive := $douban.reviews | default dict -}}
 {{- $reviews := $reviewArchive.items | default slice -}}
 {{- $bookItems := ($books.items | default slice) | append ($data.books | default slice) -}}
 {{- $shelves := slice
   (dict "id" "movies" "label" $labels.movies "items" ($movies.items | default slice))
-  (dict "id" "games" "label" $labels.games "items" ($games.items | default slice))
+  (dict "id" "games" "label" $labels.games "items" $gamesByRelease)
   (dict "id" "books" "label" $labels.books "items" $bookItems)
 -}}
 {{- $style := resources.Get "media.css" | minify | fingerprint -}}
@@ -67,7 +70,11 @@
         {{- with .author }}
         <p class="media-author">{{ . }}</p>
         {{- end }}
-        {{- if or .rating .marked_on }}
+        {{- $markedOn := .marked_on -}}
+        {{- if eq $shelf.id "games" -}}
+          {{- $markedOn = "" -}}
+        {{- end -}}
+        {{- if or .rating $markedOn }}
         <div class="media-meta">
           {{- with .rating }}
           {{- $rating := int . -}}
@@ -81,7 +88,7 @@
             {{- end -}}
           </span>
           {{- end }}
-          {{- with .marked_on }}
+          {{- with $markedOn }}
           <time datetime="{{ . }}">{{ . }}</time>
           {{- end }}
         </div>
