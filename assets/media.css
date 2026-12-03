@@ -185,12 +185,21 @@
 
 .media-meta {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: .15rem .5rem;
 }
 
 .media-rating {
-  color: #875116;
+  display: inline-flex;
+  gap: 1px;
+  color: #818477;
+  font-size: .8125rem;
+  line-height: 1;
+}
+
+.media-rating-filled {
+  color: #a15a18;
 }
 
 .media-author,

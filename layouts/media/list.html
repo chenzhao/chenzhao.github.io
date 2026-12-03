@@ -70,8 +70,15 @@
         {{- if or .rating .marked_on }}
         <div class="media-meta">
           {{- with .rating }}
-          <span class="media-rating" role="img" aria-label="{{ $labels.rating }} {{ . }}/5">
-            <span aria-hidden="true">★ {{ . }}</span>
+          {{- $rating := int . -}}
+          <span class="media-rating" role="img" aria-label="{{ $labels.rating }} {{ $rating }}/5">
+            {{- range seq 5 -}}
+              {{- if le . $rating -}}
+                <span class="media-rating-filled" aria-hidden="true">★</span>
+              {{- else -}}
+                <span aria-hidden="true">☆</span>
+              {{- end -}}
+            {{- end -}}
           </span>
           {{- end }}
           {{- with .marked_on }}
