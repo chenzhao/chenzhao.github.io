@@ -6,6 +6,8 @@ draft = false
 categories = ["research", "machine learning"]
 +++
 
+*This article was translated from the original Chinese by AI.*
+
 I want to sort out where errors in machine-learning data come from and what we can do about them.
 
 Given inputs $X$ and labels $Y$, it's easy enough to see why supervised learning works. Suppose $X$ and $Y$ come from a distribution $P$, and pick a family of distributions in which to estimate its parameters. A little probability and statistics is enough to follow the idea. But some papers claim that this can work even when $Y$ is wrong. That's less obvious.
@@ -76,5 +78,3 @@ So $t_j$ depends only on $T$ and the true label distribution. Given the ideal-cl
 We can estimate the threshold from the data. Let $X_j$ be the set of examples labeled $j$. Their mean predicted probability for class $j$, $\frac{\sum_{x\in X_j} p(j|x)}{|X_j|} \approx E[\hat{p}(j)|\tilde{y}=j]$, is an unbiased estimate of $t_j$ under the idealized model.
 
 For each candidate class $j$, count only examples whose predicted probability clears the threshold: $C_{ij} = \lvert\lbrace\tilde{y}=i,\hat{p}(j)>t_j\rbrace\rvert$. Because $t_j$ is a weighted average and $T_{jj}$ is the largest entry in its column, the threshold cannot exceed $T_{jj}$. If an example clears more than one class's threshold, pick the class with the highest predicted probability, using the assumption that the diagonal also dominates within each row. This leaves the examples we're more confident about. Normalize $C$, aligning its indices with $T$, and we have an estimate of the noise matrix.
-
-*This article was translated from the original Chinese by AI.*

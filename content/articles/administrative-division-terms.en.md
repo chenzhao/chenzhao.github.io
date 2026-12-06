@@ -5,6 +5,8 @@ draft = false
 categories = ['language']
 +++
 
+*This article was translated from the original Chinese by AI.*
+
 Calling an American state a *zhou* (州) has never sounded quite right to me. I looked into it a little, and my verdict is much the same: it doesn’t quite fit. There’s a historical reason for that. The translation made sense in Japanese. By the time it came back to Chinese, it was a little off, because the meanings of 国 and 州 had already shifted when Japanese borrowed them.
 
 In the Spring and Autumn and Warring States periods, a *guo* (国) was a lord’s domain, a political entity in its own right. (A digression: the whole domain was actually called a *bang*, 邦. *Guo* meant its capital and could stand for the whole domain. Only after Liu Bang became emperor did *guo* become the standard term, [to avoid using a character in his name](https://zh.wikisource.org/zh-hans/%E5%8F%B2%E8%AB%B1%E8%88%89%E4%BE%8B/%E5%8D%B7%E4%B8%80). The “Airs of the States” section of the *Book of Odes*, 国风, was originally 邦风, and Lü Buwei’s title as chancellor of Qin was 相邦, not 相国. The earliest instance I could find of “Qin conquered the six *guo*” is in the *Records of the Grand Historian*. What people at the time actually called themselves is no longer possible to establish.)
@@ -24,5 +26,3 @@ There’s a story behind the word *sheng*, too. It originally meant the place wh
 Japan itself never used 州 as an administrative unit. (One qualification: under Japanese rule, Taiwan was divided into several 州 rather than 府 or 県 to distinguish it from Japan proper.) Japan has used 都, 道, 府, 県, and 郡, but 州 was just another name for 国. Kyūshū (九州) got its name from the nine *kuni* that once occupied the island. Honshū (本州) is a different case: the name just means “main island.” When the Japanese needed a word for *state*, 国, 郡, and 府 didn’t feel right, so they settled on 州. Stranger still, they use 州 for Canadian *provinces* as well. Chinese once had several translations for *state*, including 省 and 邦; you can even find 士跌 in the *Haiguo Tuzhi* (海国图志). In the end 州 won out under Japanese influence, perhaps because so many Chinese students spent time studying in Japan.
 
 Japanese gets one thing right, though: 郡 is a good fit for an American *county*. Chinese didn’t follow its lead there. In Chinese, a British county is a 郡; in Japanese, of all things, it’s a 県.
-
-*This article was translated from the original Chinese by AI.*

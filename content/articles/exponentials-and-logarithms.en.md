@@ -5,6 +5,8 @@ draft = false
 categories = ['math']
 +++
 
+*This article was translated from the original Chinese by AI.*
+
 Some things naturally multiply: the probabilities of independent events, the numbers of ways different stages can turn out, and the gains of amplifiers connected in series. What if you want a measure that adds instead? Think of thermodynamic entropy or gain in decibels. With a little regularity, a logarithm is the only way to turn those products into sums.
 
 In mathematical terms, if a differentiable function satisfies $\phi(xy)=\phi(x)+\phi(y)$ for positive $x$ and $y$, it has to be of the form $\phi(x)=c\ln x$. The proof is short. Hold $x$ fixed and differentiate with respect to $y$ to get $x\phi^{\prime}(xy)=\phi^{\prime}(y)$. Setting $y=1$ gives $x\phi^{\prime}(x)=\phi^{\prime}(1)$, so $\phi^{\prime}(x)=c/x$. And since $\phi(1)=0$, there is no extra constant to add. In the other direction, the continuous, positive solutions of $\psi(s+t)=\psi(s)\psi(t)$ are the functions $\psi(t)=e^{ct}$.
@@ -103,5 +105,3 @@ $$kT dn=-mg n dh,\qquad \frac{dn}{dh}=-\frac{mg}{kT}n.$$
 There's the telltale sign again: the rate at which $n$ changes is proportional to $n$ itself. So the number density falls exponentially with height:
 
 $$n=ce^{-mgh/kT}.$$
-
-*This article was translated from the original Chinese by AI.*

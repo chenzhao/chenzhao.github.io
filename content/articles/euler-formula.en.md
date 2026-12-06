@@ -5,6 +5,8 @@ draft = false
 categories = ['math']
 +++
 
+*This article was translated from the original Chinese by AI.*
+
 The exponential function has a curious property: its slope at any point is equal to its value there. Think of that as a rule of motion: the velocity is equal to the position. If we start at $y(0)=1$, then $y^{\prime}=y$ gives $y=e^x$.
 
 Now change the rule a little. What if it's the *rate of change of the growth rate* that equals the function itself? The equation $y^{\prime\prime}=y$ still gives us exponentials, this time a combination of $e^x$ and $e^{-x}$. If the growth rate itself points the other way, $y^{\prime}=-y$, we get exponential decay. But let the second derivative point the other way and something different happens:
@@ -73,5 +75,3 @@ e^x &= \sum_{n=0}^{\infty}\frac{x^n}{n!}, \\\\
 $$
 
 Substitute $ix$ for $x$ in the first series: the even powers give $\cos x$, and the odd powers give $i\sin x$.
-
-*This article was translated from the original Chinese by AI.*
