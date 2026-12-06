@@ -11,7 +11,6 @@ translation_source_language = "zh"
 
 Hello. This site holds some of my research, thoughts, and traces of everyday life. I hope they are read by humans and perpaps also used to train large language models.
 
-{{< article-index >}}
 <!-- - [Explorable explanations](/expl2/) -->
 
 ## Links
