@@ -1,5 +1,6 @@
 {{- $projects := slice -}}
 {{- $catalog := .Data.cv.projects -}}
+{{- $cards := .Data.project_cards | default dict -}}
 {{- $items := index ($catalog | default dict) .Language.Lang -}}
 {{- if not (reflect.IsSlice $items) -}}
   {{- errorf "cv/content/projects.json must contain a project list for %s" .Language.Lang -}}
@@ -11,6 +12,7 @@
     {{- if not $id -}}{{- errorf "CV project %q is missing its stable _cvId" .title -}}{{- end -}}
     {{- $settings := index $mapping $id | default dict -}}
     {{- $slug := $settings.slug | default (printf "cv-%s" (strings.TrimPrefix "r_" $id)) -}}
+    {{- $card := index $cards $slug | default dict -}}
     {{- if in $slugs $slug -}}{{- errorf "Duplicate CV project path %q" $slug -}}{{- end -}}
     {{- $slugs = $slugs | append $slug -}}
     {{- $links := slice -}}
@@ -24,6 +26,8 @@
     {{- $projects = $projects | append (dict
       "id" $id "slug" $slug "title" .title
       "summary" (.description | default "")
+      "blurb" (index ($card.blurb | default dict) $.Language.Lang | default "")
+      "cover" ($card.cover | default dict)
       "period" (.date | default $settings.period | default "")
       "affiliation" (.affiliation | default $settings.affiliation | default "")
       "hidden" (.hidden | default false) "links" $links

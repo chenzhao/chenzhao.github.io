@@ -24,3 +24,6 @@
 
 - id: project_details
   translation: 'Details'
+
+- id: project_cover_credit
+  translation: 'Cover source:'

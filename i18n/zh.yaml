@@ -24,3 +24,6 @@
 
 - id: project_details
   translation: '详细介绍'
+
+- id: project_cover_credit
+  translation: '封面来源：'

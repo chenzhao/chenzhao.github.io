@@ -1,0 +1,104 @@
+{
+  "evidence-grounded-medical-qa": {
+    "blurb": {
+      "zh": "面向临床问题，开发医学证据检索和循证问答系统。",
+      "en": "Selects evidence from biomedical literature to support answers to medical questions."
+    },
+    "cover": {
+      "src": "/images/project-covers/medical-qa.webp",
+      "alt": {
+        "zh": "MEGA 的证据检索、筛选和问答流程",
+        "en": "MEGA pipeline for retrieving and selecting evidence before answering"
+      },
+      "credit": {
+        "zh": "MEGA 项目团队流程图",
+        "en": "Pipeline diagram by the MEGA project team"
+      },
+      "source": "https://mega-evidenceqa.github.io/#method"
+    }
+  },
+  "pathology-vision-language-models": {
+    "blurb": {
+      "zh": "让模型从病理图像和不完整的文字描述中学习组织特征。",
+      "en": "Trains models to link tissue patterns with medical language, even when captions leave details out."
+    },
+    "cover": {
+      "src": "/images/project-covers/pathology-pivot-fig2.png",
+      "alt": {
+        "zh": "Pivot 图 2：病理本体库、离线概念检索与本体引导的图文训练",
+        "en": "Pivot Figure 2: the pathology ontology bank, offline retrieval, and ontology-guided training"
+      },
+      "credit": {
+        "zh": "Pivot 论文，图 2",
+        "en": "Pivot paper, Figure 2"
+      },
+      "source": "#pivot"
+    }
+  },
+  "arbitrary-region-pathology-retrieval": {
+    "blurb": {
+      "zh": "以任意形状的选区为查询，在其他病理切片上查找相似组织。",
+      "en": "Finds similar tissue regions from a free-form selection on a whole-slide image."
+    },
+    "cover": {
+      "src": "/images/project-covers/pathology-region-retrieval.png",
+      "alt": {
+        "zh": "URICA 项目中任意形状选区的切片检索示意",
+        "en": "URICA diagram comparing whole-slide retrieval with a free-form query region"
+      },
+      "credit": {
+        "zh": "URICA 项目图（Ri Su、Zhao Chen、Caleb Chen Cao、Lei Chen）",
+        "en": "URICA project diagram (Ri Su, Zhao Chen, Caleb Chen Cao, and Lei Chen)"
+      },
+      "source": "https://mcaloma.github.io/URICA_page/",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  },
+  "distributed-full-batch-gnn-training": {
+    "blurb": {
+      "zh": "把大图的全批量训练分摊到多台机器，同时保持模型精度。",
+      "en": "Speeds up full-batch training on large graphs without sacrificing model accuracy."
+    },
+    "cover": {
+      "src": "/images/project-covers/distributed-gnn.png",
+      "alt": {
+        "zh": "论文中的分布式全批量图神经网络训练示例",
+        "en": "Distributed full-batch GNN example from the paper"
+      },
+      "credit": {
+        "zh": "Peng 等，The VLDB Journal，图 2",
+        "en": "Peng et al., The VLDB Journal, Figure 2"
+      },
+      "source": "https://link.springer.com/article/10.1007/s00778-024-00897-2/figures/2",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  },
+  "i-dropped-a-neural-net": {
+    "blurb": {
+      "zh": "把打乱的线性层重新拼成一个有 48 个残差块的神经网络。",
+      "en": "Reassembles a 48-block residual network from a shuffled set of linear layers."
+    },
+    "cover": {
+      "src": "/images/project-covers/drop-a-net.svg",
+      "alt": {
+        "zh": "标准残差块的跳跃连接示意，不是本项目的求解结果",
+        "en": "Standard residual block with a skip connection, not the solution to the puzzle"
+      },
+      "credit": {
+        "zh": "Zhang、Lipton、Li、Smola（残差块原理示意）",
+        "en": "Zhang, Lipton, Li, and Smola (residual block illustration)"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:ResNet_block.svg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  }
+}

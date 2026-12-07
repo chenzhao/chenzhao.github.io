@@ -9,10 +9,14 @@
   {{- $affiliation = .affiliation | default $affiliation -}}
 {{- end -}}
 <article class="project-detail">
-  <header class="mb-14">
+  <header class="project-detail-header">
     <h1 class="my-0! pb-2.5">{{ if .Draft }}{{ i18n "project_draft" }} {{ end }}{{ $title }}</h1>
-    {{- with $affiliation -}}<p class="text-sm opacity-70">@{{ . }}</p>{{- end -}}
-    {{- with $period -}}<p class="text-xs opacity-60">{{ . }}</p>{{- end -}}
+    {{- if or $affiliation $period -}}
+    <div class="project-detail-byline">
+      {{- with $affiliation -}}<span>{{ if ne . "Personal" }}@{{ end }}{{ . }}</span>{{- end -}}
+      {{- with $period -}}<span>{{ . }}</span>{{- end -}}
+    </div>
+    {{- end -}}
     {{- if not $cv -}}{{- with .Description -}}<p class="opacity-70">{{ . }}</p>{{- end -}}{{- end -}}
   </header>
 
@@ -48,6 +52,18 @@
     {{- if $cv -}}<h2 class="project-details-heading not-prose">{{ i18n "project_details" }}</h2>{{- end -}}
     {{ . }}
   </section>
+  {{- end -}}
+
+  {{- if not .Params.image -}}
+    {{- with $cv.cover -}}
+    {{- $source := .source -}}
+    {{- $credit := index (.credit | default dict) site.Language.Lang -}}
+    {{- if and $source $credit -}}
+    <p class="project-cover-credit">
+      {{ i18n "project_cover_credit" }} <a href="{{ $source }}">{{ $credit }}</a>{{ with .license }} · <a href="{{ .url }}">{{ .name }}</a>{{ end }}
+    </p>
+    {{- end -}}
+    {{- end -}}
   {{- end -}}
 
   <footer class="mt-12 flex flex-wrap items-center gap-4">

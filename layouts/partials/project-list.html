@@ -20,19 +20,30 @@
   {{- $page := . -}}
   {{- $image := "images/project-default.svg" | relURL -}}
   {{- $imageAlt := "" -}}
-  {{- with .Params.image -}}
+  {{- $imageFit := "contain" -}}
+  {{- $hasCover := false -}}
+  {{- $cover := $cv.cover -}}
+  {{- $alt := index ($cover.alt | default dict) $site.Language.Lang | default "" -}}
+  {{- if .Params.image -}}
+    {{- $alt = .Params.image_alt | default "" -}}
+  {{- else if eq $cover.fit "cover" -}}
+    {{- $imageFit = "cover" -}}
+  {{- end -}}
+  {{- with .Params.image | default $cover.src -}}
     {{- $path := strings.TrimSpace (printf "%v" .) -}}
     {{- if $path -}}
       {{- with $page.Resources.GetMatch $path -}}
         {{- if eq .MediaType.MainType "image" -}}
           {{- $image = .RelPermalink -}}
-          {{- $imageAlt = $page.Params.image_alt | default "" -}}
+          {{- $imageAlt = $alt -}}
+          {{- $hasCover = true -}}
         {{- end -}}
       {{- else -}}
         {{- $staticPath := strings.TrimPrefix "/" $path -}}
         {{- if and (in (slice ".svg" ".png" ".jpg" ".jpeg" ".webp" ".gif" ".avif") (lower (path.Ext $staticPath))) (fileExists (printf "static/%s" $staticPath)) -}}
           {{- $image = $staticPath | relURL -}}
-          {{- $imageAlt = $page.Params.image_alt | default "" -}}
+          {{- $imageAlt = $alt -}}
+          {{- $hasCover = true -}}
         {{- else -}}
           {{- warnf "Project image %q not found for %s; using default logo" $path $page.RelPermalink -}}
         {{- end -}}
@@ -41,23 +52,21 @@
   {{- end -}}
   <li>
     <a class="project-card" href="{{ .RelPermalink }}">
-      <img class="project-card-image" src="{{ $image }}" alt="{{ $imageAlt }}" width="82" height="82" loading="lazy" decoding="async" />
+      <div class="project-card-cover{{ if not $hasCover }} project-card-cover-fallback{{ end }}">
+        <img class="project-card-image{{ if eq $imageFit "cover" }} project-card-image-crop{{ end }}" src="{{ $image }}" alt="{{ $imageAlt }}" loading="lazy" decoding="async" />
+      </div>
       <div class="project-card-copy">
         <h2 class="project-card-title">{{ if .Draft }}{{ i18n "project_draft" }} {{ end }}{{ $cv.title }}</h2>
-        {{- with $cv.affiliation | default .Params.affiliation -}}
-        <p class="project-card-affiliation">@{{ . }}</p>
+        {{- with $cv.blurb -}}
+        <p class="project-card-blurb">{{ . }}</p>
         {{- end -}}
         <div class="project-card-meta">
-          {{- with $cv.period | default .Params.project_period -}}<span>{{ . }}</span>{{- end -}}
+          <div class="project-card-byline">
+            {{- with $cv.affiliation | default .Params.affiliation -}}<span>{{ if ne . "Personal" }}@{{ end }}{{ . }}</span>{{- end -}}
+            {{- with $cv.period | default .Params.project_period -}}<span>{{ . }}</span>{{- end -}}
+          </div>
           <span class="project-card-arrow" aria-hidden="true">→</span>
         </div>
-        {{- if $.showSummary -}}
-          {{- with $cv.summary -}}
-            {{- $summary := . -}}
-            {{- if reflect.IsMap . -}}{{- $summary = .text -}}{{- end -}}
-            {{- with $summary -}}<p class="project-card-description">{{ . }}</p>{{- end -}}
-          {{- end -}}
-        {{- end -}}
       </div>
     </a>
   </li>

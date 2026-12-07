@@ -1,19 +1,19 @@
 {
   "zh": [
     {
+      "title": "基于证据的医学问答",
+      "description": "带领团队开展医学证据检索与问答研究，并在广州一家医院部署问答系统。研究成果包括被 NeurIPS 2026 接收的 MEGA 证据筛选方法，以及 BioASQ 片段检索比赛的单批次第一名。",
+      "_cvId": "r_0d03a33fda76efac4acc"
+    },
+    {
       "title": "病理图像视觉-语言对齐",
-      "description": "通过数据驱动训练增强病理视觉-语言基础模型，仅使用 20% 训练数据即达到当时最优性能。产出 1 项专利和 2 篇已被 AAAI 2027 接收的论文。",
+      "description": "围绕病理图像与医学概念的对齐，以及未标注图块的预训练，开展 Pivot 和 LACONIC 两项研究。成果包括 1 项专利申请和 2 篇已被 AAAI 2027 接收的论文。",
       "_cvId": "r_46e4be8d59d777c01caf"
     },
     {
       "title": "病理图像任意区域检索",
       "description": "开创面向任意尺度和方向病理图像区域的语义相似度检索方法。产出 1 项专利和 1 篇 CVPR 2026 论文。",
       "_cvId": "r_f29cb9a185b3604ca75c"
-    },
-    {
-      "title": "乳腺癌病理基础模型评测基准",
-      "description": "与病理医生合作设计研究方案并完成数据标注，构建系统性的乳腺癌病理评测数据集。产出大规模乳腺癌病理数据集和 1 篇在审论文。",
-      "_cvId": "r_2a15a42d71c30e9981bd"
     },
     {
       "title": "分布式全批量图神经网络训练",
@@ -144,11 +144,6 @@
       "affiliation": "MDI Lab, HKUST(GZ)",
       "period": "2024 - 2025"
     },
-    "r_2a15a42d71c30e9981bd": {
-      "slug": "breast-cancer-pathology-benchmark",
-      "affiliation": "MDI Lab, HKUST(GZ)",
-      "period": "2024 - 2025"
-    },
     "r_c1519c01aee1c48f136d": {
       "slug": "distributed-full-batch-gnn-training",
       "affiliation": "HKUST",
@@ -161,6 +156,7 @@
     },
     "r_ba14b6d29e28fe8d48a3": {
       "slug": "i-dropped-a-neural-net",
+      "affiliation": "Personal",
       "period": "2026"
     }
   }

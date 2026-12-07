@@ -1,55 +1,45 @@
 +++
 title = '基于证据的医学问答'
-description = '医学本身是循证的, 医学相关的问答系统也必须是循证的。'
+description = '围绕临床问题开展医学证据检索、问答系统开发和证据筛选方法研究。'
 project_period = '2025 - 2026'
 affiliation = 'MDI Lab, HKUST(GZ)'
 draft = false
 translate = false
 weight = 10
 links = [
-  { name = "项目主页", url = "https://mega-evidenceqa.github.io/" },
-  { name = "代码", url = "https://github.com/mega-evidenceqa/MEGA" },
-  { name = "论文", url = "https://openreview.net/forum?id=PsPjtMRFBs" },
+  { name = "MEGA 项目页", url = "https://mega-evidenceqa.github.io/" },
+  { name = "MEGA 代码", url = "https://github.com/mega-evidenceqa/MEGA" },
+  { name = "MEGA 论文", url = "https://openreview.net/forum?id=PsPjtMRFBs" },
   { name = "在线演示", url = "https://mdi.hkust-gz.edu.cn/evidence_qa" },
 ]
 layout = 'project'
 aliases = ['/projects/evidence-grounded-medical-qa/']
 +++
 
-一些背景:
+做医学问答，光给出一个听起来合理的答案还不够：读者得知道它依据的是哪一段指南或哪一项研究。我们给广州一家医院的科室做问答系统时，遇到一个具体的问题：检索回来的文献往往都和提问有关，但有的在重复同一条结论，有的只回答了一半，还有的针对不同的患者人群。它们不一定都值得放进模型的上下文。
 
-很多没有认真接触过当代医学的人，都会产生和陶哲轩一样的误解, 认为当代医学是有理论、有逻辑、有推导的一门科学。
+这个项目既做面向科室的医学问答系统，也研究怎样从生物医学文献中找到有用的证据。MEGA 是其中一项成果，解决的是候选证据已经找到之后、该选哪几段的问题。
 
-然而, 从古到今, 医学都很难讲是科学. 原因不展开, 这里只说循证 evidence-based 这一点. 现代医学的一个(也许最重要的)本质特征是所谓的循证. 具体来说, 临床决策的基础是循证和统计, 医学知识的建立主要也依赖实证归纳，而非理论演绎. 简单来说, 医学只讲证据不讲理论.
+## MEGA：在长度预算内筛选证据
 
-因此, 在医学问答场景中, 找出证据找准证据就是最重要的事. 参考号称很多美国医生都在用的 OpenEvidence, 我们也给一家广州顶级三甲医院做了一套单科室的临床问答系统, 并且从找证据的过程中提出了两个计算机问题.
-<!-- 一个医学问答系统要想对真实临床场景有用和好用,要做的事情比通用问答系统多很多. 尽管我们和临床医生频繁交流数月, 仍然无法让他们 100% 满意. 他们每次交流都能问出一两个测试集里没有的问题, 并且认为这些是常识, 系统不支持就是达不到临床标准.  -->
+这里的「证据」指供问答模型引用的指南或文献片段。挑选对回答有用的片段，与按研究设计和可信度评价临床证据，是两件不同的事。
 
+### 先找，再挑
 
-问题一:
+系统把一个复杂问题拆成几个互补的子查询，通过混合检索从科室资料、指南和相关论文中收集候选片段。然后用一个冻结的语言模型打分：加入一段文字后，模型处理这个问题时的内部表示发生了怎样的变化？MEGA 用这些隐层信号估计片段对回答的贡献，不只看它和问题有多相关。
 
-第一个问题主要是 Songyue 做的, 针对科室里现实的问答场景, 给一个很大的证据库和问题, 在 token (所有证据文本长度)有限制的情况下选出一组对回答最有帮助的证据.
+{{< figure src="/images/project-covers/medical-qa.webp" link="/images/project-covers/medical-qa.webp" alt="MEGA 先扩展子查询并检索候选，再估计片段贡献，在长度预算内选证据，最后生成带证据的回答" caption="MEGA 的流程：广泛召回候选证据，估计每段的贡献，在文本预算内挑出一组证据，再交给生成模型。" >}}
 
-证据在这里是一个容易混淆的概念, 需要先解释清楚. 前边提到的循证医学里的证据是"不同可信度的实验/统计结果", 循证的方法是指按照可信度综合得到决策. 这些实验/统计结果都有可能出现在证据库中用于支持 rag 生成回答,
+片段有长有短，不能简单地按分数取前几名。我们把分数当作价值、文本长度当作成本，用背包问题的近似算法（FPTAS）在 token 预算内选出一组证据。算法的近似保证针对这个可加的打分目标；它并不保证证据能覆盖问题的每个方面，也不保证生成答案一定正确。
 
- 要先解释一下医学问答场景和通用 通用的 rag 方法关注的指标主要是 relevance,
+### MEGA 的实验结果
 
-做法是先定义"好的"证据是对问题的信息改边最多的那个(一个小 llm 用来给文本打分, 分数是25–75%中间层 hidden states 的 mean pooling的几个向量指标), 这时候最直接的想法是 greedy 选一组最好的, 但不同证据长度不同, 所以变成一个背包问题,有 FPTAS 解法.
+在 CRC-EvidenceQA 和 Med-EvidenceQA 上，论文比较了三种回答生成模型和五种医疗 RAG 基线。相较次优基线，MEGA 的回答质量和证据 F1 平均相对提高了 8.8% 和 38.8%。这两个数字来自[论文实验](https://mega-evidenceqa.github.io/#results)，衡量的是问答与证据选择的表现，不是临床效果。
 
-实际系统稍微麻烦一点, 除了选证据还有很多环节有优化空间.
+MEGA 论文被 [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/sydney/poster/152857) 接收。部分打分与评估代码已公开，完整复现所需组件的开放情况见 [MEGA 代码仓库](https://github.com/mega-evidenceqa/MEGA#release-status)。
 
-首先,因为问题往往是复杂的 不是单一方面的, 所以要先把原问题展开为互补的子查询. 目前只是让 llm 转写乘固定的三个, 并没有量化转写效果和子查询之间的相关性.
+## 临床问答系统与片段检索
 
-然后因为原始证据库(实际上是分层的, 科室自己的标准, 最新的指南,各年份的专病指南, 相关论文等) 非常大, 所以要先通过混合检索收集出候选证据.
+我带领博士生开展方法研究和系统开发。使用 MEGA 筛选证据的问答系统已在广州一家医院部署，也有公开的[在线演示](https://mdi.hkust-gz.edu.cn/evidence_qa/)。
 
-再分别选出证据融合成最终回答。基于 Songyue 的方法, Yonghao 实现了前端和一些配套, 系统已在广州一家医院部署.
-
-第一个问题只是从候选集合中选出最好的几个, 但并没有考虑这几个证据的整体性.
-
-第一个问题的论文将发表于 [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/sydney/poster/152857)。
-
-
-第二个问题针对更干净的证据检索任务 BioASQ,
-
-
-团队还在[第 14 届 BioASQ 挑战赛](https://www.bioasq.org/participate/fourteenth-challenge-winners) A 阶段第 4 批次的片段检索任务中获得第一名。
+在另一项证据检索工作中，我们的 USTGZ-MDI 团队在[第 14 届 BioASQ 挑战赛](https://www.bioasq.org/participate/fourteenth-challenge-winners) Task 14b 的 A 阶段第 4 批次中获得片段检索第一。
