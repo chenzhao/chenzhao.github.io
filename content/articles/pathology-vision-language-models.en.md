@@ -1,44 +1,47 @@
 +++
 title = 'Pathology Vision-Language Foundation Models'
-description = 'Pathology image–text representations through concept alignment and weakly supervised pretraining.'
+description = 'We learn joint representations of pathology images and text by aligning images with medical concepts and using weak supervision during pretraining.'
 project_period = '2024 - 2026'
 affiliation = 'MDI Lab, HKUST(GZ)'
 draft = false
 weight = 20
 links = [
   { name = "Related patent application", url = "https://patents.google.com/patent/CN120910295A/en" },
-  { name = "Industry partner: LBP", url = "https://en.gzlbp.com/About-LBP" },
+  { name = "Our partner LBP", url = "https://en.gzlbp.com/About-LBP" },
   { name = "LBP digital pathology", url = "https://en.gzlbp.com/digital-pathology" },
 ]
 layout = 'project'
 aliases = ['/projects/pathology-vision-language-models/']
+ai_translation = true
+translation_source_language = 'zh'
+translation_source_hash = 'c4dcc9f9309fc331569567d0de8320a0342e8260a676abfefa5d2f942c8f5091'
 +++
 
-A tissue patch can show gland formation, necrosis, and atypical cells while its caption mentions just one of those features. Many more patches have no caption at all. Working with LBP and several hospitals, I led a team of PhD students and research assistants on two approaches to that problem: Pivot fills in concepts missing from existing captions, and LACONIC makes it possible to train on patches that never had captions.
+A single tissue patch might show glands, necrosis and cellular atypia, yet its caption may mention just one of those features. Many more patches have no caption at all. Working with LBP and several hospitals, I led a team of PhD students and research assistants tackling both problems. Pivot fills in the concepts that captions leave out. LACONIC lets us train on patches that have no captions.
 
-## Pivot: teaching the model what the caption leaves out {#pivot}
+## Pivot fills in the pathology concepts missing from captions {#pivot}
 
-We built an ontology bank around 4,208 OncoTree entries and 17,404 curated descriptions. Several pretrained pathology encoders score how well each concept matches a patch. Their scores are not directly comparable, so we convert each encoder’s scores to percentiles for each concept, aggregate them, and keep the three best matches for each patch.
+We built an ontology bank from 4,208 OncoTree entries and 17,404 curated concept descriptions. Several pretrained pathology encoders independently score the similarity between a patch and each concept. The encoders use different scales, so we can’t simply add their scores. For each concept, we first convert each encoder’s scores to percentiles. We then combine the rankings and keep the three most relevant concepts for each patch.
 
-{{< figure src="/images/project-covers/pathology-pivot-fig2.png" link="/images/project-covers/pathology-pivot-fig2.png" alt="Pivot retrieves concepts from a pathology ontology bank and uses them alongside the original captions during training" caption="Pivot, Figure 2. The pathology ontology bank, offline concept retrieval, and training with concept descriptions alongside the original captions." >}}
+{{< figure src="/images/project-covers/pathology-pivot-fig2.png" link="/images/project-covers/pathology-pivot-fig2.png" alt="Pivot retrieves concepts for each patch from a pathology ontology and trains on both the original caption and the concept descriptions" caption="Figure 2 from the Pivot paper. From left to right, the panels show the pathology ontology bank, offline concept retrieval and ontology-guided training with the original captions intact." >}}
 
-We keep the original captions intact. Retrieved descriptions become additional text targets, and distinct patches that share a retrieved concept become positive pairs. In other words, Pivot changes what the model learns from without changing its architecture.
+We leave the original captions untouched and continue to align each image with its caption as usual. The retrieved concept descriptions serve as separate text targets. We also treat patches that share a concept as positive pairs, drawing their representations closer together. This changes the training signal while keeping the model architecture intact.
 
-In matched training runs on three zero-shot classification tasks, adding Pivot improved average weighted F1 by 9 percentage points for Quilt-Net and 11 for KEP (Table 1). With 2.9 million public image–text pairs, Pivot-H reached an average weighted F1 of 0.73 and balanced accuracy of 0.76 across nine patch-level zero-shot classification tasks, the highest average point estimates among the models in the paper’s comparison (Table 2).
+In two comparisons with training conditions matched within each pair, adding Pivot raised the average weighted F1 across three zero-shot classification tasks by 9 percentage points for Quilt-Net and 11 for KEP (Table 1). Trained on 2.9 million public image–text pairs, Pivot-H averaged 0.73 weighted F1 and 0.76 balanced accuracy across nine zero-shot classification tasks on pathology patches. Both were the highest average point estimates in the paper’s comparison (Table 2).
 
-## LACONIC: training on patches without captions {#laconic}
+## LACONIC brings uncaptioned patches into training {#laconic}
 
-It is easy to borrow a caption from the nearest labeled patch. The hard part is knowing whether it fits: patches can look alike without showing the same pathology. LACONIC uses a frozen visual encoder to retrieve candidate captions from about 871,000 public image–text pairs. At full scale it also trains on about 221 million unlabeled tissue patches from TCGA. Those are patches, not whole slides or cases.
+It’s easy to borrow a caption from a nearby patch in feature space. Can you trust it? Two patches can look alike yet represent different pathology concepts. LACONIC uses a frozen visual encoder to find nearest neighbors among roughly 870,000 public image–text pairs and borrows their captions as pseudo-captions. We scaled training up to about 221 million unlabeled tissue patches from TCGA. The figure counts individual patches, many of which can come from a single slide or case.
 
-{{< figure src="/images/project-covers/pathology-laconic-fig2.png" link="/images/project-covers/pathology-laconic-fig2.png" alt="LACONIC pairs patches with retrieved captions and uses the low-frequency structure of a graph of similar patches as a training signal" caption="LACONIC, Figure 2. Left: caption retrieval and pretraining. Right: building a graph of similar patches and extracting the low-frequency structure used to guide training." >}}
+{{< figure src="/images/project-covers/pathology-laconic-fig2.png" link="/images/project-covers/pathology-laconic-fig2.png" alt="LACONIC retrieves pseudo-captions from nearest neighbors and extracts low-frequency structure from a similarity graph within each batch" caption="Figure 2 from the LACONIC paper. The left panel shows how we obtain pseudo-captions and train the model. The right shows how we extract low-frequency structure from the strongest similarities to build a training target for relationships between samples." >}}
 
-Alongside standard image–text alignment on the retrieved captions, we build a graph within each training batch from the frozen visual features. We keep strong connections and retain the graph’s low-frequency structure. That structure tells the model which samples should be close to one another, without treating every borrowed caption as ground truth. We use it to guide relationships within the image and text representations separately.
+Alongside the usual image–text alignment with pseudo-captions, LACONIC builds a graph for each training batch using features from the frozen visual encoder. It keeps only strong similarities and extracts the graph’s low-frequency structure. This gives us a target that describes which samples should be close to one another without requiring us to trust every borrowed caption. We use the same target to constrain relationships among the image representations and among the text representations.
 
-With the training data held fixed, LACONIC averaged 69.8% balanced accuracy across two zero-shot tasks, 3.2 percentage points above the strongest pseudo-captioning baseline (Table 1). In a separate experiment, keeping the image pool fixed and retaining only 20% of the captions gave 63.3% balanced accuracy on PatchCamelyon, 1.7 points below the full-caption reference (Figure 4). That is a result about how many captions were needed in this setting, not a claim about training on 20% of the images.
+With training data held constant, LACONIC averaged 69.8% balanced accuracy across two zero-shot tasks, 3.2 percentage points above the strongest pseudo-captioning baseline (Table 1). A separate experiment asked how many captions we needed. With the full image pool and only 20% of the captions, balanced accuracy on PatchCamelyon was 63.3%, down 1.7 percentage points from the run with all the captions (Figure 4). We kept all the images in this experiment. The 20% refers to the captions alone, and the result on PatchCamelyon didn’t hold across all tasks.
 
 ## Papers and collaboration
 
-The resulting models were delivered to our industry partner, LBP. The project also led to [patent application CN120910295A](https://patents.google.com/patent/CN120910295A/en) on cross-modal training and retrieval and two papers accepted at AAAI 2027:
+We delivered the models to our industry partner, LBP. The work also led to [patent application CN120910295A](https://patents.google.com/patent/CN120910295A/en) on cross-modal training and retrieval. Two papers were accepted at AAAI 2027.
 
 - *Pivot: Pathology Vision Ontology Text Alignment*
 - *LACONIC: Scaling up Pathology Visual-Language Pretraining Data with Numerous Images and Limited Captions*

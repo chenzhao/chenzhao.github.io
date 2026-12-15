@@ -7,17 +7,15 @@ categories = ["research", "machine learning"]
 ai_translation = true
 translation_source_language = 'zh'
 translation_source_hash = 'fbd4a6d1f0dce81391bb7d621c235b8a21e5120fc75029e28e799a0076d7f11c'
-translation_reviewed_on = '2026-11-05'
-translation_review_method = 'Codex self-translation and paragraph-by-paragraph back-translation'
+translation_reviewed_on = '2026-12-16'
+translation_review_method = 'Codex translation checked against the Chinese text paragraph by paragraph'
 +++
 
-An attempt to sort out where errors in machine learning data come from, and what to do about them.
+I’ve been trying to work out where errors in machine learning data come from and what we can do about them.
 
-It is easy to see how supervised learning can work when we are given $X Y$.
-Choose a hypothesis, $X Y \sim P $,
-and infer P's parameters. Anyone with a basic understanding of statistics and probability can follow that. But some papers claim things can still work without accurate Y. That is less intuitive.
+Given $X Y$, it’s easy to see why supervised learning works. Assume $X Y \sim P $ and estimate the parameters of P. Anyone who knows a little probability and statistics can follow that. What’s less obvious is how, as some papers claim, you can still learn when the labels Y are unreliable.
 
-In the simplest case, a binary classifier h's real-world performance is called its true risk, or generalization error, R(h). We cannot observe it directly, but can estimate it using the empirical risk $\hat{R}(h)$ calculated from a finite set of X and Y. The difference is called the generalization gap. PAC theory uses Hoeffding's inequality here (in simplified form),
+Take the simplest case, a binary classifier h. Its error rate in the real world, R(h), is called its true risk or generalization error. We cannot observe it directly, but can estimate it using the empirical risk $\hat{R}(h)$ calculated from a finite set of X and Y. The difference is called the generalization gap. PAC theory uses Hoeffding's inequality here (in simplified form),
 $$P(\hat{\mu}-\mu \geq \epsilon ) \leq e^{-2n\epsilon^2}$$
 to give a bound so loose that it is not much use beyond deriving formulas:
 $$ R(h) \leq \hat{R}(h) + \sqrt{\frac{\ln(2/\delta)}{2n}} , \delta= 2e^{-2n\epsilon^2}$$
@@ -35,7 +33,7 @@ The h in this relationship is any classifier, so it obviously holds for the best
 $$ R'(h)-R'(h^{\ast})=(1-2p)(R(h)-R(h^{\ast})) $$
 That is, flipping labels with probability p increases excess risk by a factor of 1/(1-2p). This looks alarming, but the effect is actually modest because excess risk is usually small. For example, with Bayes accuracy of 95% and model accuracy of 90%, even p=20% takes the gap from 5% to 8.3%: at most a 3.3% loss in accuracy. If we apply the PAC bound above, $O(1/\sqrt{n})$, data efficiency actually falls to $(1-2p)^2$ of its original level. Eliminating that 3.3% loss would then require a frightening $n/(1-2p)^2=2.78 n$ data points. Again, the PAC bound is very loose: 2.78n is a conservative theoretical guarantee, with little practical significance. But this raises another question: with a limited budget, should we reduce p or increase n?
 
-This is an important question that has been studied for a long time, with recent progress too (<https://arxiv.org/abs/2402.02249>). Active learning must decide what to do next; crowdsourcing must decide how to arrange annotation; and so on. Different researchers model it rather differently. There is currently no unified framework for solving it.
+It’s an important question with a long history, and there’s been [recent progress](https://arxiv.org/abs/2402.02249) too. In active learning we have to decide what to do next. In crowdsourcing we have to decide how to allocate the labeling work. Everyone models the problem a little differently, and we still don’t have a common framework for solving it.
 
 <!-- For crowdsourcing, the goals fall into several categories: inferring ground truth from existing annotations; spending an annotation budget to get the most accurate labels; and improving model performance through the overall annotation process. -->
 
@@ -56,12 +54,12 @@ The ideal classifier's marginal probability of assigning a sample x with apparen
 
  $$
 \begin{aligned}
- t_j=& \sum_i \hat{p}(j|y=i, \tilde{y}=j) P(y=i|\tilde{y}=j)  \\
+ t_j=& \sum_i \hat{p}(j|y=i, \tilde{y}=j) P(y=i|\tilde{y}=j)  \\\\
  =  &\sum_i T_{ij}P(y=i|\tilde{y}=j)
 \end{aligned}
   $$
 
-The latter probabilities describe the true origins of apparent class j and sum to 1. Thus $t_j$ is a weighted average of the entries in row $j$ of $T$.
+The second factor tells us what fraction of the examples labeled j actually come from each true class. Those fractions add up to 1. So $t_j$ is a weighted average over all possible true classes in $T$ for a fixed observed label $j$.
 
 One more step gives a property of little use. The weights are
 $$P(y=i|\tilde{y}=j) = \frac{P(\tilde{y}=j|y=i) P(y=i)}{P(\tilde{y}=j)}= \frac{T_{ij} P(y=i)}{P(\tilde{y}=j)}$$
@@ -71,12 +69,10 @@ Substitute back, and we find
 $$t_j=\frac{\sum_{i}T_{ij}^2P(y=i)}{\sum_{i}T_{ij}P(y=i)}$$
 which depends only on T and the true label distribution. (Reasonable, given the ideal-classifier assumption.)
 
-On the other hand, let $X_j$ be the subset of all data with apparent class j. The actual model's mean predicted probability for j, $\frac{\sum_{x\in X_j} p(j|x)}{|X_j|} \approx E[\hat{p}(j)|\tilde{y}=j]$, is an unbiased estimate of $t_j$.
+Now let $X_j$ be the set of examples whose observed label is j. The average probability our trained model assigns to class j on those examples, $\frac{\sum_{x\in X_j} p(j|x)}{|X_j|} \approx E[\hat{p}(j)|\tilde{y}=j]$, is an unbiased estimate of $t_j$.
 
-Use $t_j$
-to filter all samples assigned to j, counting only those with a higher probability: $C_{ij} = |\{\tilde{y}=i , \hat{p}(j)>t_j\}|$. Because this is a weighted average and we assume that $T_{jj}$ is the largest entry in its row, $t_j$ is guaranteed to be smaller than $T_{jj}$. If the probabilities for several classes exceed $t_j$, choose the class with the highest probability, since we assume that $T_{jj}$ is also the largest entry in its column. The result is a set of more trustworthy classified samples.
-Normalize C to estimate T.
+We use $t_j$ as a threshold for class j and count only the examples whose predicted probability exceeds it. $C_{ij} = |\{\tilde{y}=i , \hat{p}(j)>t_j\}|$. Because this is a weighted average and we assume that $T_{jj}$ is the largest entry in its row, $t_j$ is guaranteed to be smaller than $T_{jj}$. If the probabilities for several classes exceed $t_j$, choose the class with the highest probability, since we assume that $T_{jj}$ is also the largest entry in its column. That leaves us with a set of predictions we can be fairly confident in. Normalize the resulting counts in C and we have an estimate of T.
 
 ---
 
-*Machine-translated from Chinese by Codex, with paragraph-by-paragraph self-review and back-translation.*
+*Machine-translated from Chinese by Codex and checked against the original, paragraph by paragraph.*

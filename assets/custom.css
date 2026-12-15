@@ -256,3 +256,13 @@
   text-underline-offset: .13em;
   overflow-wrap: anywhere;
 }
+
+/* Keep wide equations scrollable without widening the article. */
+article .katex-display {
+  overflow-x: auto;
+  padding-block: .2em;
+}
+
+article .katex-display > .katex {
+  min-width: max-content;
+}

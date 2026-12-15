@@ -2,7 +2,7 @@
   "evidence-grounded-medical-qa": {
     "blurb": {
       "zh": "面向临床问题，开发医学证据检索和循证问答系统。",
-      "en": "Selects evidence from biomedical literature to support answers to medical questions."
+      "en": "Develops systems to retrieve medical evidence and use it to answer clinical questions."
     },
     "cover": {
       "src": "/images/project-covers/medical-qa.webp",
@@ -20,7 +20,7 @@
   "pathology-vision-language-models": {
     "blurb": {
       "zh": "让模型从病理图像和不完整的文字描述中学习组织特征。",
-      "en": "Trains models to link tissue patterns with medical language, even when captions leave details out."
+      "en": "Trains models to recognize tissue features from pathology images and incomplete captions."
     },
     "cover": {
       "src": "/images/project-covers/pathology-pivot-fig2.png",
@@ -38,7 +38,7 @@
   "arbitrary-region-pathology-retrieval": {
     "blurb": {
       "zh": "以任意形状的选区为查询，在其他病理切片上查找相似组织。",
-      "en": "Finds similar tissue regions from a free-form selection on a whole-slide image."
+      "en": "Finds similar tissue on other pathology slides using a query region of any shape."
     },
     "cover": {
       "src": "/images/project-covers/pathology-region-retrieval.png",
@@ -60,7 +60,7 @@
   "distributed-full-batch-gnn-training": {
     "blurb": {
       "zh": "把大图的全批量训练分摊到多台机器，同时保持模型精度。",
-      "en": "Speeds up full-batch training on large graphs without sacrificing model accuracy."
+      "en": "Distributes full-batch training on large graphs across machines while preserving model accuracy."
     },
     "cover": {
       "src": "/images/project-covers/distributed-gnn.png",

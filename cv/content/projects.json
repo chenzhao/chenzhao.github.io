@@ -57,7 +57,7 @@
       "_cvId": "r_0d03a33fda76efac4acc"
     },
     {
-      "title": "Pathology Vision-Language Foundation Models",
+      "title": "Vision–Language Alignment for Pathology Images",
       "description": {
         "text": "Led and mentored a team of PhD students and RAs in collaboration with a pathology company  to develop pathology vision-language foundation models.\nDirected the development of Pivot, combining calibrated multi-encoder ontology retrieval with image–ontology contrastive learning to capture pathology concepts omitted from captions. Pivot-H achieved sota average zero-shot classification performance across nine patch-level tasks. \nLed the development of LACONIC, a pretraining framework addressing the scarcity of paired image-text data. Scaled pathology vision-language pretraining to 221 million unlabeled images with only 871K captioned images, achieving sota average zero-shot performance across 16 datasets.\nDelivered the resulting models to the industry partner. The research resulted in one patent and two papers accepted at AAAI 2027.",
         "links": [
