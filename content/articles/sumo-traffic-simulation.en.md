@@ -1,57 +1,66 @@
 +++
 title = 'Traffic Flow Simulation with SUMO'
 layout = 'project'
+affiliation = 'Personal'
+project_period = 2026
+description = 'I used SUMO to test a few theories and hunches about traffic flow.'
 ai_translation = true
 translation_source_language = 'zh'
+links = [{name = "Background", url = "/en/articles/about-traffic-flow/"}, {name = "Experimental data and code", url = "https://github.com/chenzhao/traffic-simulation"}]
 +++
 
-## Experiment 1: Cutting in and spontaneous congestion waves
+After reading up on traffic flow (see [On Traffic Jams](/en/articles/about-traffic-flow/)), I was itching to try a few things for myself. Thanks to AI, writing the code for experiments like these now costs next to nothing.
 
-This SUMO experiment tests how the share of drivers who accept smaller gaps when cutting in affects midpoint traffic flow, congestion waves, and queues at the entry under different entry demands.
+**In short**, even with a simple model of driver behavior, I could get phantom traffic jams to form spontaneously in SUMO. The simulations also suggest there’s room to improve variable speed limit (VSL) algorithms. And they confirmed my hunch that the share of drivers who cut in affects how many vehicles get through.
 
-The experiment crosses 16 entry demand levels from 6,000 to 7,500 vehicles per hour with seven shares of drivers who cut in, from 0% to 30%. Each combination was run with 20 random seeds, for 2,240 simulations. The line charts summarize demands from 6,000 to 6,400 vehicles per hour and show 95% bootstrap confidence intervals across seeds. Dots on the heatmaps mark cells where the entry queue grew persistently in at least 11 of 20 runs.
+## Experiment 1 — Cutting in and spontaneous congestion waves
 
-- **More cutting in reduced throughput at lower demand.** At entry demands of 6,000–6,400 vehicles per hour, raising the share from 0% to 30% reduced mean midpoint flow from 6,186 to 5,373 vehicles per hour, a 13.2% drop. The highest midpoint flow in the grid was about 6,415 vehicles per hour, at 0% cutting in and an entry demand of 6,500 vehicles per hour.
-- **Congestion waves appeared at lower demand, and their incidence climbed before levelling off.** Across the same lower-demand range, mean incidence rose from 3% with no cutting in to 26%, 58%, and 85% at shares of 5%, 10%, and 15%, then levelled off at 92%–93%. The first tested demand at which incidence reached 50% fell from 6,700 vehicles per hour at 0% to 6,400 at 5% and 6,200 at 10%. At 15%, it reached the lowest tested demand of 6,000 vehicles per hour.
-- **Persistent entry queues also appeared at lower demand.** The first tested demand at which queues grew persistently in a majority of runs fell from 6,800 vehicles per hour at shares of 0%–5% to 6,700 at 10%–15% and 6,600 at 20%–30%. At 6,900 vehicles per hour and above, all runs had persistent entry queues across all shares. At 7,400–7,500 vehicles per hour, congestion waves were rarely detected, while midpoint flow was only about 2,700–3,020 vehicles per hour and the entry queues persisted.
+I used the same 12 km stretch of three-lane highway throughout, with no ramps along the way. I varied how many vehicles tried to enter the road (16 levels from 6,000 to 7,500 vehicles per hour) and the share of drivers who cut in (seven levels from 0% to 30%).
 
-### Midpoint flow
+SUMO gives you plenty of parameters to describe how people drive. I had Chinese expressways in mind when I picked two to vary. I left the rest at their defaults, including a time headway of 1 second and a minimum gap of 2.5 meters at a standstill.
 
-![Mean midpoint flow falls as the share of drivers who accept smaller gaps rises at lower entry demands](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/flow_profile.en.svg)
+If everyone wants to drive at the same speed, there’s little to gain from changing lanes. So I used `speedFactor` to set four desired speeds of 110, 120, 130, and 144 km/h, with 25% of drivers in each group.
 
-![Midpoint flow by entry demand and driver share, with dots marking persistent entry queues](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/flow_heatmap.en.svg)
+I modeled cutting in with `lcAssertive`, which controls how small a gap a driver will accept when changing lanes. With `lcAssertive = 2`, a driver will change lanes with just half the gap SUMO normally considers safe. Each of the four speed groups had the same share of drivers who cut in.
 
-### Congestion wave incidence
+Two findings stood out.
 
-![At lower entry demands, congestion wave incidence rises with the share of drivers accepting smaller gaps and levels off](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/wave_profile.en.svg)
+- **When traffic was light, a higher share of drivers cutting in meant fewer vehicles got through.** At entry demands of 6,000–6,400 vehicles per hour, I raised that share from 0% to 30%. Average flow at the midpoint of the road fell from 6,186 to 5,373 vehicles per hour, a drop of 13.2%.
 
-![Congestion wave incidence by entry demand and driver share, with dots marking persistent entry queues](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/wave_heatmap.en.svg)
+- **Congestion waves formed more often as the share of drivers who cut in rose.** At lower demand, waves appeared in 3% of runs when no one cut in. As the share of drivers who cut in rose to 5%, 10%, and 15%, the share of runs with a wave rose to 26%, 58%, and 85%, respectively. After that, it leveled off. By then, almost every run had a traffic jam. You can see this in the plots below.
 
-## Experiment 2: Variable speed limits after an incident
+The share of drivers who cut in made a big difference across demand levels. I ran each combination with 20 different random seeds. A dot on the heatmap means the queue at the entrance kept growing in at least 11 of the 20 runs. In other words, more vehicles were trying to enter than the road could handle even under ideal conditions.
 
-This experiment compares SPECIALIST (V1), SPECIALIST-Dynamic (V4), and SPECIALIST-Delay (V5) against uncontrolled recovery to see whether they clear congestion sooner, reduce total vehicle delay, and improve both outcomes after the blocked lane reopens.
+![Traffic flow at the midpoint of the road for each combination of entry demand and share of drivers who cut in](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/flow_heatmap.en.svg)
 
-The experiment combines six entry demand levels, blockage durations of 5, 10, and 20 minutes, and five incident command times, for 90 scenarios. The figures show V1, V4, and uncontrolled recovery for the same scenarios. The V5 results come from the experiment data tables. Each point in the line charts summarizes 15 scenarios with congestion after reopening. The table below each chart gives the mean time from reopening to recovery. Each heatmap cell covers five incident times, and the left panel shows uncontrolled recovery times. A grey dash marks zero activations. A triangle marks activation at some of the five times.
+Here’s the average effect on flow at lower entry demands.
 
-- **V4 cleared congestion fastest on average, and V5 saved the most total delay.** Across the 75 scenarios with congestion after reopening, V1, V4, and V5 shortened mean recovery time by 34, 94, and 68 seconds, respectively. They saved 0.93, 1.13, and 1.14 vehicle-hours of total delay and improved both outcomes in 70.7%, 80.0%, and 74.7% of scenarios, respectively. V4 recorded the fastest mean recovery in all five incident-time groups, clearing congestion 89–99 seconds sooner. V4 and V5 saved similar amounts of delay on average.
-- **Short blockages yielded the most consistent benefits.** At 4,800–6,000 vehicles per hour and blockage durations of 5 or 10 minutes, all three strategies improved both outcomes at every tested incident time. V4 shortened recovery by an average of 236 seconds at 5,700 vehicles per hour with a 10-minute blockage. V5 saved an average of 3.18 vehicle-hours at 6,000 vehicles per hour with a 5-minute blockage.
-- **For 20-minute blockages, results depended on demand.** At 4,800 vehicles per hour, V4 and V5 improved both outcomes at all five incident times, while V1 did so at one. At 5,200 vehicles per hour, only V4 improved both outcomes, in four of five cases. At 5,500 vehicles per hour all three strategies reduced average total delay, but V4 and V5 prolonged mean recovery. At 5,700 vehicles per hour all three prolonged mean recovery and increased mean total delay.
-- **Speed limits were activated selectively.** At 3,000 vehicles per hour, none of the strategies activated. At 6,000 vehicles per hour with a 20-minute blockage, V4 and V5 did not activate. V1 activated at four of five incident times and increased total delay by an average of about 0.20 vehicle-hours.
+![At lower entry demands, average midpoint flow falls as the share of drivers who cut in rises](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/flow_profile.en.svg)
 
-### Reduction in recovery time
+Here’s how often congestion waves formed over the same range.
 
-![Percentage reduction in recovery time relative to natural recovery by incident time, with a table of mean recovery times](/images/articles/sumo-traffic-simulation/incident-vsl/recovery_profile.en.svg)
+![At lower entry demands, the likelihood of a congestion wave rises with the share of drivers who cut in and then levels off](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/wave_profile.en.svg)
 
-![Uncontrolled recovery time and mean recovery time saved by V1 and V4 across entry demands and blockage durations](/images/articles/sumo-traffic-simulation/incident-vsl/recovery_heatmap.en.svg)
+If you set aside the dotted cells at 6,800 vehicles per hour and above, the correlation between cutting in and congestion waves looks pretty strong.
 
-### Total delay saved
+![Congestion wave incidence by entry demand and share of drivers who cut in. Dots mark persistent queues at the entrance.](/images/articles/sumo-traffic-simulation/ghost-grid-expanded/wave_heatmap.en.svg)
 
-![Percentage reduction in total delay relative to natural recovery by incident time, with a table of mean recovery times](/images/articles/sumo-traffic-simulation/incident-vsl/delay_profile.en.svg)
+## Experiment 2 — Variable speed limits after an incident
 
-![Uncontrolled recovery time and mean total delay saved by V1 and V4 across entry demands and blockage durations](/images/articles/sumo-traffic-simulation/incident-vsl/delay_heatmap.en.svg)
+I kept the same road and driver settings, except that no one cut in this time. I simulated an incident that blocked one lane for a set period. Six entry demand levels, three blockage durations (5, 10, and 20 minutes), and five incident start times gave me 90 scenarios.
 
-### Scenarios improving both outcomes
+I tried SPECIALIST first, and sure enough, it worked. The idea is simple. Use the current traffic conditions to predict when and where the jam will clear. Then set a speed limit upstream so that a car entering the zone reaches that spot just as the jam disappears. That way, the car never catches up to the queue.
 
-![Share of cases where V1 and V4 improved both outcomes by incident time, with a table of recovery times](/images/articles/sumo-traffic-simulation/incident-vsl/joint_profile.en.svg)
+What held SPECIALIST back was the mismatch between its traffic flow model and what actually happened on the road. So I tried measuring the congestion and recalculating the speed limit plan every 30 seconds. SPECIALIST bases its plan on the initial conditions, but the jam keeps changing. Replanning helped, as you’d expect, though it would be tricky to do in practice. There’s another approach in the code that you can ignore. I’d meant to have AI use earlier results to refine the model and improve its predictions, but the implementation went off track.
 
-![Uncontrolled recovery time and the share of cases where V1 and V4 improved both outcomes across demands and blockage durations](/images/articles/sumo-traffic-simulation/incident-vsl/joint_heatmap.en.svg)
+I looked at two measures. How long did it take for the jam to clear once the lane reopened? How much time did drivers lose in total? The jam cleared noticeably sooner, but total delay fell only slightly. SPECIALIST-Dynamic, the version that replans every 30 seconds, did better than the original on both counts. That suggests there’s still room, at least in theory, to get more traffic through.
+
+Here’s how much sooner the jam cleared.
+
+![Percentage reduction in recovery time compared with no variable speed limits, with a table of mean recovery times in seconds](/images/articles/sumo-traffic-simulation/incident-vsl/recovery_profile.en.svg)
+
+And here’s how much total delay that saved.
+
+![Percentage reduction in total delay compared with no variable speed limits, with a table of mean total delay per scenario in vehicle-hours](/images/articles/sumo-traffic-simulation/incident-vsl/delay_profile.en.svg)
+
+I’ve put the [code and data on GitHub](https://github.com/chenzhao/traffic-simulation).
