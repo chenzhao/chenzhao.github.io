@@ -100,5 +100,24 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       }
     }
+  },
+  "sumo-traffic-simulation": {
+    "cover": {
+      "src": "/images/project-covers/sumo-harbor-freeway.jpg",
+      "fit": "cover",
+      "alt": {
+        "zh": "从上方俯瞰洛杉矶 Harbor Freeway 高峰时段的多车道车流",
+        "en": "View from above of rush-hour traffic on the multilane Harbor Freeway in Los Angeles"
+      },
+      "credit": {
+        "zh": "Coolcaesar 拍摄的洛杉矶 Harbor Freeway（封面裁切显示）",
+        "en": "Harbor Freeway, Los Angeles, photographed by Coolcaesar (cropped for the cover)"
+      },
+      "source": "https://commons.wikimedia.org/wiki/File:Harborfreeway2.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
   }
 }

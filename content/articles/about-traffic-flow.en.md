@@ -5,7 +5,7 @@ draft = false
 translate = false
 ai_translation = true
 translation_source_language = "zh"
-translation_source_hash = "b48a55421f18d5c1538b033f8ee26426c9dfb010d9afe4e7f3aeff0047723fbe"
+translation_source_hash = "75497f0b8575a39bbb6c8ee3c6f151f0e85e24f7b709102b50065a0294f39690"
 +++
 
 Whether you're behind the wheel or just along for the ride, you've probably caught yourself grumbling, “Stuck in traffic again? How come it's like this *every single day*?” Cities all over China are jammed. So are several big American cities and some of the more popular routes in the US. Even in *Cities: Skylines*, take your eye off the road for a minute and you've got a traffic jam. In the game you can just build more roads. In real life that's a little harder. What else can we do?
@@ -96,4 +96,4 @@ Variable speed limits are widely used in Europe and the US. In China they're alm
 
 One more thing that comes to mind is driving style. Obviously, the way people drive affects traffic. But it's hard to study driving styles experimentally, and just as hard to simulate them. Too many things go into how someone drives, including the traffic itself. So we still lack a comprehensive model of driving style and, with it, a systematic way to study the subject.
 
-There are plenty of traffic simulators out there. [SUMO](https://eclipse.dev/sumo/) looks like the easiest one to use. I ran a few simulations of my own.<!-- and put them here — [Traffic Flow Simulation with SUMO](/en/articles/sumo-traffic-simulation/) -->
+There are plenty of traffic simulators out there. [SUMO](https://eclipse.dev/sumo/) looks like the easiest one to use. I ran a few simulations of my own and put them here — [Traffic Flow Simulation with SUMO](/en/articles/sumo-traffic-simulation/).

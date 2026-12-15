@@ -1,0 +1,13 @@
+{{- if .Params.ai_translation -}}
+  {{- $zh := eq .Language.Lang "zh" -}}
+  {{- $source := .Params.translation_source_language | default "" -}}
+  {{- $names := cond $zh (dict "zh" "中文" "en" "英文") (dict "zh" "Chinese" "en" "English") -}}
+  {{- $language := index $names (index (split (lower $source) "-") 0) | default $source -}}
+  <aside class="translation-notice" style="margin: {{ if eq .Layout "project" }}0 0 1.4rem{{ else }}-2rem 0 2.5rem{{ end }}; padding: .75rem 1rem; border-radius: .5rem; background: rgba(0, 0, 0, .04); font-size: .875rem; line-height: 1.5; color: rgba(0, 0, 0, .65);">
+    {{- if $zh -}}
+      本文由 AI 翻译自{{ $language | default "其他语言" }}。
+    {{- else -}}
+      This article was translated from {{ $language | default "another language" }} by AI.
+    {{- end -}}
+  </aside>
+{{- end -}}

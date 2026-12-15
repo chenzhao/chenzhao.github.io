@@ -20,7 +20,9 @@
     {{- if not $cv -}}{{- with .Description -}}<p class="opacity-70">{{ . }}</p>{{- end -}}{{- end -}}
   </header>
 
-  {{- with $cv.summary -}}
+  {{- partial "translation-notice.html" . -}}
+
+  {{- with $cv.summary | default (and $cv .Description) -}}
   <section class="project-summary not-prose" aria-labelledby="project-summary-heading">
     <h2 id="project-summary-heading" class="project-summary-heading">{{ i18n "project_summary" }}</h2>
     <div class="project-summary-copy">{{ partial "publication-venue.html" . }}</div>

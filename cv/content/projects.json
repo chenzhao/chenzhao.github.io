@@ -24,6 +24,10 @@
       "title": "恢复 Jane Street Drop-a-Net 的神经网络层序",
       "description": "从打乱的线性层参数和历史数据重建含 48 个残差块的神经网络。先根据参数相似性推断各块第二个线性层的顺序，再用策略梯度完成块内配对，并通过局部搜索修正层序。",
       "_cvId": "r_ba14b6d29e28fe8d48a3"
+    },
+    {
+      "title": "SUMO 交通流量模拟",
+      "_cvId": "r_bf4d85c6674474c37b29"
     }
   ],
   "en": [
@@ -116,6 +120,12 @@
       "title": "Recovering Layer Order in Jane Street’s Drop-a-Net",
       "description": "Reconstructed a 48-block residual network from shuffled linear-layer parameters and historical data. Used parameter similarities to order the second linear layers, policy gradients to pair layers into blocks, and local search to refine the layer order.",
       "_cvId": "r_ba14b6d29e28fe8d48a3"
+    },
+    {
+      "title": "Traffic Flow Simulation with SUMO",
+      "_cvId": "r_bf4d85c6674474c37b29",
+      "hidden": true,
+      "date": "2026"
     }
   ],
   "pages": {
@@ -158,6 +168,9 @@
       "slug": "i-dropped-a-neural-net",
       "affiliation": "Personal",
       "period": "2026"
+    },
+    "r_bf4d85c6674474c37b29": {
+      "slug": "sumo-traffic-simulation"
     }
   }
 }

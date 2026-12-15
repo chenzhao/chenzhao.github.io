@@ -73,4 +73,4 @@ VSL 在欧美应用很多, 但在中国却几乎没有.
 ### 其他
 还有一个很容易想到的点是驾驶员的风格. 驾驶员的行为显然对路况会有影响. 但这方面的实验和模拟都不好做, 因为决定驾驶风格的因素太多了, 甚至路况本身也会反过来影响驾驶风格, 因此没有完备的模型, 也就没有研究体系.
 
-道路模拟的软件有不少, https://eclipse.dev/sumo/ 看起来是最好用的. 我在 SUMO 上做了一些模拟.<!--, 放在这里:  [SUMO 堵车模拟](/zh/articles/sumo-traffic-simulation/) -->
+道路模拟的软件有不少, https://eclipse.dev/sumo/ 看起来是最好用的. 我在 SUMO 上做了一些模拟, 放在这里:  [SUMO 堵车模拟](/zh/articles/sumo-traffic-simulation/)
