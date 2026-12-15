@@ -61,6 +61,6 @@ Here’s how much sooner the jam cleared.
 
 And here’s how much total delay that saved.
 
-![Percentage reduction in total delay compared with no variable speed limits, with a table of mean total delay per scenario in vehicle-hours](/images/articles/sumo-traffic-simulation/incident-vsl/delay_profile.en.svg)
+![Percentage reduction in total delay compared with no variable speed limits, with a table of mean total delay per scenario in vehicle-hours](/images/articles/sumo-traffic-simulation/incident-vsl/delay_profile.en.svg?v=47e87cd2ba)
 
 I’ve put the [code and data on GitHub](https://github.com/chenzhao/traffic-simulation).
