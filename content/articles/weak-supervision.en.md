@@ -1,80 +1,82 @@
 +++
-title = 'When Training Labels Are Wrong'
+title = 'Errors in Machine Learning Data'
 date = '2026-01-11T00:35:08+08:00'
 draft = false
 
 categories = ["research", "machine learning"]
+ai_translation = true
+translation_source_language = 'zh'
+translation_source_hash = 'fbd4a6d1f0dce81391bb7d621c235b8a21e5120fc75029e28e799a0076d7f11c'
+translation_reviewed_on = '2026-11-05'
+translation_review_method = 'Codex self-translation and paragraph-by-paragraph back-translation'
 +++
 
-*This article was translated from the original Chinese by AI.*
+An attempt to sort out where errors in machine learning data come from, and what to do about them.
 
-I want to sort out where errors in machine-learning data come from and what we can do about them.
+It is easy to see how supervised learning can work when we are given $X Y$.
+Choose a hypothesis, $X Y \sim P $,
+and infer P's parameters. Anyone with a basic understanding of statistics and probability can follow that. But some papers claim things can still work without accurate Y. That is less intuitive.
 
-Given inputs $X$ and labels $Y$, it's easy enough to see why supervised learning works. Suppose $X$ and $Y$ come from a distribution $P$, and pick a family of distributions in which to estimate its parameters. A little probability and statistics is enough to follow the idea. But some papers claim that this can work even when $Y$ is wrong. That's less obvious.
-
-Take the simplest case, a binary classifier $h$. Its error rate on the underlying distribution is called its *true risk*, or *generalization error*, $R(h)$. We can't observe it directly, but we can estimate it from a finite sample of inputs and labels. That estimate is the *empirical risk*, $\hat{R}(h)$, and the difference between the two is the *generalization gap*. For a fixed classifier evaluated on independent examples, one way to bound that gap is with Hoeffding's inequality. The one-sided form is
-
+In the simplest case, a binary classifier h's real-world performance is called its true risk, or generalization error, R(h). We cannot observe it directly, but can estimate it using the empirical risk $\hat{R}(h)$ calculated from a finite set of X and Y. The difference is called the generalization gap. PAC theory uses Hoeffding's inequality here (in simplified form),
 $$P(\hat{\mu}-\mu \geq \epsilon ) \leq e^{-2n\epsilon^2}$$
-
-Taking both tails gives the following bound with probability at least $1-\delta$. It's good for the algebra and not much else:
-
+to give a bound so loose that it is not much use beyond deriving formulas:
 $$ R(h) \leq \hat{R}(h) + \sqrt{\frac{\ln(2/\delta)}{2n}} , \delta= 2e^{-2n\epsilon^2}$$
+Still, it at least proves that more data gives a more accurate estimate (obviously...). The effect is specifically $O(\frac{1}{\sqrt{n}})$.
 
-Still, it tells us that more data gives a better estimate (hardly a revelation), and it puts a rate on that improvement: $O(\frac{1}{\sqrt{n}})$.
+(An aside: the proof of Hoeffding's inequality also uses that trick involving exponentials and multiplying probabilities. See the article on exponentials.)
 
-(A quick aside: the proof of Hoeffding's inequality uses the same trick with exponentials and products of probabilities that I mentioned in the [essay on exponentials](../exponentials-and-logarithms/).)
+We also generally assume that even the theoretically best classifier makes mistakes. In the real world, feature distributions for different classes often overlap: P(y=1|x)>0 and P(y=0|x)>0. Even if we know the posterior probabilities for every feature vector (say, P(y=1|x)=0.9 and P(y=0|x)=0.1), the best we can do is always choose the larger one, minimizing the proportion of wrong choices. This is the so-called Bayes classifier, denoted $h^{\ast}$. Clearly, $0 \leq R(h^{\ast})\leq R(h) \approx \hat{R}(h)$.
+Training aims to close the gap to the best classifier, $R(h)-R(h^{\ast})$, called the excess risk. (Machine learning theory also introduces a best h within the chosen hypothesis class, with approximation error arising from the hypothesis class itself. The formulas are pretty, but not much practical use.) In practice, a trained model often performs better on the training split than R(h), estimated on the test split. That difference is also called the generalization gap. (A crude application of PAC theory: if the training split is large enough relative to the hypothesis space, overfitting ceases to be a problem.)
 
-Even the best possible classifier usually makes mistakes, because in the real world the feature distributions of different classes can overlap. That is, both $P(y=1\mid x)$ and $P(y=0\mid x)$ can be positive. Suppose you know that, for a given $x$, the probabilities are 0.9 and 0.1. The best you can do is always pick the more likely class. The classifier that applies this rule at every $x$ is the *Bayes classifier*, $h^{\ast}$. So $0 \leq R(h^{\ast})\leq R(h) \approx \hat{R}(h)$.
+Now consider how data quality affects the model. Suppose Y is flipped with probability p. (Here I simplify to label-independent flips; for the more complicated case, see https://proceedings.neurips.cc/paper/2013/file/3871bd64012152bfb53fdf04b401193f-Paper.pdf.) Let the error rate on the original Y be R(h), and that on the flipped Y be $R'(h)$. $R'(h)$
+has two components: predictions that were wrong on the original Y and whose labels were not flipped, (1-p)R(h), and predictions that were right on the original Y but whose labels were flipped, p(1-R(h)). Thus,
+$$R'(h)=(1-p)R(h)+p(1-R(h))= p + (1-2p)R(h) $$
+The h in this relationship is any classifier, so it obviously holds for the best h* as well. Subtract the two relationships to obtain
+$$ R'(h)-R'(h^{\ast})=(1-2p)(R(h)-R(h^{\ast})) $$
+That is, flipping labels with probability p increases excess risk by a factor of 1/(1-2p). This looks alarming, but the effect is actually modest because excess risk is usually small. For example, with Bayes accuracy of 95% and model accuracy of 90%, even p=20% takes the gap from 5% to 8.3%: at most a 3.3% loss in accuracy. If we apply the PAC bound above, $O(1/\sqrt{n})$, data efficiency actually falls to $(1-2p)^2$ of its original level. Eliminating that 3.3% loss would then require a frightening $n/(1-2p)^2=2.78 n$ data points. Again, the PAC bound is very loose: 2.78n is a conservative theoretical guarantee, with little practical significance. But this raises another question: with a limited budget, should we reduce p or increase n?
 
-The aim of training is to close the gap to the Bayes classifier. The difference $R(h)-R(h^{\ast})$ is called the *excess risk*. (Learning theory also distinguishes the best $h$ within your hypothesis class and calls the shortfall of that class its *approximation error*. The formulas are lovely; in practice they don't tell me much.) In practice, the model often makes fewer mistakes on the training split than it does in the world, where $R(h)$ is estimated on a test split. That difference is also called the generalization gap. The rough PAC takeaway is that if your training set is large enough for the hypothesis class you're searching, overfitting needn't be a problem.
+This is an important question that has been studied for a long time, with recent progress too (<https://arxiv.org/abs/2402.02249>). Active learning must decide what to do next; crowdsourcing must decide how to arrange annotation; and so on. Different researchers model it rather differently. There is currently no unified framework for solving it.
 
-Now suppose each label in $Y$ flips independently with probability $p$, the same for both classes. (See [this paper](https://proceedings.neurips.cc/paper/2013/file/3871bd64012152bfb53fdf04b401193f-Paper.pdf) for a more general model.) Write $R(h)$ for the error rate against the original labels and $R^{\prime}(h)$ for the error rate against the flipped ones. There are two ways for $h$ to get a noisy label wrong: the prediction was wrong and the label didn't flip, which contributes $(1-p)R(h)$; or the prediction was right and the label flipped, which contributes $p(1-R(h))$. So
+<!-- For crowdsourcing, the goals fall into several categories: inferring ground truth from existing annotations; spending an annotation budget to get the most accurate labels; and improving model performance through the overall annotation process. -->
 
-$$R^{\prime}(h)=(1-p)R(h)+p(1-R(h))= p + (1-2p)R(h) $$
+<!-- The earliest crowdsourcing work is usually traced back to a 1979 paper, abbreviated DS: Dawid–Skene. DS assumes that each worker has a class-dependent confusion matrix and that workers are independent, then uses EM to infer all the matrices. -->
 
-This holds for every classifier, including $h^{\ast}$. Subtract the two equations and you get
+We group data programming/Snorkel and crowdsourcing together: both start with the sources of labels. In theory, Snorkel and crowdsourcing have the same core problem: inferring labels from multiple noisy sources. The true label $Y$ is unknown. We observe only unreliable labels from sources $S_1,\ldots,S_m$, and model $P(S_1,\ldots,S_m\mid Y)$ to estimate the sources' reliability and the posterior probabilities of the true labels.
+The simple crowdsourcing model, DS, assumes a class-dependent confusion matrix for each worker and independence between workers, then uses EM to infer all the matrices.
+Snorkel's model is similar, replacing human workers with labeling functions (LFs): an LF can output a class or abstain. The main difference in setup is that there are finitely many LFs, but they can be called at no cost. Snorkel also considers correlations between LFs. From that perspective, DS is a special case of Snorkel that ignores correlations. (Later crowdsourcing work does consider correlations between workers, but that is not mainstream.) The latest follow-up to Snorkel is FABLE, which assumes that LF performance depends on the instance—an assumption borrowed from crowdsourcing work... Yet DS often does better on subsequent weak-supervision benchmarks. So, in practice, the most useful way to improve annotation quality is to write more LFs.
 
-$$ R^{\prime}(h)-R^{\prime}(h^{\ast})=(1-2p)(R(h)-R(h^{\ast})) $$
+Another approach is Confident Learning: use training results to infer which data are problematic, then remove them to improve training (consistent with the 1-2p conclusion above).
+The CL procedure is simple: train models through cross-validation to predict each y. If a model's prediction disagrees with the label and the model is very confident, treat the label as wrong.
+The details are intuitive too. (I am writing the notation offhand; it may differ from the paper.)
+Assume labels are obtained through class-dependent flips, with flip-probability matrix $T_{ij}= P(\tilde{y}=j|y=i)$, where $T_{ii}>T_{i\neg i}, T_{\neg ii}$—a reasonable assumption. If the classifier is ideal (the central assumption), the probability that a true class-i instance is classified as j should likewise be $\hat{p}(j|y=i) = T_{ij}$.
 
-So, for $p<1/2$, a given excess-risk bound on the noisy labels becomes $1/(1-2p)$ times as large when expressed in terms of the original labels. That sounds alarming, but the gap itself is often small. Say the Bayes accuracy is 95% and your classifier gets 90%. With a 20% flip rate, scaling that five-point gap gives about 8.3 points instead: a loss of roughly 3.3 percentage points in this calculation. If we go back to the PAC rate $O(1/\sqrt{n})$, label noise makes each sample effectively worth $(1-2p)^2$ of a clean one. To make up those 3.3 points by collecting more data, the bound says we'd need $n/(1-2p)^2=2.78 n$ samples. Again, that's a conservative theoretical guarantee, not a number I'd plan around. But it does raise a useful question: if the budget is fixed, should we spend it on lowering $p$ or increasing $n$?
+Every class can flip to j. For an x whose true class is i but apparent class is j, the ideal classifier's probability of assigning it to j is $\hat{p}(j|y=i, \tilde{y}=j)$. Under the ideal-classifier assumption, this probability is independent of $\tilde{y}$ and always equals $T_{ij}$. (This assumption is too strong: if it held, CL would be 100% effective. That does not change the fact that CL works very well in practice.)
 
-People have been working on that question for a long time, and [new results](https://arxiv.org/abs/2402.02249) are still coming out. In active learning, you have to decide what to label next; in crowdsourcing, you have to decide how to collect the labels. Different lines of work model the problem differently, and there's no single framework that covers them all.
+The ideal classifier's marginal probability of assigning a sample x with apparent class j to class j is therefore
 
-I think of data programming, including Snorkel, and crowdsourcing as two ways of approaching the same problem: how do you infer a true label from several noisy sources? We don't know the true label $Y$. All we can see are the unreliable labels from sources $S_1,\ldots,S_m$. We model $P(S_1,\ldots,S_m\mid Y)$ to estimate how reliable the sources are and infer the posterior distribution of $Y$.
-
-A basic crowdsourcing model, Dawid–Skene (DS), gives each worker a confusion matrix, assumes that workers' answers are independent given the true class, and uses expectation–maximization (EM) to estimate the matrices. Snorkel does something similar, but instead of people it uses *labeling functions* (LFs). Each function can assign a class or abstain. The main difference in the setup is that you have only so many LFs to work with, but once you've written one, you can call it at no additional labeling cost. Snorkel also allows for dependence between LFs. In that sense, DS looks like a special case that leaves out those dependencies. (Some later crowdsourcing methods do model dependencies between workers, but that isn't the norm.) FABLE, a later development in the Snorkel line, takes a cue from crowdsourcing: how well an LF does depends on the instance it's labeling. Yet DS often does better on later weak-supervision benchmarks. In practice, the most useful way to improve label quality is to write more LFs.
-
-*Confident Learning* (CL) comes at the problem from another direction. It uses what a model learns to find suspect examples. Removing mislabeled examples can improve training, which is in line with the $1-2p$ result above. The basic idea is simple: use cross-validation to get an out-of-sample prediction for each label, and flag an example if the model disagrees with the given label and is confident about it.
-
-The details are fairly intuitive, too. (I've made up my own notation here, so it may differ from the paper.) Suppose labels flip at rates that depend on the true class, with noise matrix $T_{ij}= P(\tilde{y}=j\mid y=i)$. Assume the diagonal entries dominate the others in their rows and columns, written here as $T_{ii}>T_{i\neg i}, T_{\neg ii}$. That seems reasonable. The key assumption is about what an ideal classifier would predict: for an example whose true class is $i$, assign class $j$ probability $\hat{p}(j\mid y=i) = T_{ij}$.
-
-Any true class can in principle produce an observed label $j$. Take an example that really belongs to class $i$ but is labeled $j$. The ideal classifier assigns it probability $\hat{p}(j\mid y=i, \tilde{y}=j)$ for class $j$. Under the ideal-classifier assumption, the observed label doesn't affect this probability: it's still $T_{ij}$. That's a very strong assumption. It gives CL a best-case setting for the argument; the method can still work well in practice when the classifier falls short of that ideal.
-
-Now average over the possible true classes of examples labeled $j$. The ideal classifier's marginal probability of predicting $j$ is
-
-$$
+ $$
 \begin{aligned}
- t_j &= \sum_i \hat{p}(j|y=i, \tilde{y}=j) P(y=i|\tilde{y}=j) \\\\
-     &= \sum_i T_{ij}P(y=i|\tilde{y}=j)
+ t_j=& \sum_i \hat{p}(j|y=i, \tilde{y}=j) P(y=i|\tilde{y}=j)  \\
+ =  &\sum_i T_{ij}P(y=i|\tilde{y}=j)
 \end{aligned}
-$$
+  $$
 
-The weights describe where the observed label $j$ came from. They add to one, so $t_j$ is a weighted average of the entries $T_{ij}$ with $j$ held fixed.
+The latter probabilities describe the true origins of apparent class j and sum to 1. Thus $t_j$ is a weighted average of the entries in row $j$ of $T$.
 
-One more step gives a property that isn't especially useful. By Bayes' rule, the weights are
-
+One more step gives a property of little use. The weights are
 $$P(y=i|\tilde{y}=j) = \frac{P(\tilde{y}=j|y=i) P(y=i)}{P(\tilde{y}=j)}= \frac{T_{ij} P(y=i)}{P(\tilde{y}=j)}$$
-
-The observed label distribution comes from applying the noise matrix to the true label distribution:
-
+Here the apparent label distribution $P(\tilde(y)=j)$ comes from flipping the true label distribution through T:
 $$P(\tilde{y}=j) = \sum_{i}T_{ij}P(y=i)$$
-
-Substituting gives
-
+Substitute back, and we find
 $$t_j=\frac{\sum_{i}T_{ij}^2P(y=i)}{\sum_{i}T_{ij}P(y=i)}$$
+which depends only on T and the true label distribution. (Reasonable, given the ideal-classifier assumption.)
 
-So $t_j$ depends only on $T$ and the true label distribution. Given the ideal-classifier assumption, that's not much of a surprise.
+On the other hand, let $X_j$ be the subset of all data with apparent class j. The actual model's mean predicted probability for j, $\frac{\sum_{x\in X_j} p(j|x)}{|X_j|} \approx E[\hat{p}(j)|\tilde{y}=j]$, is an unbiased estimate of $t_j$.
 
-We can estimate the threshold from the data. Let $X_j$ be the set of examples labeled $j$. Their mean predicted probability for class $j$, $\frac{\sum_{x\in X_j} p(j|x)}{|X_j|} \approx E[\hat{p}(j)|\tilde{y}=j]$, is an unbiased estimate of $t_j$ under the idealized model.
+Use $t_j$
+to filter all samples assigned to j, counting only those with a higher probability: $C_{ij} = |\{\tilde{y}=i , \hat{p}(j)>t_j\}|$. Because this is a weighted average and we assume that $T_{jj}$ is the largest entry in its row, $t_j$ is guaranteed to be smaller than $T_{jj}$. If the probabilities for several classes exceed $t_j$, choose the class with the highest probability, since we assume that $T_{jj}$ is also the largest entry in its column. The result is a set of more trustworthy classified samples.
+Normalize C to estimate T.
 
-For each candidate class $j$, count only examples whose predicted probability clears the threshold: $C_{ij} = \lvert\lbrace\tilde{y}=i,\hat{p}(j)>t_j\rbrace\rvert$. Because $t_j$ is a weighted average and $T_{jj}$ is the largest entry in its column, the threshold cannot exceed $T_{jj}$. If an example clears more than one class's threshold, pick the class with the highest predicted probability, using the assumption that the diagonal also dominates within each row. This leaves the examples we're more confident about. Normalize $C$, aligning its indices with $T$, and we have an estimate of the noise matrix.
+---
+
+*Machine-translated from Chinese by Codex, with paragraph-by-paragraph self-review and back-translation.*

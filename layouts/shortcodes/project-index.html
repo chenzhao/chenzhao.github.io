@@ -1,0 +1,8 @@
+{{- if not .Page.IsHome -}}
+{{- with .Page.Site.GetPage "/projects" -}}
+<section aria-labelledby="projects-heading">
+  <h2 id="projects-heading"><a href="{{ .RelPermalink }}" style="text-decoration: none;">{{ .LinkTitle }} →</a></h2>
+  {{- partial "project-list.html" (dict "page" .) -}}
+</section>
+{{- end -}}
+{{- end -}}

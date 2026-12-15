@@ -3,10 +3,13 @@
 {{- $title := .Title -}}
 {{- $period := .Params.project_period -}}
 {{- $affiliation := .Params.affiliation -}}
+{{- $description := strings.TrimSpace .Description -}}
+{{- $summary := "" -}}
 {{- with $cv -}}
   {{- $title = .title -}}
   {{- $period = .period | default $period -}}
   {{- $affiliation = .affiliation | default $affiliation -}}
+  {{- $summary = $description | default .summary -}}
 {{- end -}}
 <article class="project-detail">
   <header class="project-detail-header">
@@ -17,13 +20,13 @@
       {{- with $period -}}<span>{{ . }}</span>{{- end -}}
     </div>
     {{- end -}}
-    {{- if not $cv -}}{{- with .Description -}}<p class="opacity-70">{{ . }}</p>{{- end -}}{{- end -}}
+    {{- if not $cv -}}{{- with $description -}}<p class="opacity-70">{{ . }}</p>{{- end -}}{{- end -}}
   </header>
 
   {{- partial "translation-notice.html" . -}}
 
-  {{- with $cv.summary | default (and $cv .Description) -}}
-  <section class="project-summary not-prose" aria-labelledby="project-summary-heading">
+  {{- with $summary -}}
+  <section class="project-summary not-prose" aria-labelledby="project-summary-heading"{{ if $description }} data-summary-source="front-matter"{{ end }}>
     <h2 id="project-summary-heading" class="project-summary-heading">{{ i18n "project_summary" }}</h2>
     <div class="project-summary-copy">{{ partial "publication-venue.html" . }}</div>
   </section>
@@ -56,6 +59,7 @@
   </section>
   {{- end -}}
 
+  {{- /*
   {{- if not .Params.image -}}
     {{- with $cv.cover -}}
     {{- $source := .source -}}
@@ -67,6 +71,7 @@
     {{- end -}}
     {{- end -}}
   {{- end -}}
+  */ -}}
 
   <footer class="mt-12 flex flex-wrap items-center gap-4">
     {{- with site.GetPage "/projects" }}

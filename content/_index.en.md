@@ -13,6 +13,8 @@ Hello. This site holds some of my research, thoughts, and traces of everyday lif
 
 <!-- - [Explorable explanations](/expl2/) -->
 
+{{< project-index >}}
+
 ## Links
 
 {{< social-link name="linkedin" label="LinkedIn" href="https://www.linkedin.com/in/chen-zhao-hkust/" >}}

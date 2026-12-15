@@ -2,8 +2,8 @@
 title = "恢复 Jane Street Drop-a-Net 的神经网络层序"
 date = "2026-05-17T00:00:00+08:00"
 draft = false
-layout = 'project'
 translate = false
+layout = 'project'
 
 [[links]]
 name = "GitHub 代码"

@@ -10,17 +10,7 @@
     {{- end -}}
   </header>
 
-  {{- if .Params.ai_translation -}}
-  <aside style="margin: -2rem 0 2.5rem; padding: .75rem 1rem; border-radius: .5rem; background: rgba(0, 0, 0, .04); font-size: .875rem; line-height: 1.5; color: rgba(0, 0, 0, .65);">
-    {{- if eq .Language.Lang "zh" -}}
-      本文由 AI 从其他语言翻译而来。
-    {{- else if eq .Params.translation_source_language "zh" -}}
-      This article was translated from Chinese by AI.
-    {{- else -}}
-      This article was translated from another language by AI.
-    {{- end -}}
-  </aside>
-  {{- end -}}
+  {{- partial "translation-notice.html" . -}}
 
   <section>{{- .Content -}}</section>
 

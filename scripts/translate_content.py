@@ -224,24 +224,28 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
   args = parse_args()
   candidates = args.paths or sorted(CONTENT_DIR.rglob("*.zh.md"))
-  sources = []
+  public_sources = []
+  translation_sources = []
   for source in candidates:
     path = source if source.is_absolute() else ROOT / source
     front_matter, _ = split_front_matter(path.read_text(encoding="utf-8"))
     if not args.include_drafts and is_draft(front_matter):
       print(f"skipping draft: {path.relative_to(ROOT)}")
       continue
+    public_sources.append(path)
     if translation_disabled(front_matter):
-      print(f"skipping Chinese-only content: {path.relative_to(ROOT)}")
+      print(f"skipping automatic translation: {path.relative_to(ROOT)}")
       continue
-    sources.append(path)
+    translation_sources.append(path)
   if args.check:
     missing = []
     stale = []
-    for source in sources:
+    for source in public_sources:
       target = target_for(source)
       if not target.exists():
         missing.append(source.relative_to(ROOT))
+        continue
+      if source not in translation_sources:
         continue
       digest = hashlib.sha256(source.read_bytes()).hexdigest()
       if existing_source_hash(target) != digest:
@@ -256,7 +260,9 @@ def main() -> int:
       for path in stale:
         print(f"  {path}", file=sys.stderr)
       return 1
-    print(f"all {len(sources)} public Chinese content files have English counterparts")
+    print(
+      f"all {len(public_sources)} selected Chinese content files have English counterparts"
+    )
     return 0
 
   api_key = os.environ.get("DEEPSEEK_KEY", "").strip()
@@ -268,7 +274,7 @@ def main() -> int:
     return 2
 
   changed = 0
-  for source in sources:
+  for source in translation_sources:
     changed += int(translate_file(source, api_key, args.model, args.force))
   print(f"generated {changed} English translation(s)")
   return 0

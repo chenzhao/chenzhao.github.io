@@ -27,3 +27,6 @@
 
 - id: project_cover_credit
   translation: '封面来源：'
+
+- id: project_cover_credits
+  translation: '图片署名'

@@ -121,12 +121,6 @@
   gap: .25rem .7rem;
 }
 
-.project-card-byline span + span::before,
-.project-detail-byline span + span::before {
-  content: "·";
-  margin-inline-end: .7rem;
-}
-
 .project-list:not(#paper-reset):not(#paper-reset) .project-card-arrow {
   margin-left: auto;
   color: #4a5b46;
@@ -152,6 +146,10 @@
 
 .project-links:not(#paper-reset):not(#paper-reset) {
   margin: 0 0 2.5rem;
+}
+
+.project-summary + .project-links:not(#paper-reset):not(#paper-reset) {
+  padding-block-start: .75rem;
 }
 
 .project-links:not(#paper-reset):not(#paper-reset) .project-links-heading {
@@ -196,11 +194,10 @@
   font-size: .85rem;
 }
 
-.project-summary {
-  margin: 0 0 2rem;
+.project-summary:not(#paper-reset):not(#paper-reset) {
   padding: 1rem 1.15rem;
   border-inline-start: 2px solid #b7c3ae;
-  border-radius: 0 .6rem .6rem 0;
+  border-radius: .6rem;
   background: #efefe5;
 }
 .project-summary:not(#paper-reset):not(#paper-reset) .project-summary-heading,
@@ -220,6 +217,15 @@
   margin-top: 1.5rem;
   color: #626b5e;
   font-size: .78rem;
+}
+
+.project-cover-credits:not(#paper-reset):not(#paper-reset) {
+  margin-block-start: 1.5rem;
+  font-size: .875rem;
+}
+
+.project-cover-credits summary {
+  cursor: pointer;
 }
 
 .publication-list > li {

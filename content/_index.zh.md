@@ -11,6 +11,8 @@ comments = false
 
 <!-- - [Explorable explanations](/expl2/) -->
 
+{{< project-index >}}
+
 ## 链接
 
 {{< social-link name="linkedin" label="LinkedIn" href="https://www.linkedin.com/in/chen-zhao-hkust/" >}}

@@ -27,3 +27,6 @@
 
 - id: project_cover_credit
   translation: 'Cover source:'
+
+- id: project_cover_credits
+  translation: 'Image credits'

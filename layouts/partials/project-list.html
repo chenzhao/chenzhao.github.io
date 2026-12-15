@@ -1,4 +1,5 @@
 {{- $cards := slice -}}
+{{- $coverCredits := slice -}}
 {{- $site := .page.Site -}}
 {{- range partial "cv-projects.html" $site -}}
   {{- $cv := . -}}
@@ -50,6 +51,15 @@
       {{- end -}}
     {{- end -}}
   {{- end -}}
+  {{- if and $hasCover (not $page.Params.image) $cover.source -}}
+    {{- with index ($cover.credit | default dict) $site.Language.Lang -}}
+      {{- $source := $cover.source -}}
+      {{- if hasPrefix $source "#" -}}
+        {{- $source = print $page.RelPermalink $source -}}
+      {{- end -}}
+      {{- $coverCredits = $coverCredits | append (dict "title" $cv.title "credit" . "source" $source "license" $cover.license) -}}
+    {{- end -}}
+  {{- end -}}
   <li>
     <a class="project-card" href="{{ .RelPermalink }}">
       <div class="project-card-cover{{ if not $hasCover }} project-card-cover-fallback{{ end }}">
@@ -73,6 +83,16 @@
   {{- end -}}
   {{- end -}}
 </ul>
+{{- with $coverCredits }}
+<details class="project-cover-credits">
+  <summary>{{ i18n "project_cover_credits" }}</summary>
+  <ul>
+    {{- range . }}
+    <li>{{ .title }} · <a href="{{ .source }}">{{ .credit }}</a>{{ with .license }} · <a href="{{ .url }}">{{ .name }}</a>{{ end }}</li>
+    {{- end }}
+  </ul>
+</details>
+{{- end }}
 {{- else -}}
 <p class="project-empty" style="opacity: .65;">{{ i18n "projects_empty" }}</p>
 {{- end -}}

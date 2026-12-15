@@ -3,105 +3,57 @@ title = 'Exponentials and Logarithms'
 date = '2025-12-05T00:00:00+08:00'
 draft = false
 categories = ['math']
+ai_translation = true
+translation_source_language = 'zh'
+translation_source_hash = '2c6fa576c14891aa5543a9179aa2a86216f2fde6f279f037ffe3da092d63c71f'
+translation_reviewed_on = '2026-11-05'
+translation_review_method = 'Codex self-translation and paragraph-by-paragraph back-translation'
 +++
 
-*This article was translated from the original Chinese by AI.*
+Suppose a concept originally combines multiplicatively: the probabilities of independent events, the total number of states at each stage (thermodynamic entropy), gains in a cascade (decibels), and so on. If we want a new measure of some property of that concept, but with an additive relationship, the new measure has to be logarithmic. Only logarithms let addition in the new measure retain the multiplicative relationship of the original quantities.
 
-Some things naturally multiply: the probabilities of independent events, the numbers of ways different stages can turn out, and the gains of amplifiers connected in series. What if you want a measure that adds instead? Think of thermodynamic entropy or gain in decibels. With a little regularity, a logarithm is the only way to turn those products into sums.
+In mathematical terms, the only function satisfying $\phi(xy)=\phi(x)+\phi(y)$ is $\phi(x)=c\ln x$. The proof is simple: hold x fixed and differentiate with respect to y to get $x\phi'(xy)=\phi'(y)$. Set y=1, giving $x\phi'(x)=\phi'(1)$, or $\phi'(x) = \frac{c}{x}$. Conversely, by similar reasoning, the only function satisfying $\psi(s+t)=\psi(s)\psi(t)$ is $\psi(t)=e^{ct}$.
 
-In mathematical terms, if a differentiable function satisfies $\phi(xy)=\phi(x)+\phi(y)$ for positive $x$ and $y$, it has to be of the form $\phi(x)=c\ln x$. The proof is short. Hold $x$ fixed and differentiate with respect to $y$ to get $x\phi^{\prime}(xy)=\phi^{\prime}(y)$. Setting $y=1$ gives $x\phi^{\prime}(x)=\phi^{\prime}(1)$, so $\phi^{\prime}(x)=c/x$. And since $\phi(1)=0$, there is no extra constant to add. In the other direction, the continuous, positive solutions of $\psi(s+t)=\psi(s)\psi(t)$ are the functions $\psi(t)=e^{ct}$.
+More abstractly, the exponential is the unique continuous homomorphism from the additive group to the multiplicative group. This property shows up as “the derivative is itself” or “the limit of continuous growth.” Written out:
+$$f(x+y)=f(x)f(y)$$
 
-Put a little more abstractly, the continuous homomorphisms from the additive group of real numbers to the multiplicative group of positive real numbers are precisely these exponentials. You can see the same idea either in the derivative or in the limit of repeated compounding. Start with
+$$\frac{f(x+y)-f(x)}{y}=f(x)\frac{f(y)-1}{y}$$
+As y approaches 0,
+$$f'(x)=f(x)f'(0)$$
+When x=y=t/n,
+$$f(\frac{t}{n}+ \frac{t}{n}+ ...) = f(\frac{t}{n})f(\frac{t}{n})*...$$
+For large n, $f(\frac{t}{n})= f(0)+f'(0)\frac{t}{n}=1+f'(0)\frac{t}{n}$, so
+$$f(t)=(1+f'(0)\frac{t}{n})^n$$
+Thus, going from multiplication to addition, being one's own derivative, and being a limit of growth are really the same thing. In all three cases, the exponential is the unique solution.
 
-$$f(x+y)=f(x)f(y).$$
+#### Probability and information content
+The clearest example is probability and information content. The information content of an event of probability p has to be logarithmic in p if we require the following: the information contents of two (independent) events should obviously add. Equivalently, different procedures for learning about the same event should ultimately yield the same information content; the information content should not depend on how we observe it. For events $A\subseteq B\subseteq C$, given C, the information gained by going directly from C to A should equal the sum of that gained by first going from C to B and then from B to A. That is,
+$I(A\mid C)=I(B\mid C)+I(A\mid B)$. We also have $P(A\mid C)=P(B\mid C)\,P(A\mid B)$, so the relation between I and P is a function $I=\phi(P)$ satisfying $\phi(xy)=\phi(x)+\phi(y)$. There is the pattern again: it has to be a logarithm. Usually $-\log p$ fits our intuition better.
 
-Then
+The link between logarithms and probability is a mathematical necessity. That is why logarithms keep appearing wherever probabilities appear, especially in machine learning based on statistics. A larger logit means a class is more likely. This takes addition of scores to multiplication of probabilities, so the probabilities have to be exponentials of the logits: softmax is the unique solution. Also, a logit is usually a linear combination of features, another result of addition. We are therefore effectively assuming that each dimension independently makes an additive contribution to the probability.
 
-$$\frac{f(x+y)-f(x)}{y}=f(x)\frac{f(y)-1}{y}.$$
+A few unrelated remarks while I am here. Once we accept that information content is $-\log p$, Shannon entropy is the expected information content of a distribution. That much information requires that many bits to encode: the ideal average code length.
 
-Let $y$ tend to zero and you get
+Cross entropy, $H(p,q)=-\sum_x p(x) \log q(x)$, is the expected information content calculated using the wrong distribution, or the length produced by using the wrong coding scheme. KL divergence tells us how much that expectation differs because we used the wrong distribution: how much longer the code becomes.
 
-$$f^{\prime}(x)=f(x)f^{\prime}(0).$$
+Mutual information, $I(p,q) = H(p)-H(p|q)$, is how much the information content of p decreases after observing q (if they are independent, it does not decrease). Given q, how much code length can we save when encoding p?
 
-Now split $t$ into $n$ equal steps. Applying the same rule over and over gives
+#### Elo
+A particularly good application is a score for winning chances, such as Elo. There are two main ways to model winning chances, or pairwise comparisons more generally. In the Thurstone model, both players' performances are normally distributed, and one player's win rate is also normally distributed. In Bradley–Terry, the winning probabilities are proportional to the players' numerical strengths, so the ratio of their winning probabilities—the ratio of their strengths—is the odds. This relationship is nonlinear, which makes strengths hard to compare, so we use the logarithm of strength.
 
-$$f(t)=f\left(\frac{t}{n}\right)^n.$$
+Elo seeks a score that measures ability through a continuing series of contests. Its definition (in the B–T version) is:
+In a contest between A and B, A's expected score is $E_{A}={\frac {1}{1+10^{(R_{B}-R_{A})/400}}}$. We say “expected score” rather than “win rate” to allow for draws. Ratings are updated according to the actual result, $R'=R+K(S-E)$, usually with K set to 16 or 32.
+Ideally, a rating difference should describe a difference in ability: who is likelier to win, and by how much. The Elo rating difference is the logarithm of the difference in winning chances (the *odds* used in logistic regression, called betting odds in sport): $\frac{E_A}{E_B}=10^{(R_A-R_B)/400}, R_A-R_B =C \log (E_A/E_B)$. The constants 400 and 10 make ratings easier to remember and make the meaning of a rating difference easier to calculate (not really...). A 400-point gap means odds of 10:1; an 800-point gap, 100:1; and so on.
 
-For large $n$, each factor is close to $f(0)+f^{\prime}(0)t/n=1+f^{\prime}(0)t/n$. In the limit,
+Apply the earlier reasoning about why logarithms inevitably appear. Let A's probability of winning be P(A>B). Ignoring draws, P(A>B)+P(A\<B)=1.
+Now assume that results against different opponents are independent. For three players A, B, C whose ratings increase in that order,
+$d(A,C)=d(A,B)+d(B, C)$, $\frac{P(A>C)}{P(C>A)} = \frac{P(A>B)}{P(B>A)} \frac{P(B>C)}{P(C>B)}$. Then d can only be logarithmic in P, or P exponential in d: $\frac{P(A>B)}{P(B>A)}\propto e^{R(A)-R(B)}$.
 
-$$f(t)=\lim_{n\to\infty}\left(1+f^{\prime}(0)\frac{t}{n}\right)^n.$$
+#### Thermodynamics and statistical mechanics
+Maxwell also used this “it has to be exponential” pattern in early statistical mechanics. He first assumed that gas molecules' velocities are independent of direction and depend only on kinetic energy, or speed. In any xyz coordinate system, molecules with velocities (0,3,4) and (5,0,0) are therefore of the same kind. In other words, some F expresses the joint velocity distribution using speed alone: $f(v_x,v_y,v_z)=F(v_x^2+v_y^2+v_z^2)$. He also assumed that the distributions of the components in different directions are independent: $f(v_x,v_y,v_z)=\phi(v_x)\phi(v_y)\phi(v_z)$. There is the pattern again: multiplication on one side, addition on the other. A little derivation shows that the probability density of the number of molecules, as a function of speed squared or the squared velocity in each direction, is proportional to its exponential. Boltzmann extended this kinetic energy to a particle's total energy and introduced the number of microstates to define thermodynamic entropy.
 
-So turning products into sums, growing at a rate proportional to your current size, and compounding in ever smaller steps are three ways of looking at the same thing. Set the proportionality constant to $1$, and you get the familiar function that equals its own derivative.
+Feynman gives another concise derivation in his lectures on statistical mechanics. Given the ideal gas law $PV=NkT$ or $P=nkT$, where n is the number of molecules per unit volume, we want to know how gravity makes the pressure of gas higher up differ from the pressure lower down. Imagine a very tall, enclosed, isothermal column of air. Across a section at height $h+dh$—a very short cylinder—the upward pressure force at the bottom must equal the downward pressure force at the top plus the weight of every molecule inside. Thus $dP=P_{h+dh}-P_h=-mgndh$, where $ndh$ is the number of molecules in a volume with unit cross-sectional area. Substitute the ideal gas law to eliminate P, obtaining $dnkT=-mgndh$ and $\frac{dn}{dh}=-\frac{mg}{kT}n$. There is the pattern: n's rate of change is proportional to n itself. So n is exponential in h: $n=c e^{-mgh/kT}$.
 
-#### Probability and Information
+---
 
-The clearest example is the amount of information in an event. Learning that two independent events happened should give you the sum of the information from each one. More generally, it shouldn't matter how you arrive at the same piece of information.
-
-Take three nested events $A\subseteq B\subseteq C$, and suppose you already know that $C$ happened. You could learn that $A$ happened right away. Or you could first learn that $B$ happened, then learn that $A$ happened. The amount of information should be the same either way:
-
-$$I(A\mid C)=I(B\mid C)+I(A\mid B).$$
-
-The corresponding conditional probabilities multiply:
-
-$$P(A\mid C)=P(B\mid C)P(A\mid B).$$
-
-There's our pattern again. If the information depends only on the probability, then $I=\phi(P)$ must satisfy $\phi(xy)=\phi(x)+\phi(y)$. It has to be logarithmic. The minus sign in $-\log p$ makes the result intuitive: the less likely an event was, the more you learn when it happens.
-
-That's why logarithms and exponentials keep turning up wherever there's probability, especially in statistical machine learning. A higher logit means a class is more likely. If increments in a score are to add while their effects on relative probability multiply, the weights must be exponential in the logits. Normalize those weights, with the usual choice of scale, and you get softmax. A logit itself is often a linear combination of features: in that model each feature contributes an additive term to the score, or equivalently, a multiplicative factor to the class's unnormalized weight.
-
-A brief detour. Once you've accepted $-\log p$ as the information in an outcome, Shannon entropy is just the average of that quantity over a distribution. Use base 2 and the information is measured in bits: the entropy is the ideal average code length.
-
-Cross-entropy, $H(p,q)=-\sum_x p(x)\log q(x)$, is what you get when the outcomes come from $p$ but you work out their information using $q$. In coding terms, you've built your code for the wrong distribution. The KL divergence tells you how much that costs: it's the gap in average information, or the extra code length.
-
-Mutual information, $I(X;Y)=H(X)-H(X\mid Y)$, asks how much uncertainty about $X$ goes away once you observe $Y$. If the two are independent, none of it goes away. In coding terms, it's the average number of bits you can save when $Y$ is already known.
-
-#### Elo Ratings
-
-Elo ratings are a particularly nice application. There are two common ways to model who will win, or more generally to compare two contestants. In a Thurstone model, both contestants' performances are normally distributed; the win probability comes from the normal distribution of the difference. In a Bradley–Terry model, each contestant has a positive strength, and their chances of winning are proportional to their respective strengths. The odds are therefore a ratio of strengths. Strengths on that scale are awkward to compare by subtraction, so take their logarithms.
-
-The idea behind Elo is to give each player a number that reflects how well they do over a series of matches. In the Bradley–Terry version, when players $A$ and $B$ meet, $A$'s expected score is
-
-$$E_A=\frac{1}{1+10^{(R_B-R_A)/400}}.$$
-
-It's an *expected score*, not necessarily a win probability, because a draw also counts. After the match, update the rating with $R^{\prime}=R+K(S-E)$, where $S$ is the actual score and $E$ the expected score. Common values of $K$ are 16 and 32.
-
-A good rating system makes the gap between two numbers meaningful: who is favored, and by how much? The Elo rating gap is proportional to the log of the ratio of their expected scores. Without draws, this ratio is the odds of one player beating the other—the same sense of *odds* used in logistic regression and sports betting.
-
-$$\frac{E_A}{E_B}=10^{(R_A-R_B)/400},\qquad R_A-R_B=C\log(E_A/E_B).$$
-
-The base of 10 and the 400-point scale are meant to make this easier to remember and the odds easier to work out. (Well, easier in theory.) A 400-point gap means odds of 10 to 1, an 800-point gap means 100 to 1, and so on.
-
-You can see the same logarithm argument here. Ignore draws, so $P(A>B)+P(A\lt B)=1$. Think of matches against different opponents as independent, and suppose the model's odds compose multiplicatively across opponents. For three players $A$, $B$, and $C$ in order of increasing rating, the score differences add:
-
-$$d(A,C)=d(A,B)+d(B,C).$$
-
-The odds multiply:
-
-$$\frac{P(A>C)}{P(C>A)}
-=\frac{P(A>B)}{P(B>A)}\frac{P(B>C)}{P(C>B)}.$$
-
-So the score difference has to be proportional to the log of the odds. Or, looking the other way, the odds have to be exponential in the rating difference: $P(A>B)/P(B>A)=e^{c[R(A)-R(B)]}$, where $c$ sets the rating scale.
-
-#### Thermodynamics and Statistical Mechanics
-
-Maxwell used the same idea in early statistical mechanics. He assumed that the distribution of molecular velocities didn't favor any direction: it depended on a molecule's speed, or equivalently on its kinetic energy. A molecule moving at $(0,3,4)$ and one moving at $(5,0,0)$ have the same speed. The velocity density can therefore be written as
-
-$$f(v_x,v_y,v_z)=F(v_x^2+v_y^2+v_z^2).$$
-
-He also assumed that the components of velocity were independent:
-
-$$f(v_x,v_y,v_z)=\phi(v_x)\phi(v_y)\phi(v_z).$$
-
-Once again, there's a sum on one side and a product on the other. A short derivation gives a velocity density proportional to an exponential in the squared speed, and a density for each component proportional to an exponential in that component's square. Boltzmann extended the idea from kinetic energy to a particle's total energy, and also used the number of microstates to define thermodynamic entropy.
-
-Feynman gives a neat derivation in his discussion of statistical mechanics. Start with the ideal gas law $PV=NkT$, or $P=nkT$, where $n$ is the number of molecules per unit volume. How much does gravity change the pressure between the bottom and the top of a gas? Picture a tall, sealed column of air at a uniform temperature. Take a thin slice between heights $h$ and $h+dh$. The upward force from the pressure at the bottom has to balance the downward pressure force at the top plus the weight of the gas in the slice. Per unit cross-sectional area, that gives
-
-$$dP=P_{h+dh}-P_h=-mg n dh.$$
-
-Here $n dh$ is the number of molecules in the slice per unit cross-sectional area. Substitute the ideal gas law and eliminate $P$ to get
-
-$$kT dn=-mg n dh,\qquad \frac{dn}{dh}=-\frac{mg}{kT}n.$$
-
-There's the telltale sign again: the rate at which $n$ changes is proportional to $n$ itself. So the number density falls exponentially with height:
-
-$$n=ce^{-mgh/kT}.$$
+*Machine-translated from Chinese by Codex, with paragraph-by-paragraph self-review and back-translation.*

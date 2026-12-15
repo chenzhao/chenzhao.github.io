@@ -91,6 +91,9 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --cacheDir "${{ runner.temp }}/hugo_cache"
+      - name: Verify CV publications and projects
+        run: |
+          python3 scripts/check_cv_site.py public
       - name: Add Google Analytics to published HTML
         run: |
           python3 scripts/inject_google_analytics.py public "${GOOGLE_ANALYTICS_ID}"

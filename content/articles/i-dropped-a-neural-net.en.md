@@ -3,9 +3,11 @@ title = "Recovering Layer Order in Jane Street’s Drop-a-Net"
 date = "2026-05-17T00:00:00+08:00"
 draft = false
 layout = 'project'
-translation_source_hash = "0c395bd670bf003925b61c789ad07e27678fd6f55945d89a888e621e69149aae"
 ai_translation = true
 translation_source_language = "zh"
+translation_source_hash = '2ff4f0bdffd683fdf88d56c52d04eda1bdd181bf58e0076905babc4c0c272d1c'
+translation_reviewed_on = '2026-11-05'
+translation_review_method = 'Codex self-translation and paragraph-by-paragraph back-translation'
 
 [[links]]
 name = "Source code on GitHub"
@@ -18,30 +20,31 @@ url = "https://huggingface.co/spaces/jane-street/droppedaneuralnet"
 
 ## Background
 
-The problem came from Jane Street: https://huggingface.co/spaces/jane-street/droppedaneuralnet. My first reaction was: there is data, there are model parameters, and we only need to recover a permutation. This should be easy, right? Has Jane Street made the problem too simple? It also seemed like a good test of AI's abilities.
+The problem comes from Jane Street: https://huggingface.co/spaces/jane-street/droppedaneuralnet . My first thought was: we have the data and the parameters, and just need to recover a permutation. Surely that is easy? Has Jane Street dumbed things down? A good chance to test what AI can do.
 
-## How I Solved It
+## Working Through the Problem
+I gave the problem straight to Codex (a version from shortly after Chinese New Year in 2026). It headed in completely the wrong direction. So this was, at least, a genuinely new problem. Not trivial.
 
-I gave the problem directly to Codex (a version from shortly after the 2026 Spring Festival). It went in the completely wrong direction. This showed that the problem was at least new and not trivial.
+I gave Codex a few blunt, data-driven ideas to try: for example, train networks with the same architecture on the supplied data, then learn the relationship between layer order and parameters. They all did something, but quickly stalled. I had no idea how far they were from the right answer, either. A permutation of 48 layers lands just at NP-hard-level difficulty. There was something to this problem after all.
 
-I suggested several direct, data-driven approaches. For example, I asked Codex to train networks with the same structure and learn the relationship between layer order and parameters. These approaches made some progress, but quickly got stuck. There was also no way to tell how far they were from the correct answer. A permutation of 48 layers is just large enough to have NP-hard-level complexity. The problem was better than I had first thought.
+Reading the problem carefully again, I spotted the clue in the residual connections. The biases in later layers connect not only straight to the output, but also to one another through the residual connections, so part of the gradient propagates stably. Sorting by bias similarity along these lines gave a beautiful plot. Halfway there.
 
-I then read the problem more carefully and noticed the residual connections. The biases of the back layers connect directly to the output, and they are also connected to one another through the residual path. This means that part of the gradient passes through them in a stable way. Sorting the layers by bias similarity produced a very clear graph. Half of the problem was solved.
+Then I got careless. I thought it was easy again and handed it back to Codex to learn the relationship between earlier and later layers from data. The results were still poor. Time to switch on the human brain. I remembered those painful approximation algorithms from my PhD: we needed at least a heuristic direction. Then it hit me: the loss was a ready-made heuristic. And then I got careless again, asking Codex to search by loss. It produced a mess of stupid but tireless beam search. With no choice, I switched the human brain back on. Here was the problem: choose one layer at a time, get no feedback along the way, and see the result only once all the choices have been made. RL. Obviously RL. Does a human really have to think of that? AI cannot even spot this? Disappointing.
 
-At this point, I became careless again and thought the rest would be easy. I asked Codex to learn the relationship between the front and back layers from data, but the result was still poor. I had to think about it myself. I remembered the painful approximation algorithms from my PhD years: at minimum, the search needed a heuristic direction. Then I realized that the loss itself was already the heuristic.
-
-I asked Codex to search using the loss. It produced a large, hardworking, but foolish beam search. I had to think again. The real structure of the problem was this: we choose one layer at a time, receive no feedback during the intermediate steps, and get a result only after choosing all the layers. That is clearly a reinforcement learning problem. Why did a human still have to notice this? I was disappointed.
-
-Codex was good at execution, however. It quickly confirmed that a soft permutation did not work, while policy gradient did. The loss was still not small enough. A brute-force search over two steps showed that one back layer was in the wrong position. After moving it to the correct position, the full order was recovered.
+Codex could execute, though. It quickly established that soft permutation did not work, but policy gradient did. The loss still would not go low enough. A brute-force search over two steps revealed that one later layer was misplaced. Put it right, and there was the correct answer.
 
 ## Summary
 
-This was a genuinely good problem.
+It really is a good problem.
 
-First, it was new. Looking at the gradients and using policy gradient are both simple ideas, and they are probably not the only solution. But the overall structure had no close precedent, so AI at the time could not solve it. The problem has now been public for a long time, so perhaps models such as Fable 5 have already learned it.
+First, it is new. Looking at gradients and using policy gradient are both simple methods (and probably not the only solutions), but there is not even a similar overall structure to draw on. So AI, at the time, was helpless. The problem has now been public for so long that models such as Fable 5 may already have learned it.
 
-Second, the difficulty was well chosen. A search space of `48!` is just large enough. The gradients of the back layers also contain some noise, possibly because the model was trained in stages or because the final layer was frozen during training. These details are hard to appreciate without solving the problem yourself.
+Second, the difficulty is well judged. 48! is just the right size, and there is some interference in the later-layer gradients too (perhaps from staged training, or from freezing the last layer during training, or something along those lines). There are details you can appreciate only by doing it yourself.
 
 Conclusion: humans > AI.
 
-AI was still useful for the supporting work. Codex organized the code here: https://github.com/chenzhao/janestreet-drop-a-net.
+AI is good enough for the supporting work. Here is the code Codex organized: https://github.com/chenzhao/janestreet-drop-a-net .
+
+---
+
+*Machine-translated from Chinese by Codex, with paragraph-by-paragraph self-review and back-translation.*

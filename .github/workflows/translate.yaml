@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - draft
     paths:
       - 'content/**/*.zh.md'
   workflow_dispatch:
@@ -18,12 +17,13 @@ concurrency:
 
 jobs:
   translate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
@@ -52,4 +52,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Auto-translate Chinese content'
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin HEAD:main

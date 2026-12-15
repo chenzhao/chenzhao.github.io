@@ -119,7 +119,8 @@
     {
       "title": "Recovering Layer Order in Jane Street’s Drop-a-Net",
       "description": "Reconstructed a 48-block residual network from shuffled linear-layer parameters and historical data. Used parameter similarities to order the second linear layers, policy gradients to pair layers into blocks, and local search to refine the layer order.",
-      "_cvId": "r_ba14b6d29e28fe8d48a3"
+      "_cvId": "r_ba14b6d29e28fe8d48a3",
+      "hidden": true
     },
     {
       "title": "Traffic Flow Simulation with SUMO",
