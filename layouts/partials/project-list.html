@@ -3,10 +3,8 @@
 {{- $site := .page.Site -}}
 {{- range partial "cv-projects.html" $site -}}
   {{- $cv := . -}}
-  {{- if not .hidden -}}
-    {{- with $page := $site.GetPage (printf "/articles/%s" .slug) -}}
-      {{- $cards = $cards | append (dict "page" $page "cv" $cv) -}}
-    {{- end -}}
+  {{- with $page := $site.GetPage (printf "/articles/%s" .slug) -}}
+    {{- $cards = $cards | append (dict "page" $page "cv" $cv) -}}
   {{- end -}}
 {{- end -}}
 {{- $published := where $cards "page.Draft" false -}}

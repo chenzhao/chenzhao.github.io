@@ -2,7 +2,10 @@
 """Check rendered CV sections against the standard data without modifying it."""
 
 import argparse
+import csv
+import io
 import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -92,6 +95,15 @@ def project_slug(project_id, mapping):
     return mapping.get(project_id, {}).get("slug", "cv-" + project_id.removeprefix("r_"))
 
 
+def draft_paths():
+    """Use Hugo's effective draft flags, including language-specific page bundles."""
+    result = subprocess.run(
+        ["hugo", "list", "drafts", "--environment", "production"],
+        cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True,
+    )
+    return {urlsplit(row["permalink"]).path for row in csv.DictReader(io.StringIO(result.stdout))}
+
+
 def check_article_list(page, project_paths, relative):
     paths = {urlsplit(link).path.rstrip("/") for link in page.article_list_links if link}
     listed_projects = sorted(project_paths & paths)
@@ -108,8 +120,17 @@ def check(destination):
     for lang in ("zh", "en"):
         project_ids.update(p["_cvId"] for p in catalog[lang])
     slugs = {project_slug(project_id, mapping) for project_id in project_ids}
+    drafts = draft_paths()
     for lang in ("zh", "en"):
-        projects = [p for p in catalog[lang] if not p.get("hidden", False)]
+        projects = []
+        for project in catalog[lang]:
+            slug = project_slug(project["_cvId"], mapping)
+            path = f"/{lang}/articles/{slug}/"
+            if path in drafts:
+                require(not (destination / path.lstrip("/") / "index.html").exists(),
+                        f"{path}: draft project published")
+            else:
+                projects.append(project)
         category_path = f"/{lang}/categories/project/"
         projects_path = f"/{lang}/projects/"
         project_paths = {f"/{lang}/articles/{slug}" for slug in slugs}
@@ -125,7 +146,7 @@ def check(destination):
             check_article_list(Page(index.read_text()), project_paths, index.relative_to(destination))
         relative = f"{lang}/projects/index.html"
         page = Page((destination / relative).read_text())
-        require(len(page.cards) == len(projects), f"{relative}: project count differs from projects.json")
+        require(len(page.cards) == len(projects), f"{relative}: project count differs from non-draft projects")
         for card, project in zip(page.cards, projects):
             slug = project_slug(project["_cvId"], mapping)
             require(card["href"] == f"/{lang}/articles/{slug}/", f"{relative}: wrong project order or article URL")
@@ -175,7 +196,7 @@ def main():
     args = parser.parse_args()
     try:
         check(args.destination.resolve())
-    except (ValueError, KeyError, FileNotFoundError) as error:
+    except (ValueError, KeyError, FileNotFoundError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"CV integration check failed: {error}\n")
 
 

@@ -30,7 +30,7 @@
       "cover" ($card.cover | default dict)
       "period" (.date | default $settings.period | default "")
       "affiliation" (.affiliation | default $settings.affiliation | default "")
-      "hidden" (.hidden | default false) "links" $links
+      "links" $links
     ) -}}
   {{- end -}}
 {{- end -}}
