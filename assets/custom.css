@@ -240,6 +240,10 @@
   line-height: 1.4;
 }
 
+.publication-distinction {
+  color: #a63547;
+}
+
 .publication-author-self {
   color: #5c6359;
   font-weight: 600;

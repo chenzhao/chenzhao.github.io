@@ -1,0 +1,14 @@
+{{- $distinctions := findRE `\b(?:Highlight|Best Regular Research Paper Award|Excellent Demonstration Award)\b$` .text 1 -}}
+{{- if $distinctions -}}
+  {{- $distinction := index $distinctions 0 -}}
+  {{- $links := slice -}}
+  {{- range .links -}}
+    {{- if and .text (strings.HasSuffix $.text .text) (strings.Contains .text $distinction) -}}
+      {{- $links = $links | append (dict "text" $distinction "href" .href "newTab" .newTab) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- strings.TrimSuffix $distinction .text -}}
+  <span class="publication-distinction">{{ partial "publication-venue.html" (dict "text" $distinction "links" $links) }}</span>
+{{- else -}}
+  {{- partial "publication-venue.html" . -}}
+{{- end -}}
