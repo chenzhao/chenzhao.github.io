@@ -116,6 +116,7 @@ def check(destination):
     cards_path = ROOT / "data/project_cards.json"
     cards = json.loads(cards_path.read_text()) if cards_path.exists() else {}
     bibliography = json.loads((ROOT / "cv/content/publications.json").read_text())
+    ordered_papers = sorted(bibliography["items"], key=lambda paper: paper.get("date") or "", reverse=True)
     project_ids = set(mapping)
     for lang in ("zh", "en"):
         project_ids.update(p["_cvId"] for p in catalog[lang])
@@ -180,7 +181,7 @@ def check(destination):
         require(publications.items == len(bibliography["items"]), f"{lang}: incomplete bibliography")
         text = normalized("".join(publications.text))
         last = -1
-        for paper in bibliography["items"]:
+        for paper in ordered_papers:
             position = text.find(normalized(paper["title"]), last + 1)
             require(position > last, f"{lang}: publication missing or out of order: {paper['title']}")
             last = position

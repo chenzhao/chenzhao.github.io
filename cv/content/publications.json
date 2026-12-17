@@ -14,6 +14,7 @@
         "label": "AAAI 2027, to appear"
       },
       "href": "",
+      "date": "2027-02-16",
       "_cvId": "r_752408130834cf2da956"
     },
     {
@@ -29,6 +30,7 @@
         "label": "AAAI 2027, to appear"
       },
       "href": "",
+      "date": "2027-02-16",
       "_cvId": "r_f93b88e4e165b959200f"
     },
     {
@@ -47,6 +49,7 @@
       },
       "href": "https://openreview.net/forum?id=Zi3dAXjPqh",
       "selected": false,
+      "date": "2027-04-26",
       "_cvId": "r_openreview_Zi3dAXjPqh"
     },
     {
@@ -64,6 +67,7 @@
       },
       "href": "https://openreview.net/forum?id=aBOZPEIgpi",
       "selected": false,
+      "date": "2027-04-26",
       "_cvId": "r_openreview_aBOZPEIgpi"
     },
     {
@@ -79,6 +83,7 @@
         "label": "NeurIPS 2026, to appear"
       },
       "href": "https://neurips.cc/virtual/2026/loc/sydney/poster/152857",
+      "date": "2026-12-06",
       "_cvId": "r_5bcc699fe1eb01945791"
     },
     {
@@ -97,6 +102,7 @@
         "label": "MM 2026"
       },
       "href": "https://dl.acm.org/doi/abs/10.1145/3767308.3836235",
+      "date": "2026-11-10",
       "_cvId": "r_4b71da2a8143ca4f8491"
     },
     {
@@ -113,6 +119,7 @@
         "details": "2026, pp. 32777–32786",
         "label": "CVPR 2026 Highlight"
       },
+      "date": "2026-06-03",
       "_cvId": "r_8249552089dc7ac982c1"
     },
     {
@@ -131,6 +138,7 @@
         "details": "2026, pp. 21067–21077",
         "label": "CVPR 2026"
       },
+      "date": "2026-06-03",
       "_cvId": "r_a525ea3201290ae7b9d2"
     },
     {
@@ -150,6 +158,7 @@
         "label": "CVPR 2026 Findings"
       },
       "href": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hx6qq5QAAAAJ&sortby=pubdate&citation_for_view=hx6qq5QAAAAJ:5nxA0vEk-isC",
+      "date": "2026-06-03",
       "_cvId": "r_478f31b34a07b7ab3aec"
     },
     {
@@ -169,6 +178,7 @@
         "details": "pp. 8485–8488",
         "label": "WWW 2026"
       },
+      "date": "2026-06-29",
       "_cvId": "r_6b9399dd739d0c39401b"
     },
     {
@@ -190,6 +200,7 @@
         "label": "ESWA 2026"
       },
       "selected": false,
+      "date": "2026-09-25",
       "_cvId": "r_4f68d5e1a6bdfb027ea8"
     },
     {
@@ -207,6 +218,7 @@
         "details": "pp. 2839–2842",
         "label": "WWW 2025 Demo"
       },
+      "date": "2025-04-28",
       "_cvId": "r_5f9b59adeab51b13cebb"
     },
     {
@@ -227,6 +239,7 @@
         "label": "VLDB J. 2025"
       },
       "selected": false,
+      "date": "2025-01-31",
       "_cvId": "r_db59d005bb529ac7e5f6"
     },
     {
@@ -247,6 +260,7 @@
         "details": "Vol. 43, No. 4, Article 87, 26 pages, 2025",
         "label": "ACM TOIS 2025"
       },
+      "date": "2025-05-09",
       "_cvId": "r_81b114461767c823ce7c"
     },
     {
@@ -273,6 +287,7 @@
         ]
       },
       "selected": true,
+      "date": "2022-09-05",
       "_cvId": "r_462ffb41b3fc00a43315"
     },
     {
@@ -291,6 +306,7 @@
         "label": "VLDB 2020"
       },
       "selected": false,
+      "date": "2020-08-31",
       "_cvId": "r_c6b05f95a02f3256fb62"
     },
     {
@@ -308,6 +324,7 @@
         "label": "ICDE 2019"
       },
       "selected": false,
+      "date": "2019-04-08",
       "_cvId": "r_d96d73fcb29ce2704370"
     },
     {
@@ -324,6 +341,7 @@
         "label": "ICDE 2018"
       },
       "selected": false,
+      "date": "2018-04-16",
       "_cvId": "r_3d926c34d87a89faf447"
     },
     {
@@ -341,6 +359,7 @@
         "label": "DASFAA 2018"
       },
       "selected": false,
+      "date": "2018-05-21",
       "_cvId": "r_70c2f651b6425a55161d"
     },
     {
@@ -361,6 +380,7 @@
         "label": "VLDB 2015"
       },
       "selected": false,
+      "date": "2015-08-31",
       "_cvId": "r_d5ed9a43bb09575a0f4c"
     },
     {
@@ -390,6 +410,7 @@
           }
         ]
       },
+      "date": "2014-09-01",
       "_cvId": "r_2c4f0cb8b95536869fae"
     },
     {
@@ -407,6 +428,7 @@
         "label": "ICDE 2014 Demo"
       },
       "selected": false,
+      "date": "2014-03-31",
       "_cvId": "r_c819c77155ebd597c821"
     }
   ]

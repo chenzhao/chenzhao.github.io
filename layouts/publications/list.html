@@ -7,9 +7,20 @@
     {{- errorf "cv/content/publications.json must contain an items list" -}}
   {{- end -}}
 
+  {{- $dated := slice -}}
+  {{- $undated := slice -}}
+  {{- range $publications.items -}}
+    {{- if .date -}}
+      {{- $dated = $dated | append . -}}
+    {{- else -}}
+      {{- $undated = $undated | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $papers := sort $dated "date" "desc" | append $undated -}}
+
   <h1>{{ .Title }}</h1>
   <ul class="publication-list" style="list-style: none; padding-inline-start: 0;" role="list" lang="en">
-    {{- range $publications.items }}
+    {{- range $papers }}
       <li style="margin-bottom: 1.5rem; padding-inline-start: 0;">
         {{- $title := replaceRE "\\s+" " " .title -}}
         {{- $venue := .venue -}}
