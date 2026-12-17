@@ -117,7 +117,14 @@
       "venue": {
         "title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
         "details": "2026, pp. 32777–32786",
-        "label": "CVPR 2026 Highlight"
+        "label": "CVPR 2026 Highlight",
+        "links": [
+          {
+            "text": "Highlight",
+            "href": "https://cvpr.thecvf.com/virtual/2026/poster/38244",
+            "newTab": true
+          }
+        ]
       },
       "date": "2026-06-03",
       "_cvId": "r_8249552089dc7ac982c1"
