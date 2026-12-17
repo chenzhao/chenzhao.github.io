@@ -32,6 +32,39 @@
       "_cvId": "r_f93b88e4e165b959200f"
     },
     {
+      "title": "Can the Evidence Reach the Answer? Diagnostic Reachability over Uncertain Evidence Graphs for Agentic Whole-Slide Reasoning.",
+      "authors": [
+        "Guo, Pengyu",
+        "Wang, Liping",
+        "Wang, Jiachuan",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "label": "ICLR 2027 submission"
+      },
+      "href": "https://openreview.net/forum?id=Zi3dAXjPqh",
+      "selected": false,
+      "_cvId": "r_openreview_Zi3dAXjPqh"
+    },
+    {
+      "title": "MedBenchAgent: An Agentic Framework for Automated Medical Benchmark Construction",
+      "authors": [
+        "Huang, Feiyu",
+        "Li, Jia",
+        "Chen, Zhao",
+        "Cao, Caleb Chen",
+        "Chen, Lei"
+      ],
+      "venue": {
+        "label": "ICLR 2027 submission"
+      },
+      "href": "https://openreview.net/forum?id=aBOZPEIgpi",
+      "selected": false,
+      "_cvId": "r_openreview_aBOZPEIgpi"
+    },
+    {
       "title": "Less Evidence, Better Answering:\nGain-Aware Minimal Evidence Subset Selection\nfor Medical QA",
       "authors": [
         "Guo, Songyue",
