@@ -234,7 +234,7 @@
 
 .publication-label {
   margin-bottom: .125rem;
-  color: #41483e;
+  color: #30362f;
   font-size: .8125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -251,6 +251,10 @@
 
 .publication-venue-title {
   font-style: italic;
+}
+
+.publication-title {
+  --tw-prose-links: #101010;
 }
 
 /* Keep the label typography; only restore the underline after Paper's reset. */
