@@ -14,6 +14,9 @@ defaultContentLanguageInSubdir = true
   [[module.mounts]]
     source = 'cv/content/publications.json'
     target = 'data/cv/publications.json'
+  [[module.mounts]]
+    source = 'cv/content/service.json'
+    target = 'data/cv/service.json'
 
 [caches]
   [caches.images]

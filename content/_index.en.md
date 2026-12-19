@@ -15,8 +15,21 @@ Hello. This site holds some of my research, thoughts, and traces of everyday lif
 
 {{< project-index >}}
 
-## Links
+## Academic
+
+### Links
+
+{{< social-link name="publications" label="Full Publication List" href="/en/publications/" >}}
+{{< social-link name="scholar" label="Google Scholar" href="https://scholar.google.com/citations?user=hx6qq5QAAAAJ&hl=en" >}}
+{{< social-link name="arxiv" label="arXiv" href="https://arxiv.org/a/chen_z_16.html" >}}
+{{< social-link name="orcid" label="ORCID" href="https://orcid.org/0000-0003-0425-5855" >}}
+{{< social-link name="openreview" label="OpenReview" href="https://openreview.net/profile?id=~Zhao_CHEN2" >}}
+
+{{< academic-service >}}
+
+## Beyond Academia
+
+### Links
 
 {{< social-link name="linkedin" label="LinkedIn" href="https://www.linkedin.com/in/chen-zhao-hkust/" >}}
-{{< social-link name="scholar" label="Google Scholar" href="https://scholar.google.com/citations?user=hx6qq5QAAAAJ&hl=en" >}}
 {{< social-link name="github" label="GitHub" href="https://github.com/chenzhao" >}}

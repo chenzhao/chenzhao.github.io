@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "role": "Conference Reviewer",
+      "details": "ICML 2027; ICLR (2026, 2027); CVPR (2026, 2027); WWW (2025, 2027); AAAI 2027; NeurIPS 2026; MM (2025, 2026); ECCV 2026; IJCAI 2025; etc.",
+      "_cvId": "r_f4d39511443857b8d2ce"
+    },
+    {
+      "role": "Journal Reviewer",
+      "details": "IEEE TKDE; The Journal of Supercomputing; World Wide Web; etc.",
+      "_cvId": "r_293943f151f47016207e"
+    }
+  ]
+}

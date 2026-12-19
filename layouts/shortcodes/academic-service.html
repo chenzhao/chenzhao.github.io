@@ -1,0 +1,16 @@
+{{- $service := .Site.Data.cv.service | default dict -}}
+{{- $items := $service.items -}}
+{{- if not (reflect.IsSlice $items) -}}
+  {{- errorf "cv/content/service.json must contain an items list" -}}
+{{- else -}}
+{{- $zh := eq .Site.Language.Lang "zh" -}}
+{{- $roles := dict "Conference Reviewer" "会议审稿人" "Journal Reviewer" "期刊审稿人" -}}
+<h3 id="academic-service">{{ if $zh }}学术服务{{ else }}Academic Service{{ end }}</h3>
+<ul>
+  {{- range $items }}
+    {{- if ne .hidden true }}
+  <li><strong>{{ if $zh }}{{ index $roles .role | default .role }}：{{ else }}{{ .role }}:{{ end }}</strong>{{ with .details }} {{ if reflect.IsMap . }}{{ .text }}{{ else }}{{ . }}{{ end }}{{ end }}</li>
+    {{- end }}
+  {{- end }}
+</ul>
+{{- end -}}

@@ -4,11 +4,15 @@
 {{- $icons := dict
   "linkedin" "/linkedin.svg"
   "scholar" "/google-scholar.svg"
+  "arxiv" "/arxiv.svg"
+  "orcid" "/orcid.svg"
+  "openreview" "/openreview.svg"
+  "publications" "/publications.svg"
   "github" "/github.svg"
   "zhihu" "/zhihu.svg"
 -}}
 {{- $icon := index $icons $name -}}
-<div style="margin: .65rem 0;">
+<span class="social-link">
   <a
     href="{{ $href }}"
     target="_blank"
@@ -21,4 +25,4 @@
     ></span>
     <span>{{ $label }}</span>
   </a>
-</div>
+</span>

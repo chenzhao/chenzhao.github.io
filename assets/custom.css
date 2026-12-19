@@ -1,3 +1,62 @@
+/* About: each heading level adds one step, including on narrow screens. */
+section:has(> #academic-service) {
+  --step: clamp(.65rem, 3vw, 1.25rem);
+}
+
+/* Override Paper's high-specificity margin and padding reset. */
+section:has(> #academic-service) > h2 {
+  font-size: 1.375rem !important;
+  margin-inline-start: var(--step) !important;
+  margin-block: 1.75rem .625rem !important;
+}
+
+section:has(> #academic-service) > h3,
+section:has(> #academic-service) > p:has(> .social-link),
+#academic-service + ul {
+  margin-inline-start: calc(2 * var(--step)) !important;
+}
+
+section:has(> #academic-service) > h3 {
+  font-size: 1.0625rem !important;
+  line-height: 1.35 !important;
+  margin-block: 1rem .375rem !important;
+}
+
+section:has(> #academic-service) > p:has(> .social-link),
+#academic-service + ul {
+  margin-block: .375rem 0 !important;
+  padding-inline-start: 1.75rem !important;
+}
+
+#academic-service + ul > li,
+section:has(> #academic-service) .social-link {
+  margin-block: .25rem !important;
+}
+
+section:has(> #academic-service) .social-link {
+  display: list-item;
+  list-style: disc;
+  padding-inline-start: .4375rem !important;
+}
+
+section:has(> #academic-service) .social-link::marker {
+  font-size: .9375rem;
+  color: var(--tw-prose-bullets, #d4d4d4);
+}
+
+section:has(> #academic-service) .social-link > a {
+  vertical-align: middle;
+}
+
+#academic-service + ul > li {
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+
+#academic-service + ul > li > strong {
+  font-size: 1.0625rem;
+}
+
 /* Match Paper's generated reset specificity, scoped to this component only. */
 .project-list-header {
   margin-bottom: 1.75rem;

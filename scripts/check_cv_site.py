@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ZH_SERVICE_ROLES = {"Conference Reviewer": "会议审稿人", "Journal Reviewer": "期刊审稿人"}
 
 
 class Page(HTMLParser):
@@ -116,6 +117,7 @@ def check(destination):
     cards_path = ROOT / "data/project_cards.json"
     cards = json.loads(cards_path.read_text()) if cards_path.exists() else {}
     bibliography = json.loads((ROOT / "cv/content/publications.json").read_text())
+    service = json.loads((ROOT / "cv/content/service.json").read_text())
     ordered_papers = sorted(bibliography["items"], key=lambda paper: paper.get("date") or "", reverse=True)
     project_ids = set(mapping)
     for lang in ("zh", "en"):
@@ -142,6 +144,22 @@ def check(destination):
         require(not home.cards, f"{lang}: About must not show the project list")
         require(projects_path in home.links, f"{lang}: Projects directory link missing")
         check_article_list(home, project_paths, f"{lang}/index.html")
+        home_text = normalized("".join(home.text))
+        service_heading = "学术服务" if lang == "zh" else "Academic Service"
+        service_position = home_text.find(service_heading)
+        require(service_position >= 0, f"{lang}: academic service heading missing")
+        for item in service["items"]:
+            if item.get("hidden") is True:
+                continue
+            for field in ("role", "details"):
+                value = item.get(field, "")
+                if isinstance(value, dict):
+                    value = value.get("text", "")
+                if lang == "zh" and field == "role":
+                    value = ZH_SERVICE_ROLES.get(value, value)
+                position = home_text.find(normalized(value), service_position)
+                require(position >= service_position, f"{lang}: academic service {field} missing or out of order")
+                service_position = position
         articles_dir = destination / lang / "articles"
         for index in (articles_dir / "index.html", *sorted(articles_dir.glob("page/*/index.html"))):
             check_article_list(Page(index.read_text()), project_paths, index.relative_to(destination))
@@ -186,7 +204,7 @@ def check(destination):
             require(position > last, f"{lang}: publication missing or out of order: {paper['title']}")
             last = position
         require("itemsSource" not in publication_html, f"{lang}: raw CV settings leaked")
-        print(f"{lang}: {len(projects)} project cards with working covers and detail summaries; {len(bibliography['items'])} publications")
+        print(f"{lang}: {len(projects)} project cards with working covers and detail summaries; {len(bibliography['items'])} publications; shared academic service")
     require(not (destination / "cv").exists(), "CV source/code must not be served as static files")
     print("CV integration checks passed")
 
